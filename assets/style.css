@@ -1940,3 +1940,7 @@ html,body{overflow-x:clip}
 
 /* scene renders sit full-bleed in the product card: their backdrop is the card paper, so any inset would show a seam */
 .pdp .shot img[src*="/assets/scenes/"]{padding:0;object-fit:cover;border-radius:15px}
+
+/* founder cards carry the longer "similar products" label; let it wrap inside the
+   pill instead of running past the card edge. Words unchanged, layout only. */
+.pc .amz--long{white-space:normal;line-height:1.45;font-size:9.5px;padding:7px 6px;text-align:center;min-height:44px}

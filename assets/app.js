@@ -40,6 +40,11 @@
     paintCount();
   }
 
+  // a card's button must describe where it actually goes: the 40 recovered founder
+  // entries that open an Amazon search say so, the rest open the product page
+  function amzLabel(href) {
+    return href && href.indexOf('/s?k=') >= 0 ? 'شوف منتجات مشابهة على أمازون' : 'شوف السعر على أمازون';
+  }
   function renderSaved() {
     var box = document.querySelector('[data-savedlist]');
     if (!box) return;
@@ -54,7 +59,7 @@
         return '<article class="pc"><a class="top" href="' + p.url + '">' +
           (p.img ? '<img src="' + p.img + '" alt="" loading="lazy">' : '') + '</a>' +
           '<h3 class="nm">' + p.t + '</h3>' +
-          '<div class="cfoot"><a class="amz" href="' + p.amz + '" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a>' +
+          '<div class="cfoot"><a class="amz" href="' + p.amz + '" target="_blank" rel="nofollow sponsored noopener">' + amzLabel(p.amz) + '</a>' +
           '<button class="cart" type="button" data-save="' + p.asin + '" aria-label="شيل من قائمتي">✕</button></div>' +
           '</article>';
       }).join('');
@@ -104,7 +109,7 @@
         return '<article class="pc" data-card="' + p.asin + '"><a class="top" href="' + p.url + '">' +
           (p.img ? '<img class="pimg" src="' + p.img + '" alt="" width="600" height="600" loading="lazy" decoding="async">' : '') + '</a>' +
           '<a href="' + p.url + '"><h3 class="nm">' + p.t + '</h3></a>' +
-          '<div class="cfoot"><a class="amz" href="' + p.amz + '" target="_blank" rel="nofollow sponsored noopener">شوف السعر على أمازون</a></div></article>';
+          '<div class="cfoot"><a class="amz" href="' + p.amz + '" target="_blank" rel="nofollow sponsored noopener">' + amzLabel(p.amz) + '</a></div></article>';
       }).join('');
     });
   }
