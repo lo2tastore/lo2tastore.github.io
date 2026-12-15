@@ -375,22 +375,15 @@ jobs:
           TITLE: "🔗 فحص لينكات الأفلييت — تقرير آلي"
         run: |
           set -euo pipefail
-          PROBLEMS=$(python3 -c "import json;print(json.load(open('link-check-counts.json'))['problems'])")
-          echo "problems=$PROBLEMS"
           NUM=$(gh issue list --state all --limit 100 --search 'in:title "فحص لينكات الأفلييت"' \
                   --json number,title --jq '[.[] | select(.title | startswith("🔗 فحص لينكات الأفلييت"))] | .[0].number // empty')
           if [ -n "$NUM" ]; then
             gh issue edit "$NUM" --body-file link-check-report.md
             STATE=$(gh issue view "$NUM" --json state --jq .state)
-            if [ "$PROBLEMS" -gt 0 ] && [ "$STATE" = "CLOSED" ]; then
+            if [ "$STATE" = "CLOSED" ]; then
               gh issue reopen "$NUM"
             fi
-            if [ "$PROBLEMS" -eq 0 ] && [ "$STATE" = "OPEN" ]; then
-              gh issue close "$NUM" --comment "الفحص الأخير ملقاش مشاكل — هيتفتح تاني لو ظهرت."
-            fi
-            echo "issue: $NUM"
-          elif [ "$PROBLEMS" -gt 0 ]; then
-            gh issue create --title "$TITLE" --body-file link-check-report.md
+            echo "updated issue: $NUM"
           else
-            echo "no problems and no open issue — nothing to file"
+            gh issue create --title "$TITLE" --body-file link-check-report.md
           fi
