@@ -1,8 +1,10 @@
-# Lo2ta Store — فحص آلي للينكات الأفلييت
+# Lo2ta Store — فحص آلي للينكات الأفلييت (فحص ثابت بالكامل، من غير أي طلب على أمازون)
 # بيمشي كل يوم الساعة 03:17 UTC (05:17 بتوقيت القاهرة) + تشغيل يدوي.
-# بيفحص كل لينك أفلييت في الموقع: التاج، شكل الـASIN، وجود صفحة المنتج،
-# وهل أمازون بتقول إن الصفحة مش موجودة. النتيجة بتتكتب في issue واحدة بتتحدث.
-name: Affiliate link check
+# الفحص ده ثابت: بيقرأ ملفات الريبو بس. مش بيفتح ولا لينك أفلييت ومش بيعمل أي طلب HTTP
+# على أمازون، عشان مفيش ضغط آلي يتحسب على حساب الأفلييت بتاع صاحب المتجر.
+# بيشوف: التاج موجود وصح، شكل الـASIN سليم، كل منتج في الكتالوج له صفحة في الريبو،
+# واللينكات سليمة الشكل ومفيش تكرار. النتيجة بتتكتب في issue واحدة بتتحدث.
+name: Affiliate link check (static)
 
 on:
   schedule:
@@ -20,147 +22,52 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check every affiliate link
+      - name: Static check of the affiliate links (no network)
         env:
           EXPECTED_TAG: lo2tastore11-21
         run: |
           python3 - <<'PY'
           #!/usr/bin/env python3
-          """Lo2ta Store — affiliate link checker (runs daily on GitHub Actions).
+          """Lo2ta Store — static affiliate link checker (runs daily on GitHub Actions).
 
-          What it does:
-            * scans every text file in the repo (html / json / js / xml / md / txt) for
-              Amazon affiliate links;
-            * flags links with no tracking tag, a different tag, or a malformed ASIN;
-            * cross-checks data/catalog.json against the product pages in the repo;
-            * requests every link from amazon.eg with a warmed session and flags the ones
-              Amazon answers with its own "page not found" page.
+          Static only: it reads the repository and never opens a network connection.
+          No link is ever requested from Amazon, so the check cannot be counted as
+          automated clicks on the owner's affiliate links.
 
-          Amazon.eg refuses many automated requests. A link Amazon does not answer is
-          reported as "unverified", never as broken.
+          What it checks:
+          * every Amazon affiliate link in the repo has a tracking tag, and the tag
+            equals the expected one;
+          * every product link carries a well-formed ASIN (10 chars, A-Z0-9);
+          * every catalogue entry in data/catalog.json has a product page in the repo,
+            the same ASIN, and the expected tag;
+          * links are well formed (https, amazon.eg / amzn.to host, no broken entities)
+            and unique (duplicates inside the catalogue are reported).
           """
           import html
-          import http.cookiejar
           import json
           import os
           import re
           import sys
-          import threading
           import time
-          import urllib.error
-          import urllib.request
-          from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
 
           EXPECTED_TAG = os.environ.get("EXPECTED_TAG", "lo2tastore11-21")
           ROOT = Path(".")
           SKIP_DIRS = {".git"}
           TEXT_EXT = {".html", ".htm", ".json", ".js", ".xml", ".md", ".txt", ".css"}
-          UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
-                "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+          HOST_RE = re.compile(r"^https?://([^/?#]+)")
+          ALLOWED_HOSTS = {"amazon.eg", "www.amazon.eg", "amzn.to", "www.amzn.to", "amzn.eu", "www.amzn.eu"}
 
           AFF_RE = re.compile(r"https?://(?:www\.)?(?:amazon\.eg|amzn\.to|amzn\.eu)/[^\s\"'<>()\\]*", re.I)
           ASIN_RE = re.compile(r"/(?:dp|gp/product|gp/aw/d)/([A-Za-z0-9]{10})(?:[/?#]|$)")
-          BAD_ASIN_RE = re.compile(r"/(?:dp|gp/product)/([^/?#]+)")
+          ASIN_PATH_RE = re.compile(r"/(?:dp|gp/product|gp/aw/d)/([^/?#]+)")
           TAG_RE = re.compile(r"[?&]tag=([^&#\s\"']+)")
-          TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
-          NOT_FOUND_MARKERS = ("الصفحة غير موجودة", "Page Not Found", "page not found")
-          NO_RESULTS_MARKERS = ("لم نعثر", "No results for", "لا توجد نتائج")
-
-          OK = "ok"
-          BROKEN = "broken"
-          SOFT = "soft"
-          NO_RESULTS = "no_results"
-
-          _local = threading.local()
-
-
-          def session():
-              """One warmed Amazon session per thread (cookies make amazon.eg answer)."""
-              op = getattr(_local, "opener", None)
-              if op is not None:
-                  return op
-              jar = http.cookiejar.CookieJar()
-              op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-              op.addheaders = [
-                  ("User-Agent", UA),
-                  ("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"),
-                  ("Accept-Language", "ar-EG,ar;q=0.9,en;q=0.8"),
-                  ("Accept-Encoding", "identity"),
-              ]
-              _local.opener = op
-              try:
-                  with op.open("https://www.amazon.eg/", timeout=30) as r:
-                      r.read(50000)
-              except Exception:
-                  pass
-              return op
-
-
-          def fetch(url, timeout=25):
-              try:
-                  with session().open(url, timeout=timeout) as r:
-                      return r.getcode(), r.read(1200000).decode("utf-8", "replace"), r.geturl()
-              except urllib.error.HTTPError as e:
-                  try:
-                      body = e.read(400000).decode("utf-8", "replace")
-                  except Exception:
-                      body = ""
-                  return e.code, body, url
-              except Exception as e:
-                  return None, "%s: %s" % (type(e).__name__, e), url
-
-
-          def page_title(body):
-              m = TITLE_RE.search(body or "")
-              if not m:
-                  return ""
-              return re.sub(r"\s+", " ", html.unescape(m.group(1))).strip()
-
-
-          def classify(status, body, kind):
-              if status is None:
-                  return SOFT, "no answer (%s)" % (body or "")[:70]
-              if status == 404:
-                  return BROKEN, "HTTP 404"
-              if status in (403, 429) or status >= 500:
-                  return SOFT, "HTTP %s — Amazon refused the automated request" % status
-              if status != 200:
-                  return SOFT, "HTTP %s" % status
-              if len(body) < 20000:
-                  return SOFT, "Amazon's generic error page (%d bytes)" % len(body)
-              title = page_title(body)
-              if not title:
-                  return SOFT, "no title in the page"
-              for marker in NOT_FOUND_MARKERS:
-                  if marker in title:
-                      return BROKEN, "Amazon: %s" % title[:60]
-              if kind == "search":
-                  if body.count("data-asin=") == 0:
-                      for marker in NO_RESULTS_MARKERS:
-                          if marker in body:
-                              return NO_RESULTS, "search returns no results"
-                      return SOFT, "search page without results"
-                  return OK, title[:100]
-              return OK, title[:120]
-
-
-          def check_one(url, kind, attempts=3):
-              last = (SOFT, "not checked")
-              for i in range(attempts):
-                  status, body, final = fetch(url)
-                  result, detail = classify(status, body, kind)
-                  if result != SOFT:
-                      return result, detail, final
-                  last = (result, detail)
-                  if i + 1 < attempts:
-                      time.sleep(2)
-              return last[0], last[1], url
+          SEARCH_RE = re.compile(r"/s[/?]")
 
 
           def norm_url(raw):
@@ -183,8 +90,9 @@ jobs:
                   except Exception:
                       continue
                   files_scanned += 1
-                  if "amazon" not in text.lower() and "amzn.to" not in text.lower():
+                  if "amazon" not in text.lower():
                       continue
+                  text = html.unescape(text)
                   for lineno, line in enumerate(text.splitlines(), 1):
                       for raw in AFF_RE.findall(line):
                           per_url.setdefault(norm_url(raw), set()).add("%s:%d" % (path.as_posix(), lineno))
@@ -193,14 +101,26 @@ jobs:
 
           def main():
               urls, files_scanned = scan_repo()
-              problems, unverified, passed = [], [], []
-              targets = {}      # url -> ("product", asin or None) | ("search", None)
-              search_links = []
+              problems = []      # (kind, item, where, detail)
+              passed = []        # (url, note)
+              short_links = []
 
               for url in sorted(urls):
                   where = ", ".join(sorted(urls[url])[:3])
                   if len(urls[url]) > 3:
                       where += " (+%d)" % (len(urls[url]) - 3)
+
+                  # well formed? (parsed with a regex: this script never touches the network)
+                  host_m = HOST_RE.match(url)
+                  if not host_m:
+                      problems.append(("شكل لينك غير سليم", url, where, "مش https://"))
+                      continue
+                  host = host_m.group(1).lower().split(":")[0]
+                  if host not in ALLOWED_HOSTS:
+                      problems.append(("شكل لينك غير سليم", url, where, "host = %s" % host))
+                      continue
+
+                  # tracking tag
                   tag_m = TAG_RE.search(url)
                   tag = tag_m.group(1) if tag_m else None
                   if not tag:
@@ -208,71 +128,82 @@ jobs:
                   elif tag != EXPECTED_TAG:
                       problems.append(("تاج مختلف", url, where, "التاج %s بدل %s" % (tag, EXPECTED_TAG)))
 
+                  # link shape
                   m = ASIN_RE.search(url)
                   if m:
                       asin = m.group(1)
                       if not re.fullmatch(r"[A-Z0-9]{10}", asin):
                           problems.append(("ASIN غير صالح", url, where, asin))
                           continue
-                      targets[url] = ("product", asin)
-                  elif BAD_ASIN_RE.search(url):
-                      problems.append(("ASIN غير صالح", url, where, BAD_ASIN_RE.search(url).group(1)))
-                  elif "/s?" in url or "/s/" in url:
-                      targets[url] = ("search", None)
-                      search_links.append(url)
-                  elif "amzn.to" in url or "amzn.eu" in url:
-                      targets[url] = ("product", None)
-                  else:
-                      problems.append(("شكل لينك غير معروف", url, where, "مش لينك منتج ولا بحث"))
+                      passed.append((url, "منتج " + asin))
+                      continue
+                  loose = ASIN_PATH_RE.search(url)
+                  if loose:
+                      problems.append(("ASIN غير صالح", url, where, loose.group(1)))
+                      continue
+                  if SEARCH_RE.search(url):
+                      passed.append((url, "بحث"))
+                      continue
+                  if "amzn.to" in url or "amzn.eu" in url:
+                      short_links.append((url, where))
+                      continue
+                  problems.append(("شكل لينك غير معروف", url, where, "مش لينك منتج ولا بحث"))
 
-              # ---- catalog <-> repo integrity ----
+              # ---- catalogue <-> repo integrity ----
               cat_path = ROOT / "data" / "catalog.json"
               catalog_count = 0
+              catalog_pages = set()
+              seen_asins = {}
+              seen_pages = {}
               if cat_path.exists():
                   try:
                       catalog = json.loads(cat_path.read_text(encoding="utf-8"))
                       catalog_count = len(catalog)
                       for item in catalog:
-                          asin = item.get("asin") or ""
-                          amz = item.get("amz") or ""
-                          tag_m = TAG_RE.search(amz)
+                          asin = (item.get("asin") or "").strip()
+                          amz = (item.get("amz") or "").strip()
+                          page = (item.get("url") or "").strip().lstrip("/")
+
+                          if not asin:
+                              problems.append(("كتالوج من غير ID", page or "(من غير صفحة)", "data/catalog.json",
+                                               "الحقل asin فاضي"))
+                          if asin in seen_asins:
+                              problems.append(("كتالوج: ASIN مكرر", asin, "data/catalog.json",
+                                               "متكرر كمان في %s" % seen_asins[asin]))
+                          else:
+                              seen_asins[asin] = page or "(من غير صفحة)"
+
+                          tag_m = TAG_RE.search(html.unescape(amz))
                           tag = tag_m.group(1) if tag_m else None
                           if not tag:
                               problems.append(("كتالوج بدون تاج", amz or "(فاضي)", "data/catalog.json", asin))
                           elif tag != EXPECTED_TAG:
                               problems.append(("كتالوج بتاج مختلف", amz, "data/catalog.json",
                                                "التاج %s بدل %s" % (tag, EXPECTED_TAG)))
-                          page = (item.get("url") or "").lstrip("/")
-                          if page and not (ROOT / page).exists():
-                              problems.append(("صفحة المنتج مش موجودة", page, "data/catalog.json", asin))
+
+                          # the catalogue id is an ASIN only for real product entries (founder
+                          # picks use ids like f01), so compare only when the id is ASIN-shaped
+                          amz_asin = ASIN_RE.search(html.unescape(amz))
+                          if amz_asin and re.fullmatch(r"[A-Z0-9]{10}", asin) and amz_asin.group(1) != asin:
+                              problems.append(("كتالوج: لينك مش مطابق للـASIN", amz, "data/catalog.json",
+                                               "%s في الكتالوج، %s في اللينك" % (asin, amz_asin.group(1))))
+
+                          if not page:
+                              problems.append(("كتالوج من غير صفحة منتج", asin, "data/catalog.json", "(url فاضي)"))
+                          elif page in seen_pages:
+                              problems.append(("كتالوج: صفحة مكررة", page, "data/catalog.json",
+                                               "متكررة كمان للـASIN %s" % seen_pages[page]))
+                          else:
+                              seen_pages[page] = asin
+                          if page:
+                              catalog_pages.add(page)
+                              if not (ROOT / page).is_file():
+                                  problems.append(("صفحة المنتج مش موجودة", page, "data/catalog.json", asin))
                   except Exception as e:
                       problems.append(("كتالوج غير مقروء", "data/catalog.json", "data/catalog.json", str(e)[:120]))
 
-              # ---- network checks ----
-              def verify(item):
-                  url, (kind, asin) = item
-                  target = url
-                  if asin:
-                      target = "https://www.amazon.eg/gp/aw/d/%s?tag=%s" % (asin, EXPECTED_TAG)
-                  time.sleep(0.3)
-                  return url, check_one(target, kind)
-
-              with ThreadPoolExecutor(max_workers=4) as pool:
-                  results = list(pool.map(verify, sorted(targets.items())))
-
-              for url, (result, detail, _final) in results:
-                  where = ", ".join(sorted(urls[url])[:3])
-                  if result == OK:
-                      passed.append((url, detail))
-                  elif result == BROKEN:
-                      problems.append(("لينك مكسور", url, where, detail))
-                  elif result == NO_RESULTS:
-                      problems.append(("بحث من غير نتائج", url, where, detail))
-                  else:
-                      unverified.append((url, where, detail))
-
-              problem_urls = {p[1] for p in problems}
-              passed = [(u, t) for (u, t) in passed if u not in problem_urls]
+              product_pages = {p.as_posix().lstrip("./") for p in (ROOT / "p").glob("*.html")} if (ROOT / "p").is_dir() else set()
+              orphans = sorted(product_pages - catalog_pages)
 
               # ---- report ----
               server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
@@ -282,69 +213,72 @@ jobs:
               run_url = "%s/%s/actions/runs/%s" % (server, repo, run_id) if run_id else ""
               now = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
 
-              broken = [p for p in problems if "مكسور" in p[0]]
-              tag_problems = [p for p in problems if "تاج" in p[0]]
-              other = [p for p in problems if p not in broken and p not in tag_problems]
+              def group(name):
+                  return [p for p in problems if name in p[0]]
+
+              tag_problems = group("تاج")
+              asin_problems = group("ASIN")
+              page_problems = group("صفحة")
+              dup_problems = [p for p in problems if "مكرر" in p[0]]
+              rest = [p for p in problems
+                      if p not in tag_problems and p not in asin_problems
+                      and p not in page_problems and p not in dup_problems]
+
+              products = [u for u, note in passed if note.startswith("منتج")]
+              searches = [u for u, note in passed if note == "بحث"]
 
               out = []
               out.append("## فحص آلي للينكات الأفلييت — %s" % now)
               out.append("")
-              out.append("**الخلاصة:** %d لينك فريد في %d ملف (%d منتج، %d بحث). سليم: **%d** · "
-                         "مشاكل: **%d** · مش متحقق آليًا: **%d**" % (
-                             len(urls), files_scanned, len(targets) - len(search_links), len(search_links),
-                             len(passed), len(problems), len(unverified)))
+              out.append("فحص **ثابت** للريبو: مفيش أي طلب بيتعمل على أمازون ولا على أي لينك أفلييت، "
+                         "فالتقرير بيقول حالة اللينكات في الملفات بس، ومش بيقول إن الصفحة موجودة على أمازون ولا لأ.")
               out.append("")
-              if broken:
-                  out.append("### لينكات مكسورة (%d)" % len(broken))
+              out.append("**الخلاصة:** %d لينك فريد في %d ملف (%d منتج، %d بحث). سليم في الفحص الثابت: **%d** · "
+                         "مشاكل: **%d**" % (len(urls), files_scanned, len(products), len(searches),
+                                            len(passed), len(problems)))
+              out.append("")
+
+              def table(title, rows, empty, cols=("النوع", "العنصر", "مكانه", "التفاصيل"), limit=80):
+                  out.append("### %s (%d)" % (title, len(rows)))
                   out.append("")
-                  out.append("| اللينك | مكانه | اللي أمازون رجعته |")
-                  out.append("|---|---|---|")
-                  for kind, url, where, detail in broken[:80]:
-                      out.append("| %s | `%s` | %s |" % (url, where, detail))
-                  if len(broken) > 80:
+                  if not rows:
+                      out.append(empty)
                       out.append("")
-                      out.append("…و %d غيرها." % (len(broken) - 80))
+                      return
+                  out.append("| %s |" % " | ".join(cols))
+                  out.append("|%s" % ("---|" * len(cols)))
+                  for kind, item, where, detail in rows[:limit]:
+                      out.append("| %s | %s | `%s` | %s |" % (kind, item, where, detail))
                   out.append("")
-              else:
-                  out.append("### لينكات مكسورة: مفيش ✅")
-                  out.append("")
-              if tag_problems:
-                  out.append("### مشاكل التاج (%d) — المفروض `%s`" % (len(tag_problems), EXPECTED_TAG))
-                  out.append("")
-                  out.append("| النوع | اللينك | مكانه | التفاصيل |")
-                  out.append("|---|---|---|---|")
-                  for kind, url, where, detail in tag_problems[:80]:
-                      out.append("| %s | %s | `%s` | %s |" % (kind, url, where, detail))
-                  if len(tag_problems) > 80:
+                  if len(rows) > limit:
+                      out.append("…و %d غيرها." % (len(rows) - limit))
                       out.append("")
-                      out.append("…و %d غيرها." % (len(tag_problems) - 80))
+
+              table("مشاكل التاج — المفروض `%s`" % EXPECTED_TAG, tag_problems, "مفيش ✅")
+              table("ASIN غير صالح", asin_problems, "مفيش ✅")
+              table("صفحات المنتجات الناقصة", page_problems, "مفيش ✅")
+              table("تكرار في الكتالوج", dup_problems, "مفيش ✅")
+              table("مشاكل تانية", rest, "مفيش ✅")
+
+              if short_links:
+                  out.append("### لينكات مختصرة (%d)" % len(short_links))
                   out.append("")
-              if other:
-                  out.append("### مشاكل تانية (%d)" % len(other))
+                  out.append("لينكات `amzn.to` / `amzn.eu` مش ممكن تتفحص ثابتًا (بتتحول على أمازون). "
+                             "بتتسجل هنا للمراجعة اليدوية بس:")
                   out.append("")
-                  out.append("| النوع | العنصر | مكانه | التفاصيل |")
-                  out.append("|---|---|---|---|")
-                  for kind, url, where, detail in other[:60]:
-                      out.append("| %s | %s | `%s` | %s |" % (kind, url, where, detail))
+                  for url, where in short_links[:40]:
+                      out.append("- %s — `%s`" % (url, where))
                   out.append("")
-              if unverified:
-                  reasons = {}
-                  for _, _, reason in unverified:
-                      key = re.sub(r"\(.*?\)", "", reason).strip()[:60]
-                      reasons[key] = reasons.get(key, 0) + 1
-                  out.append("### لينكات مش متحقق منها آليًا (%d)" % len(unverified))
-                  out.append("")
-                  out.append("دي **مش معناها إنها مكسورة** — أمازون مصر بترفض الطلبات الآلية أحيانًا. "
-                             "الأسباب:")
-                  out.append("")
-                  for key, n in sorted(reasons.items(), key=lambda kv: -kv[1]):
-                      out.append("- %s — %d لينك" % (key, n))
-                  out.append("")
+
               out.append("---")
               out.append("")
-              out.append("- الملفات المفحوصة: html / json / js / xml / md / txt.")
-              out.append("- الكتالوج: %d منتج في `data/catalog.json`." % catalog_count)
+              out.append("- الملفات المفحوصة: html / json / js / xml / md / txt / css.")
+              out.append("- الكتالوج: %d منتج في `data/catalog.json` · صفحات منتجات في `p/`: %d." % (catalog_count, len(product_pages)))
+              if orphans:
+                  out.append("- صفحات منتج مش مسجلة في الكتالوج: %d (مش مشكلة، بس للمعلومة: %s%s)." % (
+                      len(orphans), ", ".join(orphans[:5]), "…" if len(orphans) > 5 else ""))
               out.append("- التاج المتوقع: `%s`." % EXPECTED_TAG)
+              out.append("- الفحص ثابت بالكامل: مفيش أي طلب HTTP على أمازون من الـrunner.")
               if run_url:
                   out.append("- الرن: %s (commit `%s`)" % (run_url, sha))
               out.append("")
@@ -356,12 +290,15 @@ jobs:
                       f.write(body)
               Path("link-check-report.md").write_text(body, encoding="utf-8")
               Path("link-check-counts.json").write_text(json.dumps({
-                  "urls": len(urls), "files": files_scanned, "ok": len(passed),
-                  "problems": len(problems), "unverified": len(unverified),
-              }), encoding="utf-8")
+                  "urls": len(urls), "files": files_scanned, "products": len(products),
+                  "searches": len(searches), "ok": len(passed), "problems": len(problems),
+                  "catalog": catalog_count, "product_pages": len(product_pages),
+                  "short_links": len(short_links), "orphan_pages": len(orphans),
+              }, ensure_ascii=False), encoding="utf-8")
               print(body)
-              print("\nTOTALS urls=%d files=%d ok=%d problems=%d unverified=%d" % (
-                  len(urls), files_scanned, len(passed), len(problems), len(unverified)))
+              print("\nTOTALS urls=%d files=%d products=%d searches=%d ok=%d problems=%d catalog=%d pages=%d"
+                    % (len(urls), files_scanned, len(products), len(searches), len(passed),
+                       len(problems), catalog_count, len(product_pages)))
               return 0
 
 
@@ -376,7 +313,7 @@ jobs:
         run: |
           set -euo pipefail
           NUM=$(gh issue list --state all --limit 100 --search 'in:title "فحص لينكات الأفلييت"' \
-                  --json number,title --jq '[.[] | select(.title | startswith("🔗 فحص لينكات الأفلييت"))] | .[0].number // empty')
+            --json number,title --jq '[.[] | select(.title | startswith("🔗 فحص لينكات الأفلييت"))] | .[0].number // empty')
           if [ -n "$NUM" ]; then
             gh issue edit "$NUM" --body-file link-check-report.md
             STATE=$(gh issue view "$NUM" --json state --jq .state)
