@@ -1946,9 +1946,6 @@ html,body{overflow-x:clip}
 .pc .amz--long{white-space:normal;line-height:1.45;font-size:9.5px;padding:7px 6px;text-align:center;min-height:44px}
 
 /* price band: shown only where a real price reading exists, with the day it was read */
-.priceband{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px}
-.priceband .band{background:rgba(247,144,9,.14);color:#FFC46E;border:1px solid rgba(247,144,9,.35);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700}
-.priceband .chk{color:#8B97AC;font-size:10.5px}
 
 .sortbar{display:flex;gap:6px;align-items:center;margin:-4px 0 12px}.sortbar .sortlbl{font-size:12px;color:#5B6B85}
 
@@ -1962,4 +1959,35 @@ html,body{overflow-x:clip}
   .hero,.hero.violet{background:radial-gradient(125% 115% at 22% -10%,#3E1560 0%,#260B44 40%,#140428 82%)}
   .driftsec{background:#150730}
   .trust{background:#F4F1EA}
+}
+
+/* v54: his hero notes, taken literally.
+   The wordmark and the tagline now carry the logo's own colours (turquoise #07AAD3,
+   blue #056494, gold #EF9D0E, magenta #F10748, sampled from assets/brand/logo.png),
+   as real gradient text with a flat gold fallback. On a phone the badge sits directly
+   above the wordmark, larger, and the account and departments icons are gone. */
+.head .badge-m{display:none}
+/* the old cream text-shadow showed through the transparent glyphs and flattened the
+   gradient back to gold; depth now comes from the drop-shadow only */
+.head .wm-line,.head .wm-tagtxt{text-shadow:none}
+.head .wm-line{background-image:linear-gradient(97deg,#12B7DC 0%,#0A7FB4 15%,#EF9D0E 38%,#FBD37F 52%,#F10748 80%,#E0607F 100%)}
+.head .wm-tagtxt{background-image:linear-gradient(97deg,#9EE3F5 0%,#12B7DC 20%,#F3C878 56%,#F10748 90%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  .head .wm-line{color:#EFB44F;-webkit-text-fill-color:#EFB44F}
+  .head .wm-tagtxt{color:#F5E9CF;-webkit-text-fill-color:#F5E9CF}
+}
+@media(max-width:900px){
+  /* badge, then the word, then the tagline: one centred column */
+  .head .hrow{min-height:0;height:30px;justify-content:flex-end;align-items:flex-start;padding-top:0}
+  .head .hrow .l2{display:none}
+  .head .hicons{order:0;flex:0 0 auto;margin:-4px 0 0 0}
+  .head .hicons .hi-account,.head .hicons .hi-cart{display:none}
+  .head .hwm{flex-direction:column;margin:0 0 10px}
+  .head .badge-m{display:block;width:clamp(120px,34vw,158px);height:auto;margin:0 auto 2px;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+  .head .hwm{--lock:clamp(236px,79vw,368px)}
+  .head .wm{transform:translateX(-7px)}
+  .head .wm-line{font-size:calc(var(--lock)*.2)}
+  .head .wm-tagtxt{font-size:calc(var(--lock)*.054)}
 }
