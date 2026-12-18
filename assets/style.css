@@ -1991,3 +1991,17 @@ html,body{overflow-x:clip}
   .head .wm-line{font-size:calc(var(--lock)*.2)}
   .head .wm-tagtxt{font-size:calc(var(--lock)*.054)}
 }
+
+/* v55: the wordmark is the logo's own lettering, cut out of the logo file as a PNG.
+   No web font, no text gradient, no text shadow: the pixels are his. On a desktop the
+   badge fills its side of the band, the wordmark takes the left, and the account and
+   departments icons are gone on every width. */
+.head .hicons .hi-account,.head .hicons .hi-cart{display:none}
+.head .logo .wmimg{display:block;width:clamp(238px,80vw,368px);height:auto;border:0;border-radius:0;box-shadow:none}
+.head .wm{transform:none}
+@media(min-width:901px){
+  .head .logo .wmimg{width:clamp(340px,44vw,640px)}
+  .head .hwm{justify-content:flex-end;margin:6px 0 12px}
+  .head .l2 .badgeimg{width:clamp(140px,13vw,204px)}
+  .head .hrow{min-height:0}
+}
