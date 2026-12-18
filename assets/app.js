@@ -92,8 +92,11 @@
     var box = document.querySelector('[data-results]');
     if (!box) return;
     var q = norm(new URLSearchParams(location.search).get('q'));
+    var EN = location.pathname.indexOf('/en/') === 0 || document.documentElement.lang === 'en';
     var qt = document.querySelector('[data-qtext]');
-    if (qt) qt.textContent = q ? 'بحث عن: ' + q : 'اكتب كلمة في خانة البحث.';
+    if (qt) qt.textContent = q
+      ? (EN ? 'Search results for: ' + q : 'بحث عن: ' + q)
+      : (EN ? 'Type a word in the search box.' : 'اكتب كلمة في خانة البحث.');
     if (!q) return;
     box.innerHTML = '<div class="skel skelcard"></div><div class="skel skelcard"></div><div class="skel skelcard"></div><div class="skel skelcard"></div>';
     fetch(BASE + 'data/catalog.json').then(function (r) { return r.json(); }).then(function (cat) {
@@ -106,10 +109,12 @@
       var nores = document.querySelector('[data-noresults]');
       if (nores) nores.hidden = hits.length > 0;
       box.innerHTML = hits.map(function (p) {
-        return '<article class="pc" data-card="' + p.asin + '"><a class="top" href="' + p.url + '">' +
+        var href = EN ? '/en' + p.url : p.url;
+        var name = EN ? (p.te || p.t) : p.t;
+        return '<article class="pc" data-card="' + p.asin + '"><a class="top" href="' + href + '">' +
           (p.img ? '<img class="pimg" src="' + p.img + '" alt="" width="600" height="600" loading="lazy" decoding="async">' : '') + '</a>' +
-          '<a href="' + p.url + '"><h3 class="nm">' + p.t + '</h3></a>' +
-          '<div class="cfoot"><a class="amz" href="' + p.amz + '" target="_blank" rel="nofollow sponsored noopener">' + amzLabel(p.amz) + '</a></div></article>';
+          '<a href="' + href + '"><h3 class="nm">' + name + '</h3></a>' +
+          '<div class="cfoot"><a class="amz" href="' + p.amz + '" target="_blank" rel="nofollow sponsored noopener">' + (EN ? 'View on Amazon' : amzLabel(p.amz)) + '</a></div></article>';
       }).join('');
     });
   }
