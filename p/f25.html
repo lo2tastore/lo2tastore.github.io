@@ -13,7 +13,30 @@
 <script data-goatcounter="https://lo2ta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVMNFFC6M1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('config','G-PVMNFFC6M1',{anonymize_ip:true,send_page_view:true});</script>
-<script>addEventListener("load",function(){document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("amazon.eg")<0&&h.indexOf("amazon.com")<0&&h.indexOf("amzn.to")<0)return;var asin="";var parts=h.split("/dp/");if(parts.length<2)parts=h.split("/gp/product/");if(parts.length>1)asin=(parts[1].split(/[?&#]/)[0]||"");if(!/^[A-Z0-9]{10}$/.test(asin))asin="";var host="";try{host=new URL(h,location.href).hostname}catch(err){}gtag("event","amazon_outbound",{link_url:h,link_domain:host,item_id:asin,item_name:(a.getAttribute("aria-label")||a.textContent||"").trim().slice(0,90),page_type:document.body.getAttribute("data-page")||""});})})</script>
+<script>
+addEventListener("load", function () {
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
+    var asin = "";
+    var parts = h.split("/dp/");
+    if (parts.length < 2) parts = h.split("/gp/product/");
+    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var host = "";
+    try { host = new URL(h, location.href).hostname; } catch (err) {}
+    gtag("event", "amazon_outbound", {
+      link_url: h,
+      link_domain: host,
+      item_id: asin,
+      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      page_type: document.body.getAttribute("data-page") || ""
+    });
+  });
+});
+</script>
 <script>addEventListener("load",function(){document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||!a.hostname)return;if(a.hostname===location.hostname)return;if(window.goatcounter&&goatcounter.count){goatcounter.count({path:"/outbound/"+a.hostname+a.pathname,event:true,title:(a.textContent||"").trim().slice(0,80)})}})})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
