@@ -93,6 +93,11 @@
     if (!box) return;
     var q = norm(new URLSearchParams(location.search).get('q'));
     var EN = location.pathname.indexOf('/en/') === 0 || document.documentElement.lang === 'en';
+    var raw = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
+    if (/^[A-Z0-9]{10}$/.test(raw) && /[0-9]/.test(raw) && /[A-Z]/.test(raw)) {
+      location.replace((EN ? '/en/p/' : '/p/') + raw + '.html');
+      return;
+    }
     var qt = document.querySelector('[data-qtext]');
     if (qt) qt.textContent = q
       ? (EN ? 'Search results for: ' + q : 'بحث عن: ' + q)
