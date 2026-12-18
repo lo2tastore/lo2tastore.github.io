@@ -2005,3 +2005,26 @@ html,body{overflow-x:clip}
   .head .l2 .badgeimg{width:clamp(140px,13vw,204px)}
   .head .hrow{min-height:0}
 }
+
+/* v56: his approved cut-out (wordmark_soft.png) — the cream fades out on its own, so the
+   image carries no panel, border or shadow. Desktop: word on the left at ~48% of the
+   viewport, badge 280-320px on the right, both centred in the band. Phone: badge 110-120px
+   above, word at 92% of the screen. */
+.head .logo .wmimg{background:none;box-shadow:none;border:0;border-radius:0;display:block}
+@media(min-width:901px){
+  .head .hrow{align-items:center}
+  .head .l2 .badgeimg{width:clamp(280px,22vw,320px)}
+  .head .hwm{justify-content:flex-end;align-items:center;margin:8px 0 14px}
+  .head .logo .wmimg{width:clamp(420px,48vw,720px)}
+}
+@media(max-width:900px){
+  .head .badge-m{width:clamp(110px,30vw,120px);margin:0 auto 6px}
+  .head .logo .wmimg{width:92vw;max-width:92vw}
+}
+/* v56b: the file's own cream fades inside, but its rectangular edge still ends hard on the
+   navy. A soft radial mask dissolves that edge into the header — no panel, no box. */
+.head .logo .wmimg{
+  -webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 50%,#000 62%,rgba(0,0,0,.55) 84%,transparent 100%);
+  mask-image:radial-gradient(ellipse 64% 62% at 50% 50%,#000 62%,rgba(0,0,0,.55) 84%,transparent 100%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
