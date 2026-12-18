@@ -347,6 +347,28 @@
   });
   const q = new URLSearchParams(location.search).get('type');
   if (q && chips.some(function (c) { return c.getAttribute('data-f') === q; })) apply(q);
+  // sorting: newest first (sheet order) or alphabetical, both client-side
+  var sbar = document.querySelector('[data-sortbar]');
+  if (sbar && grid) {
+    var sortCards = Array.prototype.slice.call(grid.querySelectorAll('.pc'));
+    var applySort = function (mode) {
+      var sorted = sortCards.slice().sort(function (a, b) {
+        if (mode === 'az') return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '', 'ar');
+        return Number(b.getAttribute('data-order') || 0) - Number(a.getAttribute('data-order') || 0);
+      });
+      sorted.forEach(function (el) { grid.appendChild(el); });
+      Array.prototype.forEach.call(sbar.querySelectorAll('[data-sort]'), function (b) {
+        var on = b.getAttribute('data-sort') === mode;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      try { var u2 = new URL(location.href); u2.searchParams.set('sort', mode); history.replaceState(null, '', u2); } catch (e) {}
+    };
+    Array.prototype.forEach.call(sbar.querySelectorAll('[data-sort]'), function (b) {
+      b.addEventListener('click', function () { applySort(b.getAttribute('data-sort')); });
+    });
+    var sm = new URLSearchParams(location.search).get('sort');
+    if (sm === 'az') applySort('az');
+  }
 })();
 
 /* back to top on long category pages */
