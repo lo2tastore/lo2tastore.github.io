@@ -1954,12 +1954,12 @@ html,body{overflow-x:clip}
 
 /* his cover art, used as a faint wall behind the dark sections (desktop only:
    on a phone the same texture would crowd the text, so it is dropped there) */
-.hero{background-image:radial-gradient(120% 120% at 78% 8%,rgba(18,60,134,.90) 0%,rgba(10,30,69,.94) 38%,rgba(5,10,20,.96) 82%),url(/assets/brand/cover.jpg);background-size:auto,cover;background-position:center,center;background-repeat:no-repeat,no-repeat}
+.hero,.hero.violet{background-image:radial-gradient(125% 115% at 22% -10%,rgba(62,21,96,.90) 0%,rgba(38,11,68,.94) 40%,rgba(20,4,40,.96) 82%),url(/assets/brand/cover.jpg);background-size:auto,cover;background-position:center,center;background-repeat:no-repeat,no-repeat}
 .driftsec{background-image:linear-gradient(rgba(21,7,48,.93),rgba(21,7,48,.965)),url(/assets/brand/cover.jpg);background-size:auto,cover;background-position:center,center;background-repeat:no-repeat,no-repeat}
 .trust{background-image:linear-gradient(rgba(244,241,234,.95),rgba(244,241,234,.975)),url(/assets/brand/cover.jpg);background-size:auto,cover;background-position:center,center;background-repeat:no-repeat,no-repeat}
 @media(max-width:600px){
   .hero,.driftsec,.trust{background-image:none}
-  .hero{background:radial-gradient(120% 120% at 78% 8%,#123C86 0%,#0A1E45 38%,#050A14 82%)}
+  .hero,.hero.violet{background:radial-gradient(125% 115% at 22% -10%,#3E1560 0%,#260B44 40%,#140428 82%)}
   .driftsec{background:#150730}
   .trust{background:#F4F1EA}
 }
