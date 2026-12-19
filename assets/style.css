@@ -2028,3 +2028,126 @@ html,body{overflow-x:clip}
   mask-image:radial-gradient(ellipse 64% 62% at 50% 50%,#000 62%,rgba(0,0,0,.55) 84%,transparent 100%);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
 }
+
+/* hero v2 — his brief of 19 Dec: dark luxury gradient, cutout title image on the left,
+   the circular emblem on the right, tagline in the logo's three colours, brand-colour
+   icon bar, and the search pill under it. Scoped so inner pages keep their own header. */
+body[data-page="home"] .head .hwm{display:none}
+body[data-page="home"] .head .search{display:none}
+body[data-page="home"] .head .hrow{display:none}
+.hero-v2{position:relative;overflow:hidden;padding:clamp(16px,2.6vw,34px) 0 clamp(26px,4vw,54px);
+  background:linear-gradient(135deg,#1b3b5a 0%,#112233 45%,#0c1218 100%)}
+.hero-v2 .hv2-amb{position:absolute;pointer-events:none;filter:blur(46px);opacity:.5}
+.hero-v2 .a1{width:520px;height:520px;right:4%;top:-10%;background:radial-gradient(circle,rgba(235,190,105,.6),transparent 66%)}
+.hero-v2 .a2{width:640px;height:640px;left:-8%;bottom:-22%;background:radial-gradient(circle,rgba(114,213,232,.30),transparent 66%)}
+.hv2-in{position:relative;z-index:1;direction:ltr;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:clamp(2rem,5vw,5rem)}
+.hv2-copy{display:flex;flex-direction:column;align-items:center;min-width:0;direction:rtl}
+.hv2-title{width:100%;max-width:620px;height:auto;aspect-ratio:3/2;object-fit:contain;
+  filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
+.hv2-tag{display:flex;align-items:center;gap:.7rem;margin:10px 0 0;width:100%;max-width:620px}
+.hv2-tag .rule{flex:1 1 auto;height:1px;background:linear-gradient(90deg,transparent,#d4af63,transparent)}
+.hv2-tag span{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
+  letter-spacing:.04em;font-size:clamp(.95rem,1.8vw,1.55rem);white-space:nowrap}
+.hv2-tag .w1{color:#72d5e8}.hv2-tag .w2{color:#f0c36d}.hv2-tag .w3{color:#e35d7b}
+.hv2-bar{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:nowrap;justify-content:center}
+.hv2-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;
+  border:0;cursor:pointer;transition:transform .2s ease}
+.hv2-ic:hover{transform:translateY(-2px) scale(1.06)}
+.hv2-ic svg{width:20px;height:20px;fill:currentColor}
+.hv2-ic.lang{width:auto;height:38px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);color:#fff;font-weight:600;font-size:13px}
+.hv2-ic.facebook{background:#1877F2}.hv2-ic.telegram{background:#229ED9}
+.hv2-ic.tiktok{background:#010101}.hv2-ic.youtube{background:#FF0000}.hv2-ic.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.hv2-ic.like{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#ef3340}
+.hv2-ic.like[aria-pressed="true"]{background:rgba(239,51,64,.20);transform:scale(1.04)}
+.hv2-emblem{display:grid;place-items:center;min-width:0}
+.hv2-emblem img{width:clamp(260px,28vw,420px);height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;display:block;
+  box-shadow:0 18px 45px rgba(0,0,0,.55),0 0 38px rgba(235,190,105,.28)}
+.hv2-search{position:relative;z-index:1;margin-top:clamp(18px,2.4vw,30px)}
+.hv2-search form{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:6px;background:#fff;
+  border-radius:999px;padding:6px 8px 6px 18px;box-shadow:0 12px 34px rgba(0,0,0,.38)}
+.hv2-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;padding:10px 8px;text-align:right;color:#111}
+.hv2-search .go{width:42px;height:42px;border-radius:50%;border:0;background:#0c1218;color:#fff;display:grid;place-items:center;cursor:pointer}
+@media(max-width:991px){
+  .hv2-in{grid-template-columns:1fr;gap:16px;text-align:center}
+  .hv2-emblem{order:-1}
+  .hv2-emblem img{width:clamp(160px,44vw,230px)}
+  .hv2-title{width:94%;max-width:420px}
+  .hv2-bar{justify-content:center;gap:10px}
+  .hv2-ic{width:34px;height:34px}
+  .hv2-ic svg{width:18px;height:18px}
+  .hv2-tag{max-width:94%}
+}
+
+/* hero v2 fixes: the icon order is the brief's order in both directions, Instagram keeps a
+   visible but inert slot, and the rotating product ring the site already had is kept as its
+   own band under the hero (nothing removed). */
+.hv2-bar{direction:ltr}
+.hv2-ic.off{opacity:.45;cursor:not-allowed;filter:grayscale(.15)}
+.hv2-ringwrap{position:relative;z-index:1;margin-top:clamp(10px,2vw,26px)}
+.hv2-ringwrap .montage{position:relative;min-height:300px}
+
+/* v2 fixes: every control sits on one row (an old rule was absolutely positioning the
+   Instagram icon), the inert slot is legible, and a real menu button makes the Arabic
+   nav links reachable on a phone instead of only existing in the DOM. */
+.hv2-bar > *{position:static !important;float:none !important}
+.hv2-ic.off{opacity:.85;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.hv2-ic.menu{display:none;width:auto;padding:0 12px;gap:6px;border-radius:999px;background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.28);color:#fff;font-size:13px;font-weight:600;align-items:center}
+.hv2-menu-tx{white-space:nowrap}
+.hv2-menupanel{position:relative;z-index:2;margin:12px auto 0;max-width:620px}
+.hv2-menupanel .hv2-mp-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;
+  background:rgba(12,18,24,.92);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px}
+.hv2-menupanel a{display:block;padding:9px 10px;border-radius:10px;color:#f6efe2;text-decoration:none;font-size:14px;
+  background:rgba(255,255,255,.05);text-align:center}
+.hv2-menupanel a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:991px){.hv2-ic.menu{display:inline-flex}}
+
+/* v2 pass 3: the menu is its own control in the top bar (hamburger, not a cart), the seven
+   action controls stay on one nowrap row that fits a 320px screen, and the unavailable
+   Instagram slot carries the white camera line while staying inert. */
+body[data-page="home"] .head{background:linear-gradient(135deg,#1b3b5a 0%,#112233 60%,#0c1218 100%)}
+body[data-page="home"] .head::before,body[data-page="home"] .head::after{display:none}
+body[data-page="home"] .head .hrow{display:flex;justify-content:flex-start;min-height:44px;align-items:center;padding:4px 0}
+.hv2-topbtn{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);
+  color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.hv2-topbtn svg{display:block}
+@media(max-width:991px){.hv2-topbtn{display:inline-flex}}
+.hv2-bar{flex-wrap:nowrap;max-width:100%;overflow:visible}
+.hv2-ic.lang{white-space:nowrap;flex:0 0 auto}
+.hv2-ic{flex:0 0 auto}
+@media(max-width:430px){
+  .hv2-bar{gap:7px}
+  .hv2-ic{width:34px;height:34px}
+  .hv2-ic svg{width:18px;height:18px}
+  .hv2-ic.lang{height:34px;padding:0 9px;font-size:12px;gap:5px}
+}
+@media(max-width:360px){
+  .hv2-bar{gap:5px}
+  .hv2-ic{width:30px;height:30px}
+  .hv2-ic svg{width:16px;height:16px}
+  .hv2-ic.lang{height:30px;padding:0 7px;font-size:11px}
+}
+.hv2-ic.off{cursor:not-allowed;pointer-events:none}
+@media(min-width:431px) and (max-width:991px){.hv2-ic.lang{height:34px;padding:0 10px;font-size:12.5px}}
+.hv2-bar{align-items:center}
+body[data-page="home"] .head .hicons{display:none}
+/* pass 4: one emblem only on the home page, the search stays in view, and the opened menu
+   hangs directly under its trigger with Escape / outside-click / focus handling. */
+body[data-page="home"] .head .hrow{position:relative}
+body[data-page="home"] .head .hrow .l2,body[data-page="home"] .head .hrow .hicons{display:none !important}
+body[data-page="home"] .hv2-menupanel{position:absolute;top:calc(100% + 6px);right:0;left:auto;width:min(88vw,330px);
+  margin:0;max-width:none;z-index:20}
+@media(min-width:992px){
+  .hero-v2{padding-top:clamp(8px,1.4vw,18px);padding-bottom:clamp(16px,2.4vw,30px)}
+  .hv2-title{max-width:520px}
+  .hv2-emblem img{width:clamp(220px,23vw,340px)}
+  .hv2-tag{margin-top:4px}
+  .hv2-bar{margin-top:12px}
+  .hv2-search{margin-top:clamp(10px,1.6vw,18px)}
+  .hv2-ringwrap{margin-top:clamp(6px,1.2vw,16px)}
+}
+body[data-page="home"] .hv2-menupanel{position:fixed;top:0;right:8px;left:auto;width:min(88vw,330px);max-height:70vh;
+  overflow:auto;z-index:9999;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+body[data-page="home"] .hv2-menupanel{background:rgba(9,17,32,.985);backdrop-filter:blur(8px)}
