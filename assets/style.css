@@ -2151,3 +2151,104 @@ body[data-page="home"] .hv2-menupanel{position:absolute;top:calc(100% + 6px);rig
 body[data-page="home"] .hv2-menupanel{position:fixed;top:0;right:8px;left:auto;width:min(88vw,330px);max-height:70vh;
   overflow:auto;z-index:9999;box-shadow:0 18px 40px rgba(0,0,0,.55)}
 body[data-page="home"] .hv2-menupanel{background:rgba(9,17,32,.985);backdrop-filter:blur(8px)}
+
+/* ==================== v57: one brand header on every page, and the phone layout
+   his 20 Dec screenshots asked for ====================
+   His words, 6:58-7:01 AM: the product pages still open on the old banner and the old
+   tagline; the ring and the band under it collide; the utility row and the department
+   strip are cut at the edges; the department strip should sit under the search bar on a
+   phone; the search bar is too bulky there. Desktop keeps last night's approved layout. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+
+/* --- inner pages: the hero's band and lockup, no old banner --- */
+body.inner .top::before{
+  background-image:linear-gradient(180deg,rgba(62,21,96,.93) 0%,rgba(38,11,68,.95) 44%,rgba(20,4,40,.97) 100%),url(brand/cover.jpg);
+  background-size:auto,cover;background-position:center,center;background-repeat:no-repeat,no-repeat;
+  opacity:1;-webkit-mask-image:none;mask-image:none}
+body.inner .top::after{content:none;display:none}
+body.inner .navbar{background:#160629;border-bottom-color:rgba(233,197,106,.18)}
+.head.head-in{background-color:transparent;padding:8px 0 10px;border-bottom:0}
+.head.head-in::before,.head.head-in::after{content:none;display:none}
+.head.head-in .hin{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:0}
+.head.head-in .hicons{order:2;flex:0 0 auto;display:flex;align-items:center;margin:0}
+.head.head-in .hin-lock{order:1;display:flex;align-items:center;gap:clamp(8px,1.4vw,16px);text-decoration:none;min-width:0}
+.head.head-in .hin-emblem{width:clamp(44px,5.4vw,58px);height:auto;aspect-ratio:1/1;border-radius:50%;display:block;
+  box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.head.head-in .hin-tx{display:flex;flex-direction:column;align-items:center;min-width:0}
+.head.head-in .hin-title{width:clamp(126px,17vw,196px);height:auto;display:block}
+.head.head-in .wm-tag{display:flex;align-items:center;gap:.4em;width:100%;margin-top:2px}
+.head.head-in .wm-tag .rule{flex:1 1 auto;height:1px;min-width:4px;background:linear-gradient(90deg,rgba(226,180,92,0),#E2B45C)}
+.head.head-in .wm-tag .rule:last-child{background:linear-gradient(270deg,rgba(226,180,92,0),#E2B45C)}
+.head.head-in .wm-tagtxt{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
+  font-size:clamp(9px,.95vw,12.5px);letter-spacing:.05em;white-space:nowrap;direction:ltr;background:none;
+  -webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:#F5E9CF;line-height:1.3}
+.head.head-in .wm-tagtxt b{font-weight:500}
+.head.head-in .wm-tagtxt .w1{color:#72d5e8}
+.head.head-in .wm-tagtxt .w2{color:#f0c36d}
+.head.head-in .wm-tagtxt .w3{color:#e35d7b}
+.head.head-in .search{max-width:520px}
+
+/* --- the ring keeps its own space; nothing is sliced at the bottom edge --- */
+.hv2-ringwrap{margin-top:clamp(10px,2vw,26px);padding-bottom:4px}
+.hv2-ringwrap .montage{min-height:clamp(310px,34vw,400px)}
+.panel b{max-height:2.6em}
+
+/* --- phone: the strip lives under the search, the search is slimmer, the top row fits --- */
+@media(max-width:900px){
+  .head.head-in .hin{gap:8px}
+  .head.head-in .hin-emblem{width:44px}
+  .head.head-in .hin-title{width:clamp(112px,36vw,160px)}
+  .head.head-in .wm-tagtxt{font-size:9.5px}
+  .head.head-in .hicons a{width:32px;height:32px}
+  .head.head-in .search{max-width:100%}
+
+  .hv2-search{margin-top:12px}
+  .hv2-search form{max-width:min(92%,420px);padding:3px;gap:4px}
+  .hv2-search input{padding:7px 6px;font-size:13px}
+  .hv2-search .go{width:34px;height:34px}
+  .hv2-search .go svg,.hv2-search .go .ico{width:17px;height:17px}
+
+  .hv2-ringwrap .montage{min-height:clamp(290px,78vw,350px)}
+  .panel b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* the department strip inside the hero flow */
+  .hero-v2 .navbar{position:relative;top:auto;z-index:3;background:transparent;border:0;
+    margin:10px 0 0;padding:0;box-shadow:none}
+  .hero-v2 .navbar .wrap{min-height:0;padding:2px 0 0;gap:6px;justify-content:flex-start;overflow-x:auto;
+    -webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 20px),transparent 100%);
+    mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 20px),transparent 100%)}
+  .hero-v2 .navbar .allcat{display:none}
+  .hero-v2 .navbar .nitem{flex:0 0 auto}
+}
+@media(max-width:600px){
+  .util .wrap{flex-wrap:nowrap;gap:8px;min-height:28px;font-size:10px;overflow:hidden}
+  .util .sep{display:none}
+  .util a:nth-of-type(2),.util a:nth-of-type(3){display:none}
+  .util .lang{margin-inline-start:auto;padding:2px 8px;font-size:10px}
+}
+
+/* v57b: the phone top row shows every utility link instead of an empty band, the inner
+   header's search pill is the same slim one as the hero's, and on a desktop the lockup
+   sits centred with the icons pinned to the far side. */
+@media(max-width:900px){
+  .util .wrap{display:flex;flex-wrap:nowrap;gap:9px;min-height:30px;font-size:10.5px;justify-content:flex-start;
+    overflow-x:auto;scrollbar-width:none}
+  .util .wrap::-webkit-scrollbar{display:none}
+  .util .sep{display:none !important}
+  .util a{display:inline-flex !important}
+  .util .lang{margin-inline-start:auto;padding:2px 8px;font-size:10px;flex:0 0 auto}
+}
+@media(max-width:900px){
+  .head.head-in .search{max-width:min(94%,420px);padding:3px;gap:4px;margin-top:10px}
+  .head.head-in .search input{padding:7px 10px;font-size:13px}
+  .head.head-in .search .go{width:34px;height:34px}
+  .head.head-in .search .go .ico{width:17px;height:17px}
+}
+@media(min-width:901px){
+  .head.head-in .hin{position:relative;justify-content:center}
+  .head.head-in .hicons{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%)}
+  .head.head-in .hin-title{width:clamp(200px,22vw,290px)}
+  .head.head-in .hin-emblem{width:clamp(56px,6vw,76px)}
+  .head.head-in .wm-tagtxt{font-size:13px}
+}
