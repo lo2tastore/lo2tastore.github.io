@@ -2255,3 +2255,10 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
   .head.head-in .hin-emblem{width:clamp(56px,6vw,76px)}
   .head.head-in .wm-tagtxt{font-size:13px}
 }
+
+/* v58: his Amazon store page gets its own row on /links and a channel entry in the footer.
+   Amazon's own orange keeps the icon readable on the dark row. */
+.lb-btn.store{background:linear-gradient(180deg,rgba(255,153,0,.16),rgba(255,153,0,.05));border-color:rgba(255,153,0,.45)}
+.lb-btn.store:hover,.lb-btn.store:focus-visible{border-color:rgba(255,153,0,.8);background:linear-gradient(180deg,rgba(255,153,0,.24),rgba(255,153,0,.08))}
+.lb-btn.store .ico,.soc-store .ico{fill:#FF9900}
+.foot .soc-store .ico{fill:#FF9900}
