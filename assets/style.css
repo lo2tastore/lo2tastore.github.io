@@ -2262,3 +2262,12 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 .lb-btn.store:hover,.lb-btn.store:focus-visible{border-color:rgba(255,153,0,.8);background:linear-gradient(180deg,rgba(255,153,0,.24),rgba(255,153,0,.08))}
 .lb-btn.store .ico,.soc-store .ico{fill:#FF9900}
 .foot .soc-store .ico{fill:#FF9900}
+
+/* v59: the trademark notice on the links page, under the Arabic disclosure */
+.lb-tm{margin-top:6px;direction:ltr;text-align:center;color:#7B8CA6}
+
+/* v59: the two English notices as a slim strip above the header on every page */
+.noticebar{background:#081020;border-bottom:1px solid rgba(255,255,255,.07);direction:ltr;color:#7C8FA9;font-size:10px;line-height:1.7;letter-spacing:.1px;padding:5px 12px;overflow-wrap:anywhere}
+.noticebar .nb-in{display:block;text-align:center;max-width:1100px;margin:0 auto}
+.noticebar .nb-line{display:block}
+@media(min-width:760px){.noticebar{font-size:10.5px;padding:5px 16px}}
