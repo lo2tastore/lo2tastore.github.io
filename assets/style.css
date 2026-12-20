@@ -2162,12 +2162,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{max-width:100%;overflow-x:clip}
 
 /* --- inner pages: the hero's band and lockup, no old banner --- */
+/* the inner band is the hero's own background, pixel for pixel: same navy gradient,
+   same two soft glows, no separate floral cover (main, 20 Dec 7:10 AM) */
 body.inner .top::before{
-  background-image:linear-gradient(180deg,rgba(62,21,96,.93) 0%,rgba(38,11,68,.95) 44%,rgba(20,4,40,.97) 100%),url(brand/cover.jpg);
-  background-size:auto,cover;background-position:center,center;background-repeat:no-repeat,no-repeat;
+  background-image:linear-gradient(135deg,#1b3b5a 0%,#112233 45%,#0c1218 100%);
+  background-size:auto;background-position:center;background-repeat:no-repeat;
   opacity:1;-webkit-mask-image:none;mask-image:none}
-body.inner .top::after{content:none;display:none}
-body.inner .navbar{background:#160629;border-bottom-color:rgba(233,197,106,.18)}
+body.inner .top::after{content:"";display:block;
+  background:radial-gradient(closest-side,rgba(114,213,232,.16),transparent 70%) left -90px top -160px/640px 640px no-repeat}
+body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 .head.head-in{background-color:transparent;padding:8px 0 10px;border-bottom:0}
 .head.head-in::before,.head.head-in::after{content:none;display:none}
 .head.head-in .hin{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:0}
