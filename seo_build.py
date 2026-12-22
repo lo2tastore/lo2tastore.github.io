@@ -148,11 +148,8 @@ def brand_of(name, en):
 
 
 def load_prices():
-    for name in ("sheet-prices.json", "prices.json"):
-        p = os.path.join(ROOT, "data", name)
-        if os.path.exists(p):
-            break
-    else:
+    p = os.path.join(ROOT, "data", "prices.json")
+    if not os.path.exists(p):
         return {}
     try:
         data = json.load(open(p, encoding="utf-8"))
@@ -312,9 +309,11 @@ def build_title(name, asin, lang, force_code=False):
 
 def process_product(path, asin, lang, prices, twin, stats, rel_path=""):
     h, d = parse_product(path)
+    rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     if not d["name"] or not d["img"] or not d["amz"]:
-        stats["skipped"].append(os.path.relpath(path, ROOT).replace(os.sep, "/"))
+        stats["skipped"].append(rel)
         return None
+    real_asin = bool(re.match(r"^[A-Z0-9]{10}$", asin))
     offer = fresh_offer(asin, prices)
     brand = brand_of(d["name"], d["en"])
     img_abs = SITE + d["img"]
@@ -364,9 +363,12 @@ def process_product(path, asin, lang, prices, twin, stats, rel_path=""):
     crumb = crumbs_ld(d["crumbs"], url)
     if crumb:
         graph.append(crumb)
-    head = head + wrap_block("jsonld", ldjson({"@context": "https://schema.org", "@graph": graph}))
+    if real_asin:
+        head = head + wrap_block("jsonld", ldjson({"@context": "https://schema.org", "@graph": graph}))
+    else:
+        stats["skipped"].append(rel)
 
-    if twin:
+    if twin and real_asin:
         links = ('<link rel="alternate" hreflang="ar-EG" href="%s"><link rel="alternate" hreflang="en" href="%s">'
                  '<link rel="alternate" hreflang="x-default" href="%s">') % (
             url if lang == "ar" else twin, twin if lang == "ar" else url, url if lang == "ar" else twin)
