@@ -197,6 +197,18 @@ def set_title(head, value):
     return head.replace("</head>", tag + "</head>", 1)
 
 
+AR_PRICELINE = "السعر بيتحدّث كل يوم من أمازون. شوف السعر الحالي على أمازون."
+EN_PRICELINE = "The price is updated daily on Amazon. View the current price on Amazon."
+
+
+def strip_prices(h, lang):
+    """قاعدة أمازون: ممنوع نعرض سعر أو توفر من عندنا. بنشيل بلوك السعر ونسيب زر أمازون."""
+    h = re.sub(r'\s*<div class="pricebox"[^>]*>.*?</div>', "", h, flags=re.S)
+    line = EN_PRICELINE if lang == "en" else AR_PRICELINE
+    h = re.sub(r'<p class="priceline">.*?</p>', '<p class="priceline">%s</p>' % line, h, flags=re.S)
+    return h
+
+
 def strip_block(s, name):
     return re.sub(r"<!-- seo:%s:start -->.*?<!-- seo:%s:end -->" % (name, name), "", s, flags=re.S)
 
@@ -309,12 +321,13 @@ def build_title(name, asin, lang, force_code=False):
 
 def process_product(path, asin, lang, prices, twin, stats, rel_path=""):
     h, d = parse_product(path)
+    h = strip_prices(h, lang)
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     if not d["name"] or not d["img"] or not d["amz"]:
         stats["skipped"].append(rel)
         return None
     real_asin = bool(re.match(r"^[A-Z0-9]{10}$", asin))
-    offer = fresh_offer(asin, prices)
+    offer = None  # قاعدة أمازون: ممنوع نعرض سعر أو توفر من عندنا
     brand = brand_of(d["name"], d["en"])
     img_abs = SITE + d["img"]
     url = d["url"] or (SITE + "/" + path.replace(os.sep, "/"))
