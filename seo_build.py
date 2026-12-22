@@ -197,8 +197,8 @@ def set_title(head, value):
     return head.replace("</head>", tag + "</head>", 1)
 
 
-AR_PRICELINE = "السعر بيتحدّث كل يوم من أمازون. شوف السعر الحالي على أمازون."
-EN_PRICELINE = "The price is updated daily on Amazon. View the current price on Amazon."
+AR_PRICELINE = "السعر الحالي على أمازون 👇"
+EN_PRICELINE = "Current price on Amazon 👇"
 
 
 def strip_prices(h, lang):
