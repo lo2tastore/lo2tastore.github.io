@@ -159,7 +159,8 @@ def load_prices():
 
 
 def fresh_offer(asin, prices):
-    """(السعر, آخر يوم صلاحية) لو السعر رقم > ٠ وقراءته أقل من ٢٤ ساعة، وإلا None."""
+    """ممنوع عرض أي سعر (شرط أمازون): بترجع None دائمًا."""
+    return None
     rec = prices.get(asin)
     if not isinstance(rec, dict):
         return None
@@ -195,18 +196,6 @@ def set_title(head, value):
     if re.search(r"<title>.*?</title>", head, re.S):
         return re.sub(r"<title>.*?</title>", lambda m: tag, head, count=1, flags=re.S)
     return head.replace("</head>", tag + "</head>", 1)
-
-
-AR_PRICELINE = "السعر الحالي على أمازون 👇"
-EN_PRICELINE = "Current price on Amazon 👇"
-
-
-def strip_prices(h, lang):
-    """قاعدة أمازون: ممنوع نعرض سعر أو توفر من عندنا. بنشيل بلوك السعر ونسيب زر أمازون."""
-    h = re.sub(r'\s*<div class="pricebox"[^>]*>.*?</div>', "", h, flags=re.S)
-    line = EN_PRICELINE if lang == "en" else AR_PRICELINE
-    h = re.sub(r'<p class="priceline">.*?</p>', '<p class="priceline">%s</p>' % line, h, flags=re.S)
-    return h
 
 
 def strip_block(s, name):
@@ -304,7 +293,7 @@ def build_desc(name, cat, asin, offer, lang):
 
 
 def build_title(name, asin, lang, force_code=False):
-    suffix = " — Price in Egypt | Lo2ta Store" if lang == "en" else " — سعر في مصر | لقطة ستور"
+    suffix = " | Lo2ta Store" if lang == "en" else " | لقطة ستور"
     base = name
     for cand in (name, short_name(name)):
         if len(cand) + len(suffix) <= 72:
@@ -319,15 +308,24 @@ def build_title(name, asin, lang, force_code=False):
     return base + suffix
 
 
+PRICEBOX_RE = re.compile(r'<div class="pricebox"[^>]*>.*?</div>\s*', re.S)
+PRICELINE_RE = re.compile(r'<p class="priceline">.*?</p>\s*', re.S)
+
+
+def strip_prices(tail):
+    """يشيل صندوق السعر وسطر السعر من جسم الصفحة (شرط أمازون: ممنوع عرض أسعار)."""
+    tail = PRICEBOX_RE.sub("", tail)
+    return PRICELINE_RE.sub("", tail)
+
+
 def process_product(path, asin, lang, prices, twin, stats, rel_path=""):
     h, d = parse_product(path)
-    h = strip_prices(h, lang)
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     if not d["name"] or not d["img"] or not d["amz"]:
         stats["skipped"].append(rel)
         return None
     real_asin = bool(re.match(r"^[A-Z0-9]{10}$", asin))
-    offer = None  # قاعدة أمازون: ممنوع نعرض سعر أو توفر من عندنا
+    offer = fresh_offer(asin, prices)
     brand = brand_of(d["name"], d["en"])
     img_abs = SITE + d["img"]
     url = d["url"] or (SITE + "/" + path.replace(os.sep, "/"))
@@ -387,6 +385,7 @@ def process_product(path, asin, lang, prices, twin, stats, rel_path=""):
             url if lang == "ar" else twin, twin if lang == "ar" else url, url if lang == "ar" else twin)
         head = head + wrap_block("hreflang", links)
 
+    tail = strip_prices(tail)
     stats["products"] += 1
     stats["offers"] += 1 if offer else 0
     stats["brand"] += 1 if brand else 0
@@ -572,17 +571,6 @@ def duplicate_titles(dup_names):
     return dups
 
 
-def drop_public_prices():
-    """قاعدة أمازون: سجلات الأسعار داخلية بس. أي ملف أسعار في الريبو العام بيتشال."""
-    removed = []
-    for name in ("sheet-prices.json", "prices.json"):
-        p = os.path.join(ROOT, "data", name)
-        if os.path.exists(p):
-            os.remove(p)
-            removed.append("data/" + name)
-    return removed
-
-
 def main():
     prices = load_prices()
     stats = {"products": 0, "offers": 0, "brand": 0, "skipped": [], "changed": set(),
@@ -640,15 +628,12 @@ def main():
                 stats["changed"].add(rel)
 
     skipped = set(stats["skipped"]) | {"404.html", "en/404.html"}
-    removed = drop_public_prices()
-    if removed:
-        stats["changed"].add("data/sheet-prices.json")
     n = build_sitemap(stats["changed"], skipped)
     print(json.dumps({"product_pages": stats["products"], "with_offers": stats["offers"],
                       "with_brand": stats["brand"], "skipped_pages": len(stats["skipped"]),
                       "changed_files": len(stats["changed"]), "sitemap_urls": n,
                       "robots_updated": ensure_robots(), "price_rows": len(prices),
-                      "dup_names": len(stats["dup_names"]), "removed_price_files": removed}, ensure_ascii=False, indent=1))
+                      "dup_names": len(stats["dup_names"])}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
