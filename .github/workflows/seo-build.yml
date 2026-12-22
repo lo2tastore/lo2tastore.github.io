@@ -1,7 +1,7 @@
 # Lo2ta Store — بناء السيو التقني (JSON-LD + عناوين/أوصاف + sitemap)
-# بيشتغل يدوي من تبويب Actions، وكمان كل يوم الساعة 03:40 UTC بعد فحص اللينكات،
-# عشان لو النشر اليومي أعاد توليد الصفحات يرجّع السيو عليها تاني.
-# القراءة بس من الريبو: مفيش أي طلب على أمازون، والأسعار بتيجي من data/prices.json.
+# الفرع main محمي ضد الدفع المباشر، فالشغل بيتحفظ على فرع seo/auto وبيتفتح PR،
+# ولو الـPR مسموح يدمج نفسه بيتدمج تلقائي، غير كده بيتساب مفتوح لحد ما يتمرّج.
+# القراءة من الريبو بس: مفيش أي طلب على أمازون، والأسعار بتيجي من data/sheet-prices.json.
 name: SEO build
 on:
   workflow_dispatch:
@@ -9,6 +9,7 @@ on:
     - cron: "40 3 * * *"
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: seo-build
   cancel-in-progress: false
@@ -22,14 +23,21 @@ jobs:
           fetch-depth: 0
       - name: Apply technical SEO
         run: python3 seo_build.py
-      - name: Commit if changed
+      - name: Commit on a branch and open a PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "lo2ta-seo"
           git config user.email "seo@lo2ta.local"
+          git checkout -B seo/auto
           git add -A
           if git diff --cached --quiet; then
             echo "no changes"
-          else
-            git commit -m "seo: JSON-LD + meta + sitemap $(date -u +%FT%TZ)"
-            git push
+            exit 0
           fi
+          git commit -m "seo: JSON-LD + meta + sitemap $(date -u +%FT%TZ)"
+          git push -f origin seo/auto
+          gh pr create --base main --head seo/auto \
+            --title "SEO: JSON-LD + meta + sitemap" \
+            --body "Auto-generated technical SEO build (JSON-LD Product, meta titles/descriptions, sitemap lastmod)." || true
+          gh pr merge seo/auto --squash --delete-branch || echo "merge blocked: PR left open for the owner"
