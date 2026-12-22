@@ -2271,3 +2271,9 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 .noticebar .nb-in{display:block;text-align:center;max-width:1100px;margin:0 auto}
 .noticebar .nb-line{display:block}
 @media(min-width:760px){.noticebar{font-size:10.5px;padding:5px 16px}}
+
+/* price on the product page: a figure only with its reading time */
+.pricebox{display:flex;align-items:baseline;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
+.pricebox .pv{font-family:'Noto Kufi Arabic',sans-serif;font-size:26px;font-weight:800;color:#FFD479;letter-spacing:0}
+.pricebox .pwhen{font-size:12px;color:rgba(245,240,228,.72);font-family:'Noto Kufi Arabic',sans-serif}
+@media (max-width:480px){.pricebox .pv{font-size:23px}}
