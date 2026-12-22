@@ -1,0 +1,35 @@
+# Lo2ta Store — بناء السيو التقني (JSON-LD + عناوين/أوصاف + sitemap)
+# بيشتغل يدوي من تبويب Actions، وكمان كل يوم الساعة 03:40 UTC بعد فحص اللينكات،
+# عشان لو النشر اليومي أعاد توليد الصفحات يرجّع السيو عليها تاني.
+# القراءة بس من الريبو: مفيش أي طلب على أمازون، والأسعار بتيجي من data/prices.json.
+name: SEO build
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 3 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: seo-build
+  cancel-in-progress: false
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply technical SEO
+        run: python3 seo_build.py
+      - name: Commit if changed
+        run: |
+          git config user.name "lo2ta-seo"
+          git config user.email "seo@lo2ta.local"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "seo: JSON-LD + meta + sitemap $(date -u +%FT%TZ)"
+            git push
+          fi
