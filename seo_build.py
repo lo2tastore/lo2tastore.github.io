@@ -572,6 +572,17 @@ def duplicate_titles(dup_names):
     return dups
 
 
+def drop_public_prices():
+    """قاعدة أمازون: سجلات الأسعار داخلية بس. أي ملف أسعار في الريبو العام بيتشال."""
+    removed = []
+    for name in ("sheet-prices.json", "prices.json"):
+        p = os.path.join(ROOT, "data", name)
+        if os.path.exists(p):
+            os.remove(p)
+            removed.append("data/" + name)
+    return removed
+
+
 def main():
     prices = load_prices()
     stats = {"products": 0, "offers": 0, "brand": 0, "skipped": [], "changed": set(),
@@ -629,12 +640,15 @@ def main():
                 stats["changed"].add(rel)
 
     skipped = set(stats["skipped"]) | {"404.html", "en/404.html"}
+    removed = drop_public_prices()
+    if removed:
+        stats["changed"].add("data/sheet-prices.json")
     n = build_sitemap(stats["changed"], skipped)
     print(json.dumps({"product_pages": stats["products"], "with_offers": stats["offers"],
                       "with_brand": stats["brand"], "skipped_pages": len(stats["skipped"]),
                       "changed_files": len(stats["changed"]), "sitemap_urls": n,
                       "robots_updated": ensure_robots(), "price_rows": len(prices),
-                      "dup_names": len(stats["dup_names"])}, ensure_ascii=False, indent=1))
+                      "dup_names": len(stats["dup_names"]), "removed_price_files": removed}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
