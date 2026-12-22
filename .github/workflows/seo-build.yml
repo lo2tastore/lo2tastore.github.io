@@ -1,12 +1,19 @@
 # Lo2ta Store — بناء السيو التقني (JSON-LD + عناوين/أوصاف + sitemap)
-# الفرع main محمي ضد الدفع المباشر، فالشغل بيتحفظ على فرع seo/auto وبيتفتح PR،
-# ولو الـPR مسموح يدمج نفسه بيتدمج تلقائي، غير كده بيتساب مفتوح لحد ما يتمرّج.
+# بيشتغل: يدوي، وكل يوم 03:40 UTC، وبعد أي نشر بيلمس صفحات المنتجات.
+# لو الفرع main قبل الدفع المباشر بيدفع عليه؛ لو مرفوض بيدفع فرع seo/auto ويفتح PR.
 # القراءة من الريبو بس: مفيش أي طلب على أمازون، والأسعار بتيجي من data/sheet-prices.json.
 name: SEO build
 on:
   workflow_dispatch:
   schedule:
     - cron: "40 3 * * *"
+  push:
+    paths:
+      - "p/**"
+      - "en/p/**"
+      - "index.html"
+      - "en/index.html"
+      - "data/sheet-prices.json"
 permissions:
   contents: write
   pull-requests: write
@@ -23,21 +30,25 @@ jobs:
           fetch-depth: 0
       - name: Apply technical SEO
         run: python3 seo_build.py
-      - name: Commit on a branch and open a PR
+      - name: Commit
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "lo2ta-seo"
           git config user.email "seo@lo2ta.local"
-          git checkout -B seo/auto
           git add -A
           if git diff --cached --quiet; then
             echo "no changes"
             exit 0
           fi
           git commit -m "seo: JSON-LD + meta + sitemap $(date -u +%FT%TZ)"
-          git push -f origin seo/auto
-          gh pr create --base main --head seo/auto \
-            --title "SEO: JSON-LD + meta + sitemap" \
-            --body "Auto-generated technical SEO build (JSON-LD Product, meta titles/descriptions, sitemap lastmod)." || true
-          gh pr merge seo/auto --squash --delete-branch || echo "merge blocked: PR left open for the owner"
+          if git push origin HEAD:main; then
+            echo "pushed to main"
+          else
+            git checkout -B seo/auto
+            git push -f origin seo/auto
+            gh pr create --base main --head seo/auto \
+              --title "SEO: JSON-LD + meta + sitemap" \
+              --body "Auto-generated technical SEO build." || true
+            echo "main is protected: branch seo/auto pushed, PR left for the owner"
+          fi
