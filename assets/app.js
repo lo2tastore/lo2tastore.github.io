@@ -823,7 +823,7 @@ window.__sweepWatch();
       for (var i = 0; i < panels.length; i++){
         var a = (base + i * step) % 360;
         if (a > 180) a -= 360; if (a < -180) a += 360;
-        panels[i].classList.toggle('cap-off', Math.abs(a) > 58);
+        panels[i].classList.toggle('cap-off', Math.abs(a) > 68);
       }
     }
     requestAnimationFrame(tick);
