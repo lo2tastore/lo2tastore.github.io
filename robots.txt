@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lo2tastore.github.io/sitemap.xml
