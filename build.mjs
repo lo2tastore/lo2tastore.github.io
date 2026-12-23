@@ -1,5 +1,6 @@
 // Lo2ta Store static builder (deal-store layout). Node 18+, no deps. -> ./dist
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -817,7 +818,7 @@ for (const sh of TYPE_SHELF) {
     </div></div>`));
 }
 
-write('index.html', page(`${cfg.brand.nameAr} - ${cfg.brand.nameEn}`, 'مختارات من اللبس والأحذية والشنط والساعات والعطور، كل قطعة بصفحتها ورابطها.', site + '/', 'home', home));
+write('index.html', page(`${cfg.brand.nameAr} - ${cfg.brand.nameEn}`, 'مختارات من اللبس والأحذية والشنط والساعات والعطور، كل قطعة بصفحتها ورابطها.', site + '/', 'home', home + siteLd()));
 
 // ---- categories ----------------------------------------------------------
 // One grid per category, not one grid per type: with 20 products a grid per type
@@ -918,7 +919,7 @@ for (const p of products) {
         </div>
       </div>
       ${related.length ? `<section style="margin-top:26px"><div class="shead"><h2 style="font-size:16px">من نفس القسم</h2><a class="va" href="${u('c/' + c.slug + '.html')}">القسم كله</a></div><div class="grid">${related.map((x) => card(x)).join('')}</div></section>` : ''}
-    </div></div>`, imgOf(p) ? BASE + 'assets/share/' + p.asin + '.jpg' : ''));
+    </div></div>${productLd(p)}`, imgOf(p) ? BASE + 'assets/share/' + p.asin + '.jpg' : ''));
 }
 
 // ---- edits / articles / policy / search / saved -------------------------
@@ -1337,9 +1338,58 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
 
 console.log(`built ${out.length} pages, ${products.length} products, ${liveDepts.length}/${depts.length} departments, tag=${TAG}, source=${env.source}, guard=ok`);
 
+
+// ---- structured data + sitemap dates -------------------------------------
+// Product markup carries the facts a search engine needs to understand the page.
+// It deliberately has no offers, no price and no availability: the site never states a
+// price, and availability changes on Amazon's side minute by minute.
+function productLd(p) {
+  const img = imgOf(p);
+  const obj = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.titleAr,
+    description: p.copyAr,
+    sku: p.asin,
+    url: site + '/p/' + p.asin + '.html',
+    brand: { '@type': 'Brand', name: (p.brand || cfg.brand.nameAr) },
+  };
+  if (img) obj.image = [img.startsWith('http') ? img : ORIGIN + '/' + img.replace(/^\/+/, '')];
+  return '<script type="application/ld+json">' + JSON.stringify(obj) + '</script>';
+}
+function siteLd() {
+  const logo = ORIGIN + '/assets/' + (fs.existsSync(path.join(ROOT, 'assets/logo.png')) ? 'logo.png' : 'icon.png');
+  return '<script type="application/ld+json">' + JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', name: cfg.brand.nameAr, alternateName: cfg.brand.nameEn, url: site + '/', inLanguage: 'ar' },
+      { '@type': 'Organization', name: cfg.brand.nameAr, url: site + '/', logo, sameAs: (cfg.socials || []).filter(Boolean) },
+    ],
+  }) + '</script>';
+}
+// A page's lastmod is the last commit that touched the source it is generated from, so the
+// date means something. Falls back to the build day only when git history is unavailable.
+const GIT_DAY = (() => { try { return execSync('git log -1 --format=%cs', { cwd: ROOT }).toString().trim(); } catch (e) { return new Date().toISOString().slice(0, 10); } })();
+const _lm = new Map();
+function lastmod(srcPath) {
+  if (_lm.has(srcPath)) return _lm.get(srcPath);
+  let d = '';
+  try { d = execSync('git log -1 --format=%cs -- ' + JSON.stringify(srcPath), { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { d = ''; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) d = GIT_DAY;
+  _lm.set(srcPath, d);
+  return d;
+}
+function pageSource(f) {
+  if (/^p\/f\d+\.html$/.test(f)) return 'founder/pages/' + f.slice(2);
+  if (/^p\/.+\.html$/.test(f)) return 'data/products.csv';
+  if (/^a\//.test(f)) return 'data/articles.json';
+  if (/^e\//.test(f)) return 'data/edits.json';
+  return 'build.mjs';
+}
+
 // ---- sitemap + robots (written after staging so every page is listed) ----
 const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html$');
-const urls = out.filter((f) => f.endsWith('.html') && f !== '404.html' && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc></url>`).join('\n');
+const urls = out.filter((f) => f.endsWith('.html') && f !== '404.html' && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
 fs.writeFileSync(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
 fs.writeFileSync(path.join(ROOT, 'dist/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log(`sitemap: ${urls ? urls.split('\n').length : 0} urls`);
