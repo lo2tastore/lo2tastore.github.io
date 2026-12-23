@@ -1,0 +1,26 @@
+name: materialize-source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: extract the source archive into plain files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "lo2ta-bot"
+          git config user.email "bot@lo2ta.local"
+          git checkout -b vendor-source
+          tar -xzf source.tar.gz
+          rm -f source.tar.gz
+          sed -i '/name: unpack source/,+1d' .github/workflows/daily-build.yml
+          git add -A
+          git commit -m "vendor the site source as plain files"
+          git push origin vendor-source
+          gh pr create --base main --head vendor-source --title "Vendor site source as plain files" --body "Extracted from source.tar.gz, archive removed, and the daily build now reads build.mjs, data/, tools/ and founder/ directly." || true
