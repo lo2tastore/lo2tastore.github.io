@@ -15,7 +15,18 @@ const cats = read('data/categories.json').sort((a, b) => a.order - b.order);
 // Rows marked in the sheet as hold (no real photo yet) stay in data/products.csv and
 // in the review sheet, and never reach a page, a card, the search index or the sitemap.
 const allRows = read('data/products.json');
-const products = allRows.filter((p) => !p.hold);
+// ASINs read live as out of stock sit in data/out-of-stock.txt, one per line, # for a
+// comment. That file is the only source for this: a listing leaves the catalogue, the
+// home rows and the sitemap while its ASIN is listed there, and comes back the moment the
+// ASIN is removed again. Nothing is hidden by name or by hand.
+const OOS = new Set((() => {
+  try {
+    return fs.readFileSync(path.join(ROOT, 'data/out-of-stock.txt'), 'utf8')
+      .split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#'));
+  } catch (e) { return []; }
+})());
+if (OOS.size) console.log('out of stock: ' + OOS.size + ' ASINs excluded from the build');
+const products = allRows.filter((p) => !p.hold && !OOS.has(p.asin));
 const PRICES = (() => { try { return read('data/prices.json'); } catch (e) { return {}; } })();
 const edits = read('data/edits.json');
 const articles = read('data/articles.json');
