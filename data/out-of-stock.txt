@@ -93,3 +93,7 @@ B0HKTM8ZM2
 B0HRFRMJPT
 B0HRSCNMF7
 B0HSRVD7ZM
+
+# B0G5LJPXQL — pulled 2026-12-23: Amazon page has no buy box (reported by main).
+# It comes back by itself when the daily availability probe sees a buy box again.
+B0G5LJPXQL
