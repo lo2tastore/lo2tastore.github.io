@@ -53,7 +53,10 @@ def expected_crumb(html):
 
 # 1. founder pages = pack minus the two reviewed edits
 bad, typed_n, dept_n = [], 0, 0
-for e in founder:
+PACK_OK = os.path.isdir(PACK)
+if not PACK_OK:
+    print('regress: founder reference pack not present in this tree; founder page comparison skipped')
+for e in (founder if PACK_OK else []):
     a = e['asin']
     dist_p = os.path.join(DIST, 'p', a + '.html')
     src_p = os.path.join(SRC, a + '.html')
