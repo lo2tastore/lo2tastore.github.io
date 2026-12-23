@@ -97,3 +97,29 @@ B0HSRVD7ZM
 # B0G5LJPXQL — pulled 2026-12-23: Amazon page has no buy box (reported by main).
 # It comes back by itself when the daily availability probe sees a buy box again.
 B0G5LJPXQL
+# --- 2026-12-23 14:31 — synced from sheet column W «التوافر» (read 09:35 today). ---
+# Added: 24 ASINs whose cell says غير متاح and were not in this file.
+B0C6H1L18C
+B014HVAO80
+B091J545Z9
+B0843SMRLC
+B0F5NL8YD1
+B0924YK2XX
+B082RJLL6Z
+B091Q885YT
+B0G816GXW7
+B0FP9F3GBC
+B0HKSX1SYZ
+B0CW3MF3SV
+B0FBRYFWQZ
+B096L5RG5Q
+B0HKTKKDMF
+B0CJRXG38G
+B07JPH531T
+B097T6JR5C
+B07K5JKDZ1
+B07GZNGZ5N
+B0BXT3965N
+B008IU6P9O
+B0DDPZC2S6
+B0CPJ7P398
