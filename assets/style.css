@@ -2327,3 +2327,21 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
   .hero-v2 .ring .panel b{font-size:13.5px;padding:12px 13px}
   .hv2-ringwrap .montage{min-height:clamp(300px,32vw,400px)}
 }
+
+
+/* v62: the desktop stage steps instead of spinning. Three cards stand still and square-on
+   for four seconds, then the row slides one card over about a second, then it rests again.
+   At rest nothing is edge-on, so every product on the stage is readable; the cards that
+   leave the stage are simply off the strip and clipped. The phone keeps the turning ring. */
+.hv2-carousel{display:none}
+@media(min-width:901px){
+  .hero-v2 .hv2-ringwrap{display:none}
+  .hv2-carousel{display:block;position:relative;z-index:1;margin-top:clamp(10px,2vw,26px)}
+  .hcar-view{overflow:hidden;margin:0 auto;width:calc(3 * clamp(150px,16vw,222px) + 2 * clamp(16px,3.2vw,52px) + 6px)}
+  .hcar-track{display:flex;gap:clamp(16px,3.2vw,52px);direction:ltr;justify-content:flex-start;
+    transition:transform .9s cubic-bezier(.4,0,.2,1);will-change:transform}
+  .hcar-track .hcard{position:relative;left:auto;top:auto;margin:0;transform:none;
+    width:clamp(150px,16vw,222px);aspect-ratio:4/5;height:auto;flex:0 0 auto;border-radius:18px}
+  .hcar-track .hcard b{font-size:13.5px;padding:12px 13px}
+  .hero-v2 .hv2-carousel + .hv2-ringwrap{display:none}
+}

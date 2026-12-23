@@ -830,3 +830,35 @@ window.__sweepWatch();
   }
   requestAnimationFrame(tick);
 })();
+
+
+/* ===================== v62: the desktop stage steps, it does not spin =========
+   Three cards rest square-on for four seconds, then the strip slides one card
+   over about a second, then it rests again. Nothing is edge-on while it rests.
+   The phone keeps the turning ring, so this only runs above 900px. */
+(function(){
+  var box = document.querySelector('[data-carousel]');
+  if (!box) return;
+  var track = box.querySelector('[data-track]');
+  if (!track) return;
+  var cards = [].slice.call(track.children);
+  if (cards.length < 4) return;
+  var i = 0, timer = null;
+  var wide = window.matchMedia('(min-width: 901px)');
+  function step(){
+    var w = cards[0].getBoundingClientRect().width;
+    var g = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+    track.style.transform = 'translateX(' + (-i * (w + g)) + 'px)';
+  }
+  function advance(){
+    i = (i + 1) % (cards.length - 2);
+    step();
+  }
+  function start(){ stop(); if (wide.matches) timer = setInterval(advance, 5000); }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  if (wide.addEventListener) wide.addEventListener('change', function(){ i = 0; step(); start(); });
+  window.addEventListener('resize', step);
+  box.addEventListener('pointerenter', stop);
+  box.addEventListener('pointerleave', start);
+  step(); start();
+})();
