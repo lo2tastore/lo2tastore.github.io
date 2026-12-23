@@ -1,0 +1,1436 @@
+[
+ {
+  "slug": "fashion",
+  "ar": "الموضة",
+  "en": "Fashion",
+  "node": "18018165031",
+  "bestsellers": "fashion",
+  "maps": [
+   "women",
+   "men",
+   "kids"
+  ],
+  "subs": [
+   {
+    "node": "21845143031",
+    "ar": "أطفال",
+    "en": "Baby"
+   },
+   {
+    "node": "21845141031",
+    "ar": "أولاد",
+    "en": "Boys"
+   },
+   {
+    "node": "21845142031",
+    "ar": "بنات",
+    "en": "Girls"
+   },
+   {
+    "node": "21845148031",
+    "ar": "شنط سفر",
+    "en": "Luggage & Travel Gear"
+   },
+   {
+    "node": "21845147031",
+    "ar": "رجال",
+    "en": "Men"
+   },
+   {
+    "node": "22408908031",
+    "ar": "أزياء مناسبات",
+    "en": "Novelty & Special Use"
+   },
+   {
+    "node": "21845146031",
+    "ar": "إكسسوارات وأحذية",
+    "en": "Shoe, Jewelry & Watch Accessories"
+   },
+   {
+    "node": "26969937031",
+    "ar": "ملابس رياضية",
+    "en": "Sport Specific Clothing"
+   },
+   {
+    "node": "22288980031",
+    "ar": "أزياء تقليدية",
+    "en": "Traditional & Cultural Wear"
+   },
+   {
+    "node": "21845144031",
+    "ar": "يونيفورم وأمان",
+    "en": "Uniforms, Work & Safety"
+   },
+   {
+    "node": "21845145031",
+    "ar": "نساء",
+    "en": "Women"
+   }
+  ]
+ },
+ {
+  "slug": "beauty",
+  "ar": "الجمال والعطور",
+  "en": "Beauty",
+  "node": null,
+  "bestsellers": "beauty",
+  "maps": [
+   "beauty"
+  ],
+  "subs": [
+   {
+    "node": "21826027031",
+    "ar": "الاستحمام والعناية بالجسم",
+    "en": "Bath & Body"
+   },
+   {
+    "node": "21826026031",
+    "ar": "عطور",
+    "en": "Fragrances"
+   },
+   {
+    "node": "21826029031",
+    "ar": "العناية بالشعر",
+    "en": "Hair Care"
+   },
+   {
+    "node": "21826032031",
+    "ar": "مكياج",
+    "en": "Makeup"
+   },
+   {
+    "node": "21826024031",
+    "ar": "العناية بالأظافر",
+    "en": "Manicure & Pedicure"
+   },
+   {
+    "node": "21826031031",
+    "ar": "أجهزة الصالون",
+    "en": "Salon & Spa Equipment"
+   },
+   {
+    "node": "21826028031",
+    "ar": "الحلاقة وإزالة الشعر",
+    "en": "Shaving & Hair Removal"
+   },
+   {
+    "node": "21826030031",
+    "ar": "العناية بالبشرة",
+    "en": "Skin Care"
+   },
+   {
+    "node": "224479446031",
+    "ar": "عدسات الأسنان",
+    "en": "Teeth Veneers"
+   },
+   {
+    "node": "21826025031",
+    "ar": "أدوات وإكسسوارات",
+    "en": "Tools & Accessories"
+   }
+  ]
+ },
+ {
+  "slug": "electronics",
+  "ar": "الإلكترونيات",
+  "en": "Electronics",
+  "node": "18018102031",
+  "bestsellers": "electronics",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21832873031",
+    "ar": "كاميرات وتصوير",
+    "en": "Camera & Photo"
+   },
+   {
+    "node": "21832871031",
+    "ar": "إلكترونيات السيارات",
+    "en": "Car & Vehicle Electronics"
+   },
+   {
+    "node": "21832872031",
+    "ar": "كمبيوتر ومكونات",
+    "en": "Computers, Components & Accessories"
+   },
+   {
+    "node": "21832869031",
+    "ar": "سماعات وإيربودز",
+    "en": "Headphones, Earbuds & Accessories"
+   },
+   {
+    "node": "21832880031",
+    "ar": "صوتيات منزلية",
+    "en": "Hi-Fi & Home Audio"
+   },
+   {
+    "node": "21832881031",
+    "ar": "شاشات وهوم ثيتر",
+    "en": "Home Theater, TV & Video"
+   },
+   {
+    "node": "21832870031",
+    "ar": "بطاريات وشواحن",
+    "en": "Household Batteries & Chargers"
+   },
+   {
+    "node": "21832868031",
+    "ar": "موبايلات واتصالات",
+    "en": "Mobile Phones & Communication"
+   },
+   {
+    "node": "21832877031",
+    "ar": "صوتيات محمولة",
+    "en": "Portable Sound & Vision"
+   },
+   {
+    "node": "21832874031",
+    "ar": "ملحقات الطاقة",
+    "en": "Power Accessories"
+   },
+   {
+    "node": "85438422031",
+    "ar": "أجهزة لاسلكي",
+    "en": "Radio Communication"
+   },
+   {
+    "node": "21832876031",
+    "ar": "ملاحة و GPS",
+    "en": "Sat Nav, GPS, Navigation & Accessories"
+   },
+   {
+    "node": "21832882031",
+    "ar": "تليفونات",
+    "en": "Telephones, VoIP & Accessories"
+   },
+   {
+    "node": "85438420031",
+    "ar": "ضمانات",
+    "en": "Warranties"
+   },
+   {
+    "node": "21832878031",
+    "ar": "أجهزة قابلة للارتداء",
+    "en": "Wearable Technology"
+   },
+   {
+    "node": "21832875031",
+    "ar": "قارئات كتب",
+    "en": "eBook Readers & Accessories"
+   }
+  ]
+ },
+ {
+  "slug": "mobiles",
+  "ar": "موبايلات",
+  "en": "Mobiles",
+  "node": "21832883031",
+  "bestsellers": "",
+  "maps": [],
+  "subs": []
+ },
+ {
+  "slug": "home",
+  "ar": "المنزل والمطبخ",
+  "en": "Home & Kitchen",
+  "node": "18021933031",
+  "bestsellers": "home",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21863795031",
+    "ar": "لوحات فنية",
+    "en": "Artwork"
+   },
+   {
+    "node": "21863800031",
+    "ar": "مستلزمات الحمام",
+    "en": "Bath"
+   },
+   {
+    "node": "21863793031",
+    "ar": "مفروشات",
+    "en": "Bedding & Linen"
+   },
+   {
+    "node": "21863796031",
+    "ar": "أثاث",
+    "en": "Furniture"
+   },
+   {
+    "node": "21863797031",
+    "ar": "ديكور المنزل",
+    "en": "Home Décor"
+   },
+   {
+    "node": "21863792031",
+    "ar": "أجهزة منزلية",
+    "en": "Household Appliances"
+   },
+   {
+    "node": "21863798031",
+    "ar": "مكانس وأدوات نظافة",
+    "en": "Household Cleaning Tools & Vacuums"
+   },
+   {
+    "node": "21863794031",
+    "ar": "المطبخ",
+    "en": "Kitchen"
+   },
+   {
+    "node": "21863791031",
+    "ar": "غسيل ومكوى",
+    "en": "Laundry, Steaming & Ironing"
+   },
+   {
+    "node": "21863799031",
+    "ar": "تنظيم وتخزين",
+    "en": "Storage & Organization"
+   },
+   {
+    "node": "21863790031",
+    "ar": "سلات ومخلفات",
+    "en": "Waste & Recycling"
+   }
+  ]
+ },
+ {
+  "slug": "appliances",
+  "ar": "الأجهزة المنزلية",
+  "en": "Appliances",
+  "node": "21863792031",
+  "bestsellers": "",
+  "maps": [],
+  "subs": []
+ },
+ {
+  "slug": "supermarket",
+  "ar": "السوبر ماركت",
+  "en": "Grocery",
+  "node": "26082334031",
+  "bestsellers": "grocery",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21840237031",
+    "ar": "أطعمة أطفال",
+    "en": "Baby Foods"
+   },
+   {
+    "node": "21840233031",
+    "ar": "مخبوزات",
+    "en": "Bakery"
+   },
+   {
+    "node": "88358291031",
+    "ar": "حبوب إفطار",
+    "en": "Breakfast Cereal"
+   },
+   {
+    "node": "21840243031",
+    "ar": "معلبات وأطعمة معبأة",
+    "en": "Canned, Jarred & Packaged Foods"
+   },
+   {
+    "node": "21840248031",
+    "ar": "قهوة وشاي ومشروبات",
+    "en": "Coffee, Tea & Beverages"
+   },
+   {
+    "node": "21840234031",
+    "ar": "مستلزمات طبخ وخبز",
+    "en": "Cooking & Baking Supplies"
+   },
+   {
+    "node": "21840241031",
+    "ar": "ألبان وبيض وبدائل نباتية",
+    "en": "Dairy, Eggs & Plant-Based Alternatives"
+   },
+   {
+    "node": "21840244031",
+    "ar": "لحوم وأجبان طازجة",
+    "en": "Deli & Over the Counter"
+   },
+   {
+    "node": "21840251031",
+    "ar": "بقول وأرز ومكرونة",
+    "en": "Dried Pulses, Rice & Pasta"
+   },
+   {
+    "node": "21840250031",
+    "ar": "أسماك ومأكولات بحرية",
+    "en": "Fish & Seafood"
+   },
+   {
+    "node": "21840240031",
+    "ar": "أطعمة طازجة ومبردة",
+    "en": "Fresh & Chilled Food"
+   },
+   {
+    "node": "21840235031",
+    "ar": "مجمدات",
+    "en": "Frozen"
+   },
+   {
+    "node": "21840238031",
+    "ar": "فواكه وخضروات",
+    "en": "Fruits & Vegetables"
+   },
+   {
+    "node": "21840245031",
+    "ar": "سلال هدايا",
+    "en": "Gift Baskets & Gourmet Gifts"
+   },
+   {
+    "node": "21840236031",
+    "ar": "أعشاب وتوابل",
+    "en": "Herbs, Spices & Seasonings"
+   },
+   {
+    "node": "21840239031",
+    "ar": "مربى وعسل",
+    "en": "Jams, Honey & Spreads"
+   },
+   {
+    "node": "21840253031",
+    "ar": "بدائل لحوم",
+    "en": "Meat Substitutes"
+   },
+   {
+    "node": "21840242031",
+    "ar": "لحوم ودواجن",
+    "en": "Meat, Poultry & Game"
+   },
+   {
+    "node": "21840249031",
+    "ar": "زيوت وخل وتتبيلات",
+    "en": "Oils, Vinegars & Salad Dressings"
+   },
+   {
+    "node": "21840254031",
+    "ar": "صوصات وتتبيلات",
+    "en": "Sauces, Gravies & Marinades"
+   },
+   {
+    "node": "21840247031",
+    "ar": "سناكس وحلويات",
+    "en": "Snacks & Sweets"
+   }
+  ]
+ },
+ {
+  "slug": "toys",
+  "ar": "الدمى والألعاب",
+  "en": "Toys",
+  "node": "18022503031",
+  "bestsellers": "toys",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21859951031",
+    "ar": "أعمال يدوية",
+    "en": "Arts & Crafts"
+   },
+   {
+    "node": "21859954031",
+    "ar": "ألعاب أطفال",
+    "en": "Baby & Toddler Toys"
+   },
+   {
+    "node": "21859949031",
+    "ar": "مكعبات بناء",
+    "en": "Building & Construction Toys"
+   },
+   {
+    "node": "21859957031",
+    "ar": "ألعاب تجميع",
+    "en": "Collectibles Toys"
+   },
+   {
+    "node": "21859950031",
+    "ar": "عرائس وبيوت",
+    "en": "Dolls, Houses & Accessories"
+   },
+   {
+    "node": "21859946031",
+    "ar": "تنكر ولعب أدوار",
+    "en": "Dress Up & Pretend Play"
+   },
+   {
+    "node": "21859958031",
+    "ar": "ألعاب إلكترونية",
+    "en": "Electronic Toys"
+   },
+   {
+    "node": "21859952031",
+    "ar": "ألعاب لوحية",
+    "en": "Games & Game Accessories"
+   },
+   {
+    "node": "21859953031",
+    "ar": "تعليمي",
+    "en": "Learning & Education"
+   },
+   {
+    "node": "21859945031",
+    "ar": "آلات موسيقية للأطفال",
+    "en": "Musical Toy Instruments"
+   },
+   {
+    "node": "21859948031",
+    "ar": "ألعاب مقالب",
+    "en": "Novelty & Gag Toys"
+   },
+   {
+    "node": "21859956031",
+    "ar": "مجسمات",
+    "en": "Play Figures"
+   },
+   {
+    "node": "21859943031",
+    "ar": "عربيات لعب",
+    "en": "Play Vehicles"
+   },
+   {
+    "node": "21859959031",
+    "ar": "دمى قماشية",
+    "en": "Plush"
+   },
+   {
+    "node": "21859947031",
+    "ar": "عرائس مسرح",
+    "en": "Puppets & Puppet Theatres"
+   },
+   {
+    "node": "21859944031",
+    "ar": "بازل",
+    "en": "Puzzles"
+   },
+   {
+    "node": "21859963031",
+    "ar": "ألعاب بالريموت",
+    "en": "Remote- & App-Controlled Toys"
+   },
+   {
+    "node": "21859955031",
+    "ar": "رياضة وهواء طلق",
+    "en": "Sport & Outdoor"
+   }
+  ]
+ },
+ {
+  "slug": "videogames",
+  "ar": "ألعاب الفيديو",
+  "en": "Video Games",
+  "node": "18022560031",
+  "bestsellers": "videogames",
+  "maps": [],
+  "subs": [
+   {
+    "node": "92555823031",
+    "ar": "أجهزة محمولة",
+    "en": "Handheld Game Systems"
+   },
+   {
+    "node": "85451087031",
+    "ar": "خدمات تركيب",
+    "en": "Installation Services"
+   },
+   {
+    "node": "21868827031",
+    "ar": "أجهزة قديمة",
+    "en": "Legacy Systems"
+   },
+   {
+    "node": "21868825031",
+    "ar": "ألعاب لينكس",
+    "en": "Linux Games"
+   },
+   {
+    "node": "21868819031",
+    "ar": "ماك",
+    "en": "Mac"
+   },
+   {
+    "node": "21868826031",
+    "ar": "نينتندو سويتش",
+    "en": "Nintendo Switch"
+   },
+   {
+    "node": "206233785031",
+    "ar": "نينتندو سويتش ٢",
+    "en": "Nintendo Switch 2"
+   },
+   {
+    "node": "21868814031",
+    "ar": "كمبيوتر",
+    "en": "PC"
+   },
+   {
+    "node": "21868821031",
+    "ar": "بلايستيشن ٤",
+    "en": "PlayStation 4"
+   },
+   {
+    "node": "21868828031",
+    "ar": "بلايستيشن ٥",
+    "en": "PlayStation 5"
+   },
+   {
+    "node": "85451088031",
+    "ar": "ضمانات",
+    "en": "Warranties"
+   },
+   {
+    "node": "21868812031",
+    "ar": "إكس بوكس ٣٦٠",
+    "en": "Xbox 360"
+   },
+   {
+    "node": "21868820031",
+    "ar": "إكس بوكس ون",
+    "en": "Xbox One"
+   },
+   {
+    "node": "21868824031",
+    "ar": "إكس بوكس سيريس",
+    "en": "Xbox Series X & S"
+   }
+  ]
+ },
+ {
+  "slug": "sports",
+  "ar": "الرياضة والهواء الطلق",
+  "en": "Sports & Outdoors",
+  "node": null,
+  "bestsellers": "sporting-goods",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21858413031",
+    "ar": "تمارين ولياقة",
+    "en": "Exercise & Fitness"
+   },
+   {
+    "node": "21858416031",
+    "ar": "أحذية",
+    "en": "Footwear"
+   },
+   {
+    "node": "85376716031",
+    "ar": "تجارب كهدايا",
+    "en": "Gift Experiences"
+   },
+   {
+    "node": "21858414031",
+    "ar": "صيد",
+    "en": "Hunting & Fishing"
+   },
+   {
+    "node": "85376717031",
+    "ar": "عرض تذكارات",
+    "en": "Memorabilia Display & Storage"
+   },
+   {
+    "node": "21858417031",
+    "ar": "رحلات وهواء طلق",
+    "en": "Outdoor Recreation"
+   },
+   {
+    "node": "21858419031",
+    "ar": "رياضات",
+    "en": "Sports"
+   },
+   {
+    "node": "21858421031",
+    "ar": "إكسسوارات رياضية",
+    "en": "Sports & Outdoor Recreation Accessories"
+   },
+   {
+    "node": "21858418031",
+    "ar": "تقنية رياضية",
+    "en": "Sports & Recreation Technology"
+   },
+   {
+    "node": "21858412031",
+    "ar": "ملابس رياضية",
+    "en": "Sports Clothing"
+   },
+   {
+    "node": "21858420031",
+    "ar": "متجر المشجعين",
+    "en": "Sports Fan Shop"
+   },
+   {
+    "node": "21858411031",
+    "ar": "إصابات رياضية",
+    "en": "Sports Medicine"
+   },
+   {
+    "node": "21858415031",
+    "ar": "كؤوس وميداليات",
+    "en": "Trophies, Medals & Awards"
+   }
+  ]
+ },
+ {
+  "slug": "baby",
+  "ar": "مستلزمات الأطفال",
+  "en": "Baby",
+  "node": null,
+  "bestsellers": "baby-products",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21820642031",
+    "ar": "ألعاب وأنشطة",
+    "en": "Activity & Entertainment"
+   },
+   {
+    "node": "21845143031",
+    "ar": "أطفال",
+    "en": "Baby"
+   },
+   {
+    "node": "21859954031",
+    "ar": "ألعاب أطفال",
+    "en": "Baby & Toddler Toys"
+   },
+   {
+    "node": "21820639031",
+    "ar": "عناية بالطفل",
+    "en": "Baby Care"
+   },
+   {
+    "node": "21820640031",
+    "ar": "تغيير الحفاضات",
+    "en": "Diaper Changing"
+   },
+   {
+    "node": "21820647031",
+    "ar": "الحمل والولادة",
+    "en": "Maternity"
+   },
+   {
+    "node": "21820645031",
+    "ar": "هدايا مواليد",
+    "en": "Newborn Gifts & Keepsakes"
+   },
+   {
+    "node": "21820646031",
+    "ar": "غرفة الطفل",
+    "en": "Nursery"
+   },
+   {
+    "node": "21820644031",
+    "ar": "رضاعة وتغذية",
+    "en": "Nursing & Feeding"
+   },
+   {
+    "node": "21820643031",
+    "ar": "سكاتات وتسنين",
+    "en": "Pacifiers & Teethers"
+   },
+   {
+    "node": "21820638031",
+    "ar": "تدريب الحمام",
+    "en": "Potty Training & Step Stools"
+   },
+   {
+    "node": "21820641031",
+    "ar": "أدوات أمان",
+    "en": "Safety Equipment"
+   },
+   {
+    "node": "21820637031",
+    "ar": "مستلزمات السفر",
+    "en": "Travel Gear"
+   }
+  ]
+ },
+ {
+  "slug": "books",
+  "ar": "كتب",
+  "en": "Books",
+  "node": null,
+  "bestsellers": "books",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21826613031",
+    "ar": "فنون وتصوير",
+    "en": "Arts & Photography"
+   },
+   {
+    "node": "21826596031",
+    "ar": "سير ومذكرات",
+    "en": "Biographies & Memoirs"
+   },
+   {
+    "node": "21826610031",
+    "ar": "أعمال واقتصاد",
+    "en": "Business & Economics"
+   },
+   {
+    "node": "21826597031",
+    "ar": "تقويمات",
+    "en": "Calendars & Annuals"
+   },
+   {
+    "node": "21826612031",
+    "ar": "كتب أطفال",
+    "en": "Children's Books"
+   },
+   {
+    "node": "21826601031",
+    "ar": "كوميكس ومانجا",
+    "en": "Comics, Manga & Graphic Novels"
+   },
+   {
+    "node": "21826586031",
+    "ar": "كمبيوتر وإنترنت",
+    "en": "Computers & Internet"
+   },
+   {
+    "node": "21826583031",
+    "ar": "أشغال يدوية وهوايات",
+    "en": "Crafts, Hobbies & Home"
+   },
+   {
+    "node": "21826606031",
+    "ar": "جريمة وغموض",
+    "en": "Crime, Mystery & Thrillers"
+   },
+   {
+    "node": "21826599031",
+    "ar": "تعليم وتدريس",
+    "en": "Education Studies & Teaching"
+   },
+   {
+    "node": "21826585031",
+    "ar": "هندسة ونقل",
+    "en": "Engineering & Transportation"
+   },
+   {
+    "node": "21826590031",
+    "ar": "أسرة وأسلوب حياة",
+    "en": "Family & Lifestyle"
+   },
+   {
+    "node": "21826603031",
+    "ar": "صحة ولياقة وتغذية",
+    "en": "Health, Fitness & Nutrition"
+   },
+   {
+    "node": "21826608031",
+    "ar": "تاريخ",
+    "en": "History"
+   },
+   {
+    "node": "21826593031",
+    "ar": "فكاهة وترفيه",
+    "en": "Humor & Entertainment"
+   },
+   {
+    "node": "21826609031",
+    "ar": "قانون",
+    "en": "Law"
+   },
+   {
+    "node": "21826605031",
+    "ar": "روايات وأدب",
+    "en": "Literature & Fiction"
+   },
+   {
+    "node": "21826591031",
+    "ar": "طب وتمريض",
+    "en": "Medicine & Nursing"
+   },
+   {
+    "node": "21826592031",
+    "ar": "سياسة وفلسفة ومجتمع",
+    "en": "Politics, Philosophy & Social Sciences"
+   },
+   {
+    "node": "21826607031",
+    "ar": "مراجع",
+    "en": "Reference"
+   },
+   {
+    "node": "21826594031",
+    "ar": "أديان وروحانيات",
+    "en": "Religion & Spirituality"
+   },
+   {
+    "node": "21826611031",
+    "ar": "رومانسية",
+    "en": "Romance"
+   },
+   {
+    "node": "21826587031",
+    "ar": "خيال علمي وفانتازيا",
+    "en": "Science Fiction & Fantasy"
+   },
+   {
+    "node": "21826595031",
+    "ar": "علوم وطبيعة ورياضة",
+    "en": "Science, Nature & Math"
+   },
+   {
+    "node": "21826602031",
+    "ar": "رياضة وخارج المنزل",
+    "en": "Sports & Outdoors"
+   },
+   {
+    "node": "21826589031",
+    "ar": "مراهقون وشباب",
+    "en": "Teen & Young Adult"
+   },
+   {
+    "node": "21826600031",
+    "ar": "كتب دراسية",
+    "en": "Textbooks & Study Guides"
+   },
+   {
+    "node": "21826584031",
+    "ar": "سفر وسياحة",
+    "en": "Travel & Tourism"
+   }
+  ]
+ },
+ {
+  "slug": "automotive",
+  "ar": "السيارات",
+  "en": "Automotive",
+  "node": null,
+  "bestsellers": "automotive",
+  "maps": [],
+  "subs": [
+   {
+    "node": "85436690031",
+    "ar": "قطع معدات زراعية",
+    "en": "Agricultural Vehicle Parts & Equipment"
+   },
+   {
+    "node": "21805089031",
+    "ar": "قطع غيار وإكسسوارات سيارات",
+    "en": "Automobile Parts & Accessories"
+   },
+   {
+    "node": "21805091031",
+    "ar": "إلكترونيات سيارات",
+    "en": "Automotive Electronics"
+   },
+   {
+    "node": "21805092031",
+    "ar": "العناية بالسيارة",
+    "en": "Car Care"
+   },
+   {
+    "node": "21805083031",
+    "ar": "هدايا ومنتجات",
+    "en": "Gifts & Merchandise"
+   },
+   {
+    "node": "21805084031",
+    "ar": "معدات نقل ثقيل",
+    "en": "Heavy Duty & Commercial Vehicle Equipment"
+   },
+   {
+    "node": "21805085031",
+    "ar": "قطع غيار موتوسيكلات",
+    "en": "Motorcycles Accessories & Parts"
+   },
+   {
+    "node": "21805093031",
+    "ar": "أجهزة ملاحة",
+    "en": "Navigation Devices"
+   },
+   {
+    "node": "21805081031",
+    "ar": "زيوت وسوائل",
+    "en": "Oils & Fluids"
+   },
+   {
+    "node": "21805086031",
+    "ar": "دهانات",
+    "en": "Paints & Primers"
+   },
+   {
+    "node": "21805082031",
+    "ar": "قطع كارافان",
+    "en": "RV Parts & Accessories"
+   },
+   {
+    "node": "21805090031",
+    "ar": "إطارات وجنوط",
+    "en": "Tires & Rims"
+   },
+   {
+    "node": "21805088031",
+    "ar": "أدوات ومعدات",
+    "en": "Tools & Equipment"
+   }
+  ]
+ },
+ {
+  "slug": "garden",
+  "ar": "الحدائق",
+  "en": "Garden",
+  "node": null,
+  "bestsellers": "garden",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21869243031",
+    "ar": "حديقة وطيور",
+    "en": "Backyard Birding & Wildlife"
+   },
+   {
+    "node": "21869252031",
+    "ar": "شوي وطعام خارجي",
+    "en": "Barbecue & Outdoor Dining"
+   },
+   {
+    "node": "21875063031",
+    "ar": "أرضيات وأسوار",
+    "en": "Decking & Fencing"
+   },
+   {
+    "node": "21869245031",
+    "ar": "زهور ونباتات",
+    "en": "Fresh Flowers & Live Indoor Plants"
+   },
+   {
+    "node": "21869248031",
+    "ar": "بيوت محمية",
+    "en": "Garden Structures & Germination Equipment"
+   },
+   {
+    "node": "21869240031",
+    "ar": "أدوات حديقة وري",
+    "en": "Garden Tools & Watering Equipment"
+   },
+   {
+    "node": "21869241031",
+    "ar": "عناية بالنجيل والنباتات",
+    "en": "Lawn & Plant Care"
+   },
+   {
+    "node": "21869237031",
+    "ar": "جزازات وأدوات خارجية",
+    "en": "Mowers & Outdoor Power Tools"
+   },
+   {
+    "node": "21869250031",
+    "ar": "ديكور خارجي",
+    "en": "Outdoor Décor"
+   },
+   {
+    "node": "21869244031",
+    "ar": "تدفئة وتبريد خارجي",
+    "en": "Outdoor Heating & Cooling"
+   },
+   {
+    "node": "21874856031",
+    "ar": "إضاءة خارجية",
+    "en": "Outdoor Lighting"
+   },
+   {
+    "node": "21869238031",
+    "ar": "تخزين خارجي",
+    "en": "Outdoor Storage & Housing"
+   },
+   {
+    "node": "21869242031",
+    "ar": "أثاث تيراس",
+    "en": "Patio Furniture & Accessories"
+   },
+   {
+    "node": "21869246031",
+    "ar": "نباتات وبذور",
+    "en": "Plants, Seeds & Bulbs"
+   },
+   {
+    "node": "21869247031",
+    "ar": "برك ونوافير",
+    "en": "Ponds & Water Gardens"
+   },
+   {
+    "node": "21869251031",
+    "ar": "حمامات سباحة",
+    "en": "Pools, Hot Tubs & Supplies"
+   },
+   {
+    "node": "21869239031",
+    "ar": "إزالة الثلوج",
+    "en": "Snow Removal"
+   },
+   {
+    "node": "21869249031",
+    "ar": "ترمومترات وأجهزة أرصاد",
+    "en": "Thermometers & Meteorological Instruments"
+   }
+  ]
+ },
+ {
+  "slug": "health",
+  "ar": "الصحة والعناية",
+  "en": "Health",
+  "node": null,
+  "bestsellers": "health",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21858037031",
+    "ar": "عناية بالطفل",
+    "en": "Baby & Child Care"
+   },
+   {
+    "node": "21858031031",
+    "ar": "مساعدة حركة وعناية منزلية",
+    "en": "Daily Living, Home Care & Mobility Aids"
+   },
+   {
+    "node": "21858041031",
+    "ar": "العناية بالأسنان",
+    "en": "Dental Care"
+   },
+   {
+    "node": "21858038031",
+    "ar": "تغذية ودايت",
+    "en": "Diet & Nutrition"
+   },
+   {
+    "node": "85444911031",
+    "ar": "قسائم رعاية صحية",
+    "en": "Healthcare Package Vouchers"
+   },
+   {
+    "node": "21858032031",
+    "ar": "نظافة المنزل",
+    "en": "Home Care & Cleaning"
+   },
+   {
+    "node": "21858030031",
+    "ar": "نظافة شخصية",
+    "en": "Intimate Hygiene"
+   },
+   {
+    "node": "21858034031",
+    "ar": "مستلزمات طبية",
+    "en": "Medical Supplies & Equipment"
+   },
+   {
+    "node": "21858035031",
+    "ar": "أدوية وعلاجات",
+    "en": "Medication & Remedies"
+   },
+   {
+    "node": "21858029031",
+    "ar": "مستلزمات تدخين",
+    "en": "Smoking Accessories"
+   },
+   {
+    "node": "21858040031",
+    "ar": "العناية بالعين",
+    "en": "Visual Care"
+   },
+   {
+    "node": "21858036031",
+    "ar": "فيتامينات ومكملات",
+    "en": "Vitamins, Minerals & Supplements"
+   },
+   {
+    "node": "21858033031",
+    "ar": "عافية",
+    "en": "Wellness"
+   }
+  ]
+ },
+ {
+  "slug": "office",
+  "ar": "مستلزمات المكتب",
+  "en": "Office",
+  "node": null,
+  "bestsellers": "office-products",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21857871031",
+    "ar": "أجندات وتقويم",
+    "en": "Calendars, Planners & Personal Organizers"
+   },
+   {
+    "node": "21857872031",
+    "ar": "مستلزمات بريد",
+    "en": "Envelopes & Mailing Supplies"
+   },
+   {
+    "node": "21857875031",
+    "ar": "أثاث وإضاءة",
+    "en": "Furniture & Lighting"
+   },
+   {
+    "node": "21857868031",
+    "ar": "إلكترونيات مكتبية",
+    "en": "Office Electronics"
+   },
+   {
+    "node": "21857869031",
+    "ar": "ورق مكتبي",
+    "en": "Office Paper Products"
+   },
+   {
+    "node": "21857873031",
+    "ar": "أدوات مكتبية",
+    "en": "Office Supplies"
+   },
+   {
+    "node": "21857874031",
+    "ar": "أقلام وأدوات كتابة",
+    "en": "Pens, Pencils & Writing Supplies"
+   },
+   {
+    "node": "21857870031",
+    "ar": "مستلزمات مدرسية",
+    "en": "School & Educational Supplies"
+   }
+  ]
+ },
+ {
+  "slug": "pets",
+  "ar": "مستلزمات الحيوانات",
+  "en": "Pet Supplies",
+  "node": null,
+  "bestsellers": "pet-supplies",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21869243031",
+    "ar": "حديقة وطيور",
+    "en": "Backyard Birding & Wildlife"
+   },
+   {
+    "node": "21860181031",
+    "ar": "طيور",
+    "en": "Birds"
+   },
+   {
+    "node": "21860180031",
+    "ar": "قطط",
+    "en": "Cats"
+   },
+   {
+    "node": "21860175031",
+    "ar": "كلاب",
+    "en": "Dogs"
+   },
+   {
+    "node": "21860176031",
+    "ar": "أسماك",
+    "en": "Fish & Aquatic Pets"
+   },
+   {
+    "node": "21860177031",
+    "ar": "خيول",
+    "en": "Horses"
+   },
+   {
+    "node": "85451939031",
+    "ar": "حشرات",
+    "en": "Insects"
+   },
+   {
+    "node": "85451940031",
+    "ar": "حيوانات حية",
+    "en": "Live Animals"
+   },
+   {
+    "node": "21860178031",
+    "ar": "زواحف وبرمائيات",
+    "en": "Reptiles & Amphibians"
+   },
+   {
+    "node": "21860179031",
+    "ar": "حيوانات صغيرة",
+    "en": "Small Animals"
+   }
+  ]
+ },
+ {
+  "slug": "tools",
+  "ar": "الأدوات والتشطيب",
+  "en": "Tools & Home Improvement",
+  "node": null,
+  "bestsellers": "home-improvement",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21874773031",
+    "ar": "مواد بناء",
+    "en": "Building Supplies"
+   },
+   {
+    "node": "21874765031",
+    "ar": "كهرباء",
+    "en": "Electrical"
+   },
+   {
+    "node": "21874770031",
+    "ar": "مدافئ",
+    "en": "Fireplaces, Stoves & Accessories"
+   },
+   {
+    "node": "21874768031",
+    "ar": "عدد وأدوات",
+    "en": "Hardware"
+   },
+   {
+    "node": "21874769031",
+    "ar": "خلاطات ومستلزمات حمام",
+    "en": "Kitchen & Bath Fixtures"
+   },
+   {
+    "node": "21874766031",
+    "ar": "لمبات",
+    "en": "Light Bulbs"
+   },
+   {
+    "node": "21874775031",
+    "ar": "وحدات إضاءة",
+    "en": "Lighting Fixtures"
+   },
+   {
+    "node": "21869237031",
+    "ar": "جزازات وأدوات خارجية",
+    "en": "Mowers & Outdoor Power Tools"
+   },
+   {
+    "node": "21874772031",
+    "ar": "دهانات وأدوات حوائط",
+    "en": "Painting Supplies, Tools & Wall Treatments"
+   },
+   {
+    "node": "21874776031",
+    "ar": "سباكة",
+    "en": "Plumbing"
+   },
+   {
+    "node": "21874774031",
+    "ar": "عدد كهربائية ويدوية",
+    "en": "Power & Hand Tools"
+   },
+   {
+    "node": "21874767031",
+    "ar": "أمان وحماية",
+    "en": "Safety & Security"
+   },
+   {
+    "node": "21874771031",
+    "ar": "تخزين وتنظيم",
+    "en": "Storage & Home Organization"
+   },
+   {
+    "node": "85437652031",
+    "ar": "ضمانات",
+    "en": "Warranties"
+   }
+  ]
+ },
+ {
+  "slug": "music",
+  "ar": "الآلات الموسيقية",
+  "en": "Musical Instruments",
+  "node": null,
+  "bestsellers": "musical-instruments",
+  "maps": [],
+  "subs": [
+   {
+    "node": "21973664031",
+    "ar": "معدات دي جي",
+    "en": "DJ & VJ Equipment"
+   },
+   {
+    "node": "21973661031",
+    "ar": "درامز وإيقاع",
+    "en": "Drums & Percussion"
+   },
+   {
+    "node": "21973660031",
+    "ar": "ملحقات موسيقية",
+    "en": "General Music-Making Accessories"
+   },
+   {
+    "node": "21973659031",
+    "ar": "جيتار وبيس",
+    "en": "Guitars, Basses & Gear"
+   },
+   {
+    "node": "21973668031",
+    "ar": "كاريوكي",
+    "en": "Karaoke Equipment"
+   },
+   {
+    "node": "21973667031",
+    "ar": "ميكروفونات",
+    "en": "Microphones"
+   },
+   {
+    "node": "21973662031",
+    "ar": "صوتيات مسرح",
+    "en": "PA & Stage"
+   },
+   {
+    "node": "21973669031",
+    "ar": "بيانو وكيبورد",
+    "en": "Piano & Keyboard"
+   },
+   {
+    "node": "21973665031",
+    "ar": "تسجيل واستوديو",
+    "en": "Recording & Computer"
+   },
+   {
+    "node": "21827392031",
+    "ar": "نوتات وأغاني",
+    "en": "Scores, Songbooks & Lyrics"
+   },
+   {
+    "node": "21973658031",
+    "ar": "آلات وترية",
+    "en": "String Instruments"
+   },
+   {
+    "node": "21973663031",
+    "ar": "سينثسايزر",
+    "en": "Synthesizers, Samplers & Digital Instruments"
+   },
+   {
+    "node": "21973666031",
+    "ar": "آلات نفخ",
+    "en": "Wind Instruments"
+   }
+  ]
+ },
+ {
+  "slug": "giftcards",
+  "ar": "بطاقات الهدايا",
+  "en": "Gift Cards",
+  "node": "18019080031",
+  "bestsellers": "gift-cards",
+  "maps": [],
+  "subs": []
+ },
+ {
+  "slug": "jewelry",
+  "ar": "مجوهرات",
+  "en": "Jewelry",
+  "node": null,
+  "bestsellers": null,
+  "maps": [
+   "jewelry"
+  ],
+  "subs": []
+ }
+]

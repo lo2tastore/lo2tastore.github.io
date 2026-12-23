@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-12",
+ "ready": [
+  {
+   "asin": "B0F5BDRM7C",
+   "ar": "شراب — أسود من أديداس",
+   "cat": "نساء / جوارب",
+   "url": "https://lo2tastore.github.io/p/B0F5BDRM7C.html",
+   "why": "cheap everyday item, brand photo from Boozt, live tonight"
+  },
+  {
+   "asin": "B0CKXWSN1L",
+   "ar": "هودي — أسود من بوما",
+   "cat": "أطفال / ولادي",
+   "url": "https://lo2tastore.github.io/p/B0CKXWSN1L.html",
+   "why": "kids hoodie, Sports Direct photo, live"
+  },
+  {
+   "asin": "B0FCJPBP8M",
+   "ar": "سنيكرز أديداس ران 70s",
+   "cat": "نساء / أحذية",
+   "url": "https://lo2tastore.github.io/p/B0FCJPBP8M.html",
+   "why": "adidas official photo, live"
+  },
+  {
+   "asin": "B0F49PF232",
+   "ar": "بوت — أسود من بوما",
+   "cat": "نساء / أحذية",
+   "url": "https://lo2tastore.github.io/p/B0F49PF232.html",
+   "why": "PUMA official photo, live"
+  }
+ ],
+ "blocked": [
+  {
+   "asin": "B0CZ11Z9WY",
+   "why": "adidas Ultimashow 2.0 white: white shoe on white background defeats the cut-out, needs a different photo or a manual mask"
+  },
+  {
+   "asin": "B0DHX6ZZ8L",
+   "why": "Duramo SL 2 Wonder Quartz: no brand page; needs a listed retailer photo"
+  },
+  {
+   "asin": "B0DHX9XVMH",
+   "why": "Duramo RC2: Amazon variant is Core Black/Cloud White/Halo Silver, adidas KJ4190 is Core Black/Carbon"
+  },
+  {
+   "asin": "B0DF7YWKL3 / B0FT42WXZV / B0H5KQ6SJ7 / B0HCP787DD",
+   "why": "publisher agent holds the photos; sheet lists filenames"
+  },
+  {
+   "rows": "LC Waikiki (34), Andora (18), Koton (4), DeFacto (5)",
+   "why": "brand sites answer 403 to us"
+  },
+  {
+   "note": "No home, kitchen, small-appliance, phone or car-accessory rows exist in the 395-row catalogue at all"
+  }
+ ]
+}

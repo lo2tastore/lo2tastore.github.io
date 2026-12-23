@@ -1,0 +1,181 @@
+{
+  "base": "/",
+  "tag": "lo2tastore11-21",
+  "marketplace": "https://www.amazon.eg",
+  "brand": {
+    "nameAr": "لقطة ستور",
+    "nameEn": "Lo2ta Store",
+    "taglineAr": "اكتشف الفرق",
+    "taglineEn": "Inspiration Moves You",
+    "coverAr": "اكتشف أذكى. اشترِ أفضل."
+  },
+  "whatsapp": [
+    {
+      "label": "01044676706",
+      "number": "201044676706"
+    }
+  ],
+  "email": "lo2tastore.official@gmail.com",
+  "disclosureAr": "بصفتي مشارك لأمازون، فإنني أكسب من عمليات الشراء المؤهلة.",
+  "disclosureEn": "As an Amazon Associate I earn from qualifying purchases.",
+  "trademarkNoticeEn": "Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.",
+  "disclosureArSource": "https://affiliate-program.amazon.eg/help/operating/agreement/?language=ar_AE — Arabic Associates Program Operating Agreement, retrieved 21 Dec 2026. The disclosure sentence Amazon mandates there; do not retranslate or reword it.",
+  "disclosureArRendered": false,
+  "trademarkNoticeEnSource": "Supplied by the owner 21 Dec 2026 from Amazon's own site. Amazon.eg publishes no Arabic version of this notice as of 21 Dec 2026, so it stays English until one is supplied.",
+  "priceStatementAr": "الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.",
+  "priceStatementEn": "Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.",
+  "utility": [
+    {
+      "label": "من نحن",
+      "href": "disclosure.html"
+    },
+    {
+      "label": "مساعدة",
+      "href": "disclosure.html#contact"
+    },
+    {
+      "label": "تتبّع الطلب",
+      "href": "disclosure.html#contact"
+    },
+    {
+      "label": "الإفصاح",
+      "href": "disclosure.html"
+    }
+  ],
+  "searchPlaceholder": "ابحث عن منتج",
+  "hero": {
+    "line1": "اكتشف عالمًا أرقى",
+    "line2": "من التسوق الذكي",
+    "sub": "منتجات مختارة بعناية.. لأسلوب حياة أفضل",
+    "cta": "تسوق الآن",
+    "ctaHref": "departments.html"
+  },
+  "tiles": [
+    {
+      "emoji": "👜",
+      "label": "شنط",
+      "href": "c/women.html?type=bags",
+      "icon": "bag"
+    },
+    {
+      "emoji": "👟",
+      "label": "أحذية",
+      "href": "c/women.html?type=shoes",
+      "icon": "shoe"
+    },
+    {
+      "emoji": "👗",
+      "label": "فساتين",
+      "href": "c/women.html?type=dresses",
+      "icon": "dress"
+    },
+    {
+      "emoji": "👕",
+      "label": "تيشيرتات",
+      "href": "c/men.html?type=tees",
+      "icon": "tee"
+    },
+    {
+      "emoji": "⌚",
+      "label": "ساعات",
+      "href": "c/women.html?type=watches",
+      "icon": "watch"
+    },
+    {
+      "emoji": "💄",
+      "label": "عطور",
+      "href": "c/beauty.html?type=fragrance",
+      "icon": "perfume"
+    }
+  ],
+  "heroPhoto": "assets/hero/hero-photo.jpg",
+  "rail": {
+    "enabled": true,
+    "title": "إطلالات من الكتالوج",
+    "sub": "قطع من مختاراتنا بتتبدل لوحدها. كل واحدة بتفتح صفحتها.",
+    "cta": "شوف قسم الموضة",
+    "href": "c/women.html",
+    "items": [
+      {
+        "asin": "B0C48DH2DJ",
+        "label": "فستان ميدي"
+      },
+      {
+        "asin": "B0CYNBTSWS",
+        "label": "فستان مطرز"
+      },
+      {
+        "asin": "B0GMR3J9JH",
+        "label": "فستان LC Waikiki"
+      },
+      {
+        "asin": "B0FJMGFZ79",
+        "label": "قميص رجالي"
+      }
+    ]
+  },
+  "blockedAsins": [
+    "B0GYJK476J",
+    "B0CR8NJGDH",
+    "B0FPRDDZPX",
+    "B0GVJTJPNH",
+    "B0CTHZDKRH",
+    "B0F1DKJ1QS",
+    "B0GZSVPXB6",
+    "B0DRG9NF3P",
+    "B0F9FT1TP9",
+    "B0HKT3QLCF",
+    "B0DN5N5SMZ",
+    "B0G6G1BJJY",
+    "B0GRZZ9CDS",
+    "B0F48YVQCK",
+    "B0H4GLH5NF",
+    "B0HKTCGMTB",
+    "B0CRF9HVJX",
+    "B0DHRZ6VZ4",
+    "B0HSRVD7ZM"
+  ],
+  "social": [
+    {
+      "name": "متجرنا على أمازون",
+      "label": "متجرنا على أمازون",
+      "url": "https://www.amazon.eg/shop/lo2tastore11?linkCode=sl2&tag=lo2tastore11-21",
+      "icon": "store"
+    },
+    {
+      "name": "TikTok",
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@lo2tastore_eg",
+      "icon": "tiktok"
+    },
+    {
+      "name": "Telegram",
+      "label": "Telegram",
+      "url": "https://t.me/Lo2ta_Store26",
+      "icon": "telegram"
+    },
+    {
+      "name": "YouTube",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@lo2tastore_eg",
+      "icon": "youtube"
+    },
+    {
+      "name": "Facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/Lo2taStore26/",
+      "icon": "facebook"
+    }
+  ],
+  "deploy": {
+    "repo": "lo2tastore/lo2tastore.github.io",
+    "branch": "main",
+    "remote": ""
+  },
+  "linkedinProfileUrl": "",
+  "picksExcluded": [
+    "B0GQTPR4VS"
+  ],
+  "amazonStoreUrl": "https://www.amazon.eg/shop/lo2tastore11?linkCode=sl2&tag=lo2tastore11-21",
+  "priceMaxAgeHours": 24
+}
