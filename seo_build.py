@@ -462,7 +462,8 @@ def apply_hreflang(path, twin):
     head, tail = h[:i], h[i:]
     head = strip_block(head, "hreflang")
     if twin:
-        url = SITE + "/" + path.replace(os.sep, "/")
+        rel_url = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        url = SITE + ("/" if rel_url == "index.html" else "/" + rel_url)
         head += wrap_block("hreflang",
                            '<link rel="alternate" hreflang="ar-EG" href="%s">'
                            '<link rel="alternate" hreflang="en" href="%s">'
