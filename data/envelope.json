@@ -1,0 +1,436 @@
+{
+  "generated_at": "2026-12-08T23:50:38+00:00",
+  "marketplace": "www.amazon.eg",
+  "partner_tag": "lo2tastore11-21",
+  "source": "snapshot",
+  "request": {
+    "operation": "getItems",
+    "asins": [
+      "B00I7PK3GQ",
+      "B0C48DH2DJ",
+      "B0CYNBTSWS",
+      "B0GMR3J9JH",
+      "B0C65FWJD9",
+      "B0DF7YWKL3",
+      "B0FT42WXZV",
+      "B0H5KQ6SJ7",
+      "B0CF2423V7",
+      "B0HCP787DD",
+      "B0BR5F4K6W",
+      "B0CR7H8BPG",
+      "B0CSCTQTK6",
+      "B0FJMGFZ79",
+      "B0F53PHHWL",
+      "B0F5NBLN21",
+      "B0DT5DRMGX",
+      "B085TLLZRN",
+      "B0BRVRJQJM",
+      "B0C6NNH2MY"
+    ]
+  },
+  "items": [
+    {
+      "asin": "B00I7PK3GQ",
+      "title": "Lancome La Vie Est Belle Eau de Parfum for Women",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B00I7PK3GQ?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0C48DH2DJ",
+      "title": "ONLY Women's Adaline 3/4 Woven Midi Dress",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0C48DH2DJ?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0CYNBTSWS",
+      "title": "TOTOY Women's Long Sleeve Loose Silk Embroidered Dress",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0CYNBTSWS?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0GMR3J9JH",
+      "title": "LC WAIKIKI Slash Neck Plain Short Sleeve Women's Dress",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0GMR3J9JH?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0C65FWJD9",
+      "title": "Skechers BOBS Squad Women's Sneaker",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0C65FWJD9?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0DF7YWKL3",
+      "title": "Puma Women's Tennis Sneaker",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0DF7YWKL3?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0FT42WXZV",
+      "title": "adidas Breaknet Low Women's Shoes",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0FT42WXZV?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0H5KQ6SJ7",
+      "title": "WR303/6 Women's Slip-on Tricout Sneakers",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0H5KQ6SJ7?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0CF2423V7",
+      "title": "Goodern Small Crossbody Shoulder Bag for Women",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0CF2423V7?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0HCP787DD",
+      "title": "Women's Handbag with Top Handles, Black with Gold Details",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0HCP787DD?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0BR5F4K6W",
+      "title": "Michael Kors Lennox Women's Watch MK7339",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0BR5F4K6W?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0CR7H8BPG",
+      "title": "LEE COOPER Women's Analog Blue Dial Watch LC07827.370",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0CR7H8BPG?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0CSCTQTK6",
+      "title": "CITIZEN FE1241-71Z Women's Quartz Watch, Stainless Steel",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0CSCTQTK6?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0FJMGFZ79",
+      "title": "Levi's Men's Classic Pocket Standard Fit Shirt, Russet Brown Oxford",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0FJMGFZ79?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0F53PHHWL",
+      "title": "adidas Men's Essentials Small Logo Single Jersey Tee",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0F53PHHWL?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0F5NBLN21",
+      "title": "ISTANBUL MODEL Men's V-Neck T-Shirt, 95% Cotton",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0F5NBLN21?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0DT5DRMGX",
+      "title": "KOTON Boys Basic T-Shirt",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0DT5DRMGX?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B085TLLZRN",
+      "title": "SOME BY MI Yuja Niacin 30 Days Brightening Starter Kit",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B085TLLZRN?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0BRVRJQJM",
+      "title": "SKIN1004 Madagascar Centella Ampoule, 4 pcs",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0BRVRJQJM?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    },
+    {
+      "asin": "B0C6NNH2MY",
+      "title": "MAUBOUSSIN STAR FOR WOMEN EDP 90 ML",
+      "brand": null,
+      "url": "https://www.amazon.eg/dp/B0C6NNH2MY?tag=lo2tastore11-21",
+      "images": {
+        "small": null,
+        "medium": null,
+        "large": null
+      },
+      "price": null,
+      "list_price": null,
+      "saving_basis_type": null,
+      "savings": null,
+      "availability": null,
+      "condition": null,
+      "merchant": null,
+      "is_buy_box_winner": null,
+      "_fixture": true
+    }
+  ],
+  "errors": [],
+  "api_error": null,
+  "snapshot_note": "Reviewed snapshot of the 20 live ASINs with real Amazon CDN image URLs and the real partner tag. Approved by the owner for publication on 2026-12-09. No prices are shown from it."
+}

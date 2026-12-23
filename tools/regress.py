@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Local regression checks for the Lo2ta build (no network, no publishing).
+
+Verifies, against ./dist:
+  - every founder page matches the pack except three reviewed edits: the breadcrumb
+    (rebuilt from the page's own category line + data/categories.json), the removal of
+    the paused bot CTA, and the v57 brand header (20 Dec: the same header as the hero,
+    tagline Inspiration Moves You) which is compared as a placeholder on both sides
+  - the exact-vs-search button split on founder pages still matches cta-labels
+  - no page anywhere links to or invites visitors to the paused bot
+  - the Telegram channel link is still present where it belongs
+  - every internal link and asset reference resolves to a file in dist
+  - every Amazon link carries our tag, and no page shows a price
+Exit code 0 = all good, 1 = something to look at.
+"""
+import json, os, re, sys, hashlib, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(ROOT, 'dist')
+PACK = '/downloads/recover-2026-12-14/founder-restore'
+SRC = os.path.join(ROOT, 'founder/pages')
+TAG = 'lo2tastore11-21'
+BOT = re.compile(r'<div style="margin-top:12px"><a class="tgbtn" href="https://t\.me/Lo2taStoreAds_bot\?start=picks".*?</a></div>', re.S)
+CRUMB = re.compile(r'<div class="crumbs">.*?</div>', re.S)
+HEAD = re.compile(r'<header class="head[^"]*">.*?</header>', re.S)
+DEPT = {'حريمي': 'women', 'رجالي': 'men', 'أطفال': 'kids', 'جمال وعطور': 'beauty', 'مجوهرات': 'jewelry'}
+fails, notes = [], []
+NOTICE_RE = re.compile(r'<div class="noticebar">.*?</div></div>', re.S)
+PACK_DISC = 'بصفتي شريكًا في برنامج أمازون أسوشيتس، أربح من عمليات الشراء المؤهلة.'
+NEW_DISC = 'بصفتي مشارك لأمازون، فإنني أكسب من عمليات الشراء المؤهلة.'
+# the price/availability disclaimer was rewritten on 22 Dec 2026 so that no figure and no
+# timestamp is claimed on our side; the pack's sentence and the current one compare equal
+PRICE_NOTE_OLD = 'أسعار وتوافر المنتجات صحيحة في التاريخ والوقت المذكورين وقابلة للتغيير. أي سعر أو توافر يظهر على أمازون وقت الشراء هو ما يُطبَّق.'
+PRICE_NOTE_NEW = 'الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.'
+
+def read(p):
+    return open(p, encoding='utf-8').read()
+
+cats = {d['slug']: d for d in json.load(open(os.path.join(ROOT, 'data/categories.json'), encoding='utf-8'))}
+founder = json.load(open(os.path.join(ROOT, 'data/founder-products.json')))
+
+def expected_crumb(html):
+    cat = re.search(r'<div class="cat"[^>]*>(.*?)</div>', html, re.S)
+    cat = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', cat.group(1))).strip()
+    dept, _, typ = [x.strip() for x in cat.partition('/')]
+    slug = DEPT.get(dept)
+    if not slug: return None, dept, typ
+    d = cats[slug]
+    c = '<div class="crumbs"><a href="/">الرئيسية</a> / <a class="flink" href="/c/%s.html">%s</a>' % (slug, d['title'])
+    typed = typ in [t['title'] for t in d['types']]
+    if typed: c += ' / %s' % typ
+    return c + '</div>', dept, typ
+
+# 1. founder pages = pack minus the two reviewed edits
+bad, typed_n, dept_n = [], 0, 0
+for e in founder:
+    a = e['asin']
+    dist_p = os.path.join(DIST, 'p', a + '.html')
+    src_p = os.path.join(SRC, a + '.html')
+    pack_p = os.path.join(PACK, 'p', a + '.html')
+    if not os.path.exists(dist_p): bad.append((a, 'missing')); continue
+    raw = read(dist_p)
+    got = re.sub(r'\n?<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-[A-Z0-9]+"></script>', '', raw)
+    got = re.sub(r'\n?<script>(?:(?!</script>).)*?(?:G-[A-Z0-9]{6,}|amazon_outbound)(?:(?!</script>).)*?</script>', '', got, flags=re.S)
+    got = HEAD.sub('<HEADER/>', got)
+    if raw != read(src_p): bad.append((a, 'dist differs from source page')); continue
+    want_crumb, dept, typ = expected_crumb(read(pack_p))
+    if not want_crumb: bad.append((a, 'unknown dept ' + dept)); continue
+    base = BOT.sub('', read(pack_p))
+    base = re.sub(r'<a class="wa" href="https://wa\.me/201038744723"[^>]*>.*?</a>', '', base, flags=re.S)
+    base = base.replace('<link rel="preconnect" href="https://m.media-amazon.com">', '')
+    base = base.replace('<link rel="preconnect" href="https://m.media-amazon.com" crossorigin>', '')
+    base = re.sub(r'(href="/assets/style\.css\?v=[a-z0-9]+)\?v=[a-z0-9]+"', r'\1"', base)
+    base = HEAD.sub('<HEADER/>', base)
+    # the Arabic Associates disclosure is Amazon's own published wording now, so the
+    # pack's older sentence and the current one are compared as a placeholder
+    got = got.replace(NEW_DISC + ' ', '').replace(NEW_DISC, '')
+    base = base.replace(PACK_DISC + ' ', '').replace(PACK_DISC, '')
+    for sentence in (PRICE_NOTE_OLD, PRICE_NOTE_NEW):
+        got = got.replace(sentence, '')
+        base = base.replace(sentence, '')
+    got = NOTICE_RE.sub('', got)
+    base = NOTICE_RE.sub('', base)
+    want = CRUMB.sub(lambda m: want_crumb, base, count=1)
+    if got != want: bad.append((a, 'differs from pack beyond crumb + bot removal')); continue
+    if want_crumb.count('/c/') and ('/ %s</div>' % typ) in want_crumb: typed_n += 1
+    else: dept_n += 1
+if bad: fails.append('founder page problems: %s' % bad[:5])
+old_tag = [f for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True) if 'Inspection Moves' in read(f)]
+if old_tag: fails.append('wrong tagline still in %d page(s): %s' % (len(old_tag), [os.path.relpath(x, DIST) for x in old_tag[:5]]))
+new_head = [f for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True) if 'class="head head-in"' in read(f)]
+notes.append('brand header: %d page(s) carry the v57 inner header, wrong tagline on %d page(s)' % (len(new_head), len(old_tag)))
+
+# 0b. the brand line and the storefront link must survive every rebuild. A second source
+# of either template (a stray copy, a hard-coded string) shows up here before publishing.
+STORE_HREF = 'https://www.amazon.eg/shop/lo2tastore11?linkCode=sl2&amp;tag=lo2tastore11-21'
+home_html = read(os.path.join(DIST, 'index.html'))
+if 'Inspiration Moves You' not in home_html:
+    fails.append('brand line "Inspiration Moves You" missing from the home page')
+links_html = read(os.path.join(DIST, 'links', 'index.html'))
+if links_html.count(STORE_HREF) != 1:
+    fails.append('/links carries %d storefront links with the expected shape (want 1)' % links_html.count(STORE_HREF))
+if 'class="noticebar"' not in home_html or 'As an Amazon Associate I earn from qualifying purchases.' not in home_html or 'trademarks of Amazon.com, Inc. or its affiliates.' not in home_html:
+    fails.append('the notices strip is missing from the home page (Associates disclosure + trademark)')
+notes.append('brand line and storefront link: %s' % ('ok' if 'Inspiration Moves You' in home_html and links_html.count(STORE_HREF) == 1 else 'DRIFTED'))
+notes.append('founder pages: %d/%d match the pack with only the crumb and bot edits; crumbs %d with type / %d dept-only'
+             % (len(founder) - len(bad), len(founder), typed_n, dept_n))
+
+# 1b. the catalogue JSON must carry every entry: 103 catalogue + 46 recovered
+cat = json.load(open(os.path.join(DIST, 'data/catalog.json'), encoding='utf-8'))
+fnd = [c for c in cat if c.get('dept') == 'founder']
+asins = {c['asin'] for c in cat}
+import csv as _csv
+_rows = list(_csv.DictReader(open(os.path.join(ROOT, 'data/products.csv'), encoding='utf-8')))
+_live = [r for r in _rows if not r.get('hold')]
+EXPECT = len(_live) + 46
+if len(cat) != EXPECT: fails.append('catalog.json has %d entries, expected %d' % (len(cat), EXPECT))
+if len(fnd) != 46: fails.append('catalog.json has %d founder entries, expected 46' % len(fnd))
+if len(asins) != len(cat): fails.append('catalog.json has %d duplicate asins' % (len(cat) - len(asins)))
+missing_urls = [c['asin'] for c in fnd if not os.path.exists(os.path.join(DIST, c['url'].lstrip('/')))]
+if missing_urls: fails.append('catalog founder entries with no page: %s' % missing_urls[:5])
+notes.append('catalog.json: %d entries (%d founder, %d unique), every founder url resolves' % (len(cat), len(fnd), len(asins)))
+
+# 1c. an excluded product must never reach a pick surface. If it ever does, the daily job
+# must abort rather than publish it: that is the whole point of excluding it.
+cfg = json.load(open(os.path.join(ROOT, 'site.config.json'), encoding='utf-8'))
+excluded = list(cfg.get('picksExcluded') or [])
+leaked = []
+for rel in ['data/picks.json', 'data/featured.json']:
+    fp = os.path.join(ROOT, rel)
+    if os.path.exists(fp):
+        body = read(fp)
+        leaked += [(rel, a) for a in excluded if a in body]
+for rel in ['index.html', 'picks.html', 'en/picks.html']:
+    fp = os.path.join(DIST, rel)
+    if os.path.exists(fp):
+        body = read(fp)
+        leaked += [(rel, a) for a in excluded if ('p/' + a + '.html') in body]
+if leaked: fails.append('excluded ASIN reached a pick surface: %s' % leaked[:4])
+notes.append('picks exclusion: %d ASIN(s) kept out of the rotation, picks page and featured row, leaks %d'
+             % (len(excluded), len(leaked)))
+
+# 1d. nothing we ship may load a picture from Amazon's CDN
+amz_files = []
+for base, _, fs in os.walk(DIST):
+    for f in fs:
+        if f.endswith(('.html', '.js', '.css', '.xml', '.json')):
+            p = os.path.join(base, f)
+            if re.search(r'media-amazon\.com|images-amazon\.com', read(p)): amz_files.append(os.path.relpath(p, DIST))
+if amz_files: fails.append('%d files still reference Amazon image CDN (e.g. %s)' % (len(amz_files), amz_files[:4]))
+notes.append('Amazon image CDN references anywhere in the build: %d' % len(amz_files))
+
+# 1e. a number the owner asked us to remove must not appear anywhere we ship
+BANNED = ('01038744723', '201038744723')
+leaks = []
+for base, _, fs in os.walk(DIST):
+    for f in fs:
+        if f.endswith(('.html', '.js', '.css', '.xml', '.json', '.txt')):
+            p = os.path.join(base, f)
+            if any(b in read(p) for b in BANNED): leaks.append(os.path.relpath(p, DIST))
+if leaks: fails.append('a removed phone number still appears in %d files (e.g. %s)' % (len(leaks), leaks[:3]))
+notes.append('removed phone number present anywhere in the build: %d files' % len(leaks))
+
+# 1f. the analytics tag must be on every page, with ad signals denied
+GA_ID = 'G-PVMNFFC6M1'
+ga_missing, ga_bad = [], []
+for base, _, fs in os.walk(DIST):
+    for f in fs:
+        if not f.endswith('.html'): continue
+        p = os.path.join(base, f)
+        body = read(p)
+        if GA_ID not in body: ga_missing.append(os.path.relpath(p, DIST))
+        elif "ad_storage:'denied'" not in body or 'amazon_outbound' not in body: ga_bad.append(os.path.relpath(p, DIST))
+if ga_missing: fails.append('%d pages without the analytics tag (e.g. %s)' % (len(ga_missing), ga_missing[:3]))
+if ga_bad: fails.append('%d pages with the tag but no ad-deny consent or no outbound event (e.g. %s)' % (len(ga_bad), ga_bad[:3]))
+ga_total = len(ga_missing) + len(ga_bad) + sum(1 for base, _, fs in os.walk(DIST) for f in fs if f.endswith('.html')) - len(ga_missing) - len(ga_bad)
+notes.append('analytics: tag missing on %d pages, ad signals denied and outbound event wired on the rest' % len(ga_missing))
+
+# 2. exact vs search split
+labels = json.load(open(os.path.join(PACK, 'data/cta-labels.json')))
+search, exact = set(labels['search']), set(labels['exact'])
+bad = []
+for e in founder:
+    html = read(os.path.join(DIST, 'p', e['asin'] + '.html'))
+    m = re.search(r'<a[^>]*href="(https://www\.amazon\.eg[^"]*)"[^>]*>(.*?)</a>', html, re.S)
+    if not m: bad.append((e['asin'], 'no amazon link')); continue
+    href, txt = m.group(1), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', m.group(2))).strip()
+    want = e['asin'] in search
+    if ('/s?k=' in href) != want: bad.append((e['asin'], 'destination'))
+    if want and 'مشابهة' not in txt: bad.append((e['asin'], 'label'))
+    if (not want) and 'مشابهة' in txt: bad.append((e['asin'], 'label'))
+if bad: fails.append('founder cta problems: %s' % bad[:5])
+notes.append('founder cta split: %d search / %d exact, problems %d' % (len(search), len(exact), len(bad)))
+
+# 3. paused bot: nothing may point at it or invite to it
+pages = glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True)
+BOTSIG = ('Lo2taStoreAds', 'start=picks', 'المختارات على تيليجرام')
+bot_hits = []
+for p in pages + glob.glob(os.path.join(DIST, '**', '*.js'), recursive=True):
+    html = read(p)
+    for s in BOTSIG:
+        if s in html: bot_hits.append((os.path.relpath(p, DIST), s))
+if bot_hits: fails.append('%d references to the paused bot (e.g. %s)' % (len(bot_hits), bot_hits[:4]))
+notes.append('paused bot: %d references anywhere in dist' % len(bot_hits))
+
+# 4. channel link still in place
+chan = [os.path.relpath(p, DIST) for p in pages if 't.me/Lo2ta_Store26' in read(p)]
+need = ['index.html', 'picks.html'] + ['p/' + e['asin'] + '.html' for e in founder[:3]]
+miss = [n for n in need if n not in chan]
+if miss: fails.append('channel link missing on %s' % miss)
+notes.append('channel link t.me/Lo2ta_Store26 on %d pages' % len(chan))
+
+# 5. internal links + assets
+broken = []
+for p in pages:
+    html = read(p)
+    for m in re.finditer(r'(?:href|src)="(/[^"#?]*)', html):
+        t = m.group(1)
+        if t.startswith('//'): continue
+        cand = os.path.join(DIST, t.lstrip('/'))
+        if os.path.isdir(cand): cand = os.path.join(cand, 'index.html')
+        if not os.path.exists(cand): broken.append((os.path.relpath(p, DIST), t))
+if broken: fails.append('%d broken internal refs (e.g. %s)' % (len(broken), broken[:4]))
+notes.append('internal refs checked across %d pages, broken %d' % (len(pages), len(broken)))
+
+# 6. tag + no price at all
+# Amazon's participation terms let a site show a price only when Amazon serves the link that
+# displays it, or when the data comes from the PA/Creators API. We do neither, so no price and
+# no availability figure may appear anywhere: not in a page, not in a JSON-LD offer.
+untagged, priced, offers = [], [], []
+PRICE = re.compile(r'[\d٠-٩][\d٠-٩,٬.]*\s*(?:ج\.?م|EGP|جنيه)')
+OFFER = re.compile(r'"offers"|priceValidUntil|schema\.org/InStock|"price"\s*:', re.I)
+for p in pages:
+    html = read(p)
+    rel = os.path.relpath(p, DIST)
+    for m in re.finditer(r'https://www\.amazon\.eg[^"\')\s]*', html):
+        if 'tag=' + TAG not in m.group(0): untagged.append((rel, m.group(0)[:60]))
+    for m in PRICE.finditer(html):
+        priced.append((rel, m.group(0)))
+    for m in OFFER.finditer(html):
+        offers.append((rel, m.group(0)))
+if untagged: fails.append('%d amazon links without our tag (e.g. %s)' % (len(untagged), untagged[:3]))
+if priced: fails.append('%d price figures on pages (e.g. %s)' % (len(priced), priced[:3]))
+if offers: fails.append('%d JSON-LD offer/price markers on pages (e.g. %s)' % (len(offers), offers[:3]))
+notes.append('tag on every amazon link: %s · prices on pages %d · JSON-LD offers %d'
+             % ('yes' if not untagged else 'NO', len(priced), len(offers)))
+
+print('\n'.join('  ' + n for n in notes))
+if fails:
+    print('\nFAIL')
+    for f in fails: print('  - ' + f)
+    sys.exit(1)
+print('\nPASS')

@@ -1,0 +1,74 @@
+{
+ "generated_at": "2026-12-08T23:48:56+00:00",
+ "marketplace": "www.amazon.eg",
+ "partner_tag": "lo2tastore11-21",
+ "source": "fixture",
+ "request": {
+  "operation": "get-items",
+  "fixture": "fixture-getitems-eg.json"
+ },
+ "items": [
+  {
+   "asin": "B0CHX2F5QT",
+   "title": "Apple iPhone 15",
+   "brand": "Apple",
+   "url": "https://www.amazon.eg/dp/B0CHX2F5QT?tag=lo2tastore11-21",
+   "images": {
+    "small": null,
+    "medium": null,
+    "large": null
+   },
+   "price": null,
+   "list_price": null,
+   "saving_basis_type": null,
+   "savings": null,
+   "availability": null,
+   "condition": null,
+   "merchant": null,
+   "is_buy_box_winner": null,
+   "_fixture": true
+  },
+  {
+   "asin": "B09Y2MYL5C",
+   "title": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+   "brand": "Sony",
+   "url": "https://www.amazon.eg/dp/B09Y2MYL5C?tag=lo2tastore11-21",
+   "images": {
+    "small": null,
+    "medium": null,
+    "large": null
+   },
+   "price": null,
+   "list_price": null,
+   "saving_basis_type": null,
+   "savings": null,
+   "availability": null,
+   "condition": null,
+   "merchant": null,
+   "is_buy_box_winner": null,
+   "_fixture": true
+  },
+  {
+   "asin": "B0CHXCGSJ4",
+   "title": "Apple Watch SE",
+   "brand": "Apple",
+   "url": "https://www.amazon.eg/dp/B0CHXCGSJ4?tag=lo2tastore11-21",
+   "images": {
+    "small": null,
+    "medium": null,
+    "large": null
+   },
+   "price": null,
+   "list_price": null,
+   "saving_basis_type": null,
+   "savings": null,
+   "availability": null,
+   "condition": null,
+   "merchant": null,
+   "is_buy_box_winner": null,
+   "_fixture": true
+  }
+ ],
+ "errors": [],
+ "api_error": null
+}

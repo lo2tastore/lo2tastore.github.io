@@ -1,0 +1,387 @@
+[
+ {
+  "slug": "women",
+  "title": "نساء",
+  "blurb": "فساتين، أحذية، شنط وساعات مختارة بعناية.",
+  "order": 1,
+  "nav": true,
+  "types": [
+   {
+    "slug": "shoes",
+    "title": "أحذية",
+    "titleEn": "Shoes"
+   },
+   {
+    "slug": "belts",
+    "title": "أحزمة",
+    "titleEn": "Belts"
+   },
+   {
+    "slug": "scarves",
+    "title": "أوشحة",
+    "titleEn": "Scarves"
+   },
+   {
+    "slug": "blouses",
+    "title": "بلوزات",
+    "titleEn": "Blouses"
+   },
+   {
+    "slug": "trousers",
+    "title": "بنطلونات",
+    "titleEn": "Trousers"
+   },
+   {
+    "slug": "pyjamas",
+    "title": "بيجامات",
+    "titleEn": "Pyjamas"
+   },
+   {
+    "slug": "knitwear",
+    "title": "تريكو",
+    "titleEn": "Knitwear"
+   },
+   {
+    "slug": "tees",
+    "title": "تيشيرتات",
+    "titleEn": "T-shirts"
+   },
+   {
+    "slug": "jackets",
+    "title": "جاكيتات",
+    "titleEn": "Jackets"
+   },
+   {
+    "slug": "socks",
+    "title": "جوارب",
+    "titleEn": "Socks"
+   },
+   {
+    "slug": "gloves",
+    "title": "جوانتيات",
+    "titleEn": "Gloves"
+   },
+   {
+    "slug": "hijab",
+    "title": "حجاب",
+    "titleEn": "Hijab"
+   },
+   {
+    "slug": "earmuffs",
+    "title": "دفايات أذن",
+    "titleEn": "Earmuffs"
+   },
+   {
+    "slug": "watches",
+    "title": "ساعات",
+    "titleEn": "Watches"
+   },
+   {
+    "slug": "bags",
+    "title": "شنط",
+    "titleEn": "Bags"
+   },
+   {
+    "slug": "backpacks",
+    "title": "شنط ظهر",
+    "titleEn": "Backpacks"
+   },
+   {
+    "slug": "sets",
+    "title": "طقم",
+    "titleEn": "Sets"
+   },
+   {
+    "slug": "thermal",
+    "title": "ملابس حرارية",
+    "titleEn": "Thermal"
+   },
+   {
+    "slug": "abayas",
+    "title": "عبايات",
+    "titleEn": "Abayas"
+   },
+   {
+    "slug": "dresses",
+    "title": "فساتين",
+    "titleEn": "Dresses"
+   },
+   {
+    "slug": "hats",
+    "title": "قبعات",
+    "titleEn": "Hats"
+   },
+   {
+    "slug": "caftan",
+    "title": "قفطان",
+    "titleEn": "Caftans"
+   },
+   {
+    "slug": "shirts",
+    "title": "قمصان",
+    "titleEn": "Shirts"
+   },
+   {
+    "slug": "cardigans",
+    "title": "كارديجان",
+    "titleEn": "Cardigans"
+   },
+   {
+    "slug": "wallets",
+    "title": "محافظ",
+    "titleEn": "Wallets"
+   },
+   {
+    "slug": "sunglasses",
+    "title": "نظارات شمسية",
+    "titleEn": "Sunglasses"
+   },
+   {
+    "slug": "hoodies",
+    "title": "هوديز",
+    "titleEn": "Hoodies"
+   }
+  ],
+  "emoji": "👗",
+  "icon": "dress",
+  "titleEn": "Women"
+ },
+ {
+  "slug": "men",
+  "title": "رجال",
+  "blurb": "قمصان وتيشيرتات بقصّات مريحة للعمل والخروج.",
+  "order": 2,
+  "nav": true,
+  "types": [
+   {
+    "slug": "shoes",
+    "title": "أحذية",
+    "titleEn": "Shoes"
+   },
+   {
+    "slug": "belts",
+    "title": "أحزمة",
+    "titleEn": "Belts"
+   },
+   {
+    "slug": "scarves",
+    "title": "أوشحة",
+    "titleEn": "Scarves"
+   },
+   {
+    "slug": "trousers",
+    "title": "بنطلونات",
+    "titleEn": "Trousers"
+   },
+   {
+    "slug": "tees",
+    "title": "تيشيرتات",
+    "titleEn": "T-shirts"
+   },
+   {
+    "slug": "jackets",
+    "title": "جاكيتات",
+    "titleEn": "Jackets"
+   },
+   {
+    "slug": "socks",
+    "title": "جوارب",
+    "titleEn": "Socks"
+   },
+   {
+    "slug": "earmuffs",
+    "title": "دفايات أذن",
+    "titleEn": "Earmuffs"
+   },
+   {
+    "slug": "watches",
+    "title": "ساعات",
+    "titleEn": "Watches"
+   },
+   {
+    "slug": "bags",
+    "title": "شنط",
+    "titleEn": "Bags"
+   },
+   {
+    "slug": "sets",
+    "title": "طقم",
+    "titleEn": "Sets"
+   },
+   {
+    "slug": "thermal",
+    "title": "ملابس حرارية",
+    "titleEn": "Thermal"
+   },
+   {
+    "slug": "hats",
+    "title": "قبعات",
+    "titleEn": "Hats"
+   },
+   {
+    "slug": "gloves",
+    "title": "قفازات وأوشحة",
+    "titleEn": "Gloves and scarves"
+   },
+   {
+    "slug": "shirts",
+    "title": "قمصان",
+    "titleEn": "Shirts"
+   },
+   {
+    "slug": "hoodies",
+    "title": "هوديز",
+    "titleEn": "Hoodies"
+   }
+  ],
+  "emoji": "👔",
+  "icon": "tee",
+  "titleEn": "Men"
+ },
+ {
+  "slug": "kids",
+  "title": "أطفال",
+  "blurb": "قطع يومية عملية للأولاد والبنات.",
+  "order": 3,
+  "nav": false,
+  "types": [
+   {
+    "slug": "shoes",
+    "title": "أحذية",
+    "titleEn": "Shoes"
+   },
+   {
+    "slug": "girls",
+    "title": "بناتي",
+    "titleEn": "Girls"
+   },
+   {
+    "slug": "trousers",
+    "title": "بناطيل",
+    "titleEn": "Trousers"
+   },
+   {
+    "slug": "baby",
+    "title": "بيبي",
+    "titleEn": "Baby"
+   },
+   {
+    "slug": "pyjamas",
+    "title": "بيجاما",
+    "titleEn": "Pyjamas"
+   },
+   {
+    "slug": "tees",
+    "title": "تيشيرتات",
+    "titleEn": "Tees"
+   },
+   {
+    "slug": "jackets",
+    "title": "جاكيتات",
+    "titleEn": "Jackets"
+   },
+   {
+    "slug": "earmuffs",
+    "title": "دفايات أذن",
+    "titleEn": "Earmuffs"
+   },
+   {
+    "slug": "sets",
+    "title": "طقم",
+    "titleEn": "Sets"
+   },
+   {
+    "slug": "thermal",
+    "title": "ملابس حرارية",
+    "titleEn": "Thermal"
+   },
+   {
+    "slug": "dresses",
+    "title": "فساتين",
+    "titleEn": "Dresses"
+   },
+   {
+    "slug": "cardigans",
+    "title": "كارديجان",
+    "titleEn": "Cardigans"
+   },
+   {
+    "slug": "hoodies",
+    "title": "هودي",
+    "titleEn": "Hoodies"
+   },
+   {
+    "slug": "boys",
+    "title": "ولادي",
+    "titleEn": "Boys"
+   }
+  ],
+  "emoji": "🧒",
+  "icon": "smile",
+  "titleEn": "Kids"
+ },
+ {
+  "slug": "beauty",
+  "title": "جمال وعطور",
+  "blurb": "عناية بالبشرة وعطور.",
+  "order": 4,
+  "nav": true,
+  "types": [
+   {
+    "slug": "fragrance",
+    "title": "عطور",
+    "titleEn": "Fragrance"
+   },
+   {
+    "slug": "skincare",
+    "title": "عناية بالبشرة",
+    "titleEn": "Skincare"
+   },
+   {
+    "slug": "makeup",
+    "title": "مكياج",
+    "titleEn": "Makeup"
+   }
+  ],
+  "emoji": "💄",
+  "icon": "perfume",
+  "titleEn": "Beauty & Fragrance"
+ },
+ {
+  "slug": "jewelry",
+  "title": "مجوهرات",
+  "blurb": "أساور وسلاسل وخواتم وحلق مختارة، كل قطعة بصفحتها ورابطها على أمازون.",
+  "order": 5,
+  "nav": true,
+  "types": [
+   {
+    "slug": "bracelets",
+    "title": "أساور",
+    "titleEn": "Bracelets"
+   },
+   {
+    "slug": "necklaces",
+    "title": "سلاسل",
+    "titleEn": "Necklaces"
+   },
+   {
+    "slug": "rings",
+    "title": "خواتم",
+    "titleEn": "Rings"
+   },
+   {
+    "slug": "earrings",
+    "title": "حلق",
+    "titleEn": "Earrings"
+   },
+   {
+    "slug": "jewelry",
+    "title": "مجوهرات",
+    "titleEn": "Jewellery"
+   }
+  ],
+  "emoji": "💎",
+  "icon": "watch",
+  "titleEn": "Jewellery"
+ }
+]
