@@ -16,8 +16,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: unpack source
-        run: tar -xzf source.tar.gz
       - name: build and publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
