@@ -31,6 +31,7 @@ addEventListener("load", function () {
     }
     var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
     if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) { var h1 = document.querySelector("h1"); if (h1) name = h1.textContent || ""; }
     if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
     name = name.replace(/\s+/g, " ").trim().slice(0, 90);
     var host = "";
