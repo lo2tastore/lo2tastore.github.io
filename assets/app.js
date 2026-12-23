@@ -56,7 +56,7 @@
       box.innerHTML = list.map(function (asin) {
         var p = cat.find(function (x) { return x.asin === asin; });
         if (!p) return '';
-        return '<article class="pc"><a class="top" href="' + p.url + '">' +
+        return '<article class="pc" data-card="' + p.asin + '"><a class="top" href="' + p.url + '">' +
           (p.img ? '<img src="' + p.img + '" alt="" loading="lazy">' : '') + '</a>' +
           '<h3 class="nm">' + p.t + '</h3>' +
           '<div class="cfoot"><a class="amz" href="' + p.amz + '" target="_blank" rel="nofollow sponsored noopener">' + amzLabel(p.amz) + '</a>' +

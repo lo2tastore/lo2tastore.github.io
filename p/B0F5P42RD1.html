@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>فستان قصير MANIKAN بحمالة رقبة شبك — أسود</h1>
           
           <p class="body" style="margin-top:10px">فستان قصير MANIKAN أسود، بحمالة رقبة شبك. المقاس والخامة على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0F5P42RD1?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0F5P42RD1?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0F5P42RD1" data-title="فستان قصير MANIKAN بحمالة رقبة شبك — أسود">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>الدفع على أمازون</span><span>الشحن من أمازون</span><span>الإرجاع حسب سياستهم</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/p/B0F5P42RD1.html" data-share-title="فستان قصير MANIKAN بحمالة رقبة شبك — أسود">شارك المنتج</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/p/B0F5P42RD1.html">انسخ الرابط</button></div>
           <p class="hint">المقاسات والألوان والتوافر على صفحة أمازون. نحن لسنا البائع.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0C48DH2DJ.html"><h3 class="nm">فستان ميدي مطبوع بالليوبارد من ONLY بقصة Adaline وأكمام ٣/٤</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0C48DH2DJ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0C48DH2DJ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0C48DH2DJ" data-title="فستان ميدي مطبوع بالليوبارد من ONLY بقصة Adaline وأكمام ٣/٤">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0CYNBTSWS" data-type="dresses" data-name="فستان طويل بأكمام طويلة وتطريز" data-order="3" style="--sw:6">
     <a class="top" href="/p/B0CYNBTSWS.html"><img loading="eager" class="pimg scene" src="/assets/scenes/card/B0CYNBTSWS_45.jpg?v=mxhf2tsd" alt="فستان طويل بأكمام طويلة وتطريز" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0CYNBTSWS.html"><h3 class="nm">فستان طويل بأكمام طويلة وتطريز</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CYNBTSWS?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CYNBTSWS?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CYNBTSWS" data-title="فستان طويل بأكمام طويلة وتطريز">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GMR3J9JH" data-type="dresses" data-name="فستان LC WAIKIKI برقبة مفتوحة وأكمام قصيرة" data-order="4" style="--sw:0">
     <a class="top" href="/p/B0GMR3J9JH.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0GMR3J9JH_45.jpg?v=mxhf2ufv" alt="فستان LC WAIKIKI برقبة مفتوحة وأكمام قصيرة" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0GMR3J9JH.html"><h3 class="nm">فستان LC WAIKIKI برقبة مفتوحة وأكمام قصيرة</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GMR3J9JH?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GMR3J9JH?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GMR3J9JH" data-title="فستان LC WAIKIKI برقبة مفتوحة وأكمام قصيرة">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GK22ZFMM" data-type="dresses" data-name="فستان إل سي وايكيكي كتان وردي بقصة ضيقة ورقبة مربعة" data-order="30" style="--sw:1">
     <a class="top" href="/p/B0GK22ZFMM.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0GK22ZFMM_45.jpg?v=mxhf206c" alt="فستان إل سي وايكيكي كتان وردي بقصة ضيقة ورقبة مربعة" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0GK22ZFMM.html"><h3 class="nm">فستان إل سي وايكيكي كتان وردي بقصة ضيقة ورقبة مربعة</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GK22ZFMM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GK22ZFMM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GK22ZFMM" data-title="فستان إل سي وايكيكي كتان وردي بقصة ضيقة ورقبة مربعة">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0FG1LN98T" data-type="dresses" data-name="فستان إل سي وايكيكي — فوشيا، مقاس XS" data-order="52" style="--sw:2">
     <a class="top" href="/p/B0FG1LN98T.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0FG1LN98T_45.jpg?v=mxho8k0v" alt="فستان إل سي وايكيكي — فوشيا، مقاس XS" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0FG1LN98T.html"><h3 class="nm">فستان إل سي وايكيكي — فوشيا، مقاس XS</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FG1LN98T?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FG1LN98T?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FG1LN98T" data-title="فستان إل سي وايكيكي — فوشيا، مقاس XS">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B09WF4X4V2" data-type="dresses" data-name="فستان ترينديول أخضر بقصة مستقيمة" data-order="54" style="--sw:3">
     <a class="top" href="/p/B09WF4X4V2.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B09WF4X4V2_45.jpg?v=mxho8k86" alt="فستان ترينديول أخضر بقصة مستقيمة" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B09WF4X4V2.html"><h3 class="nm">فستان ترينديول أخضر بقصة مستقيمة</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B09WF4X4V2?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B09WF4X4V2?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B09WF4X4V2" data-title="فستان ترينديول أخضر بقصة مستقيمة">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DY6TMLLB" data-type="dresses" data-name="فستان ماكسي بأكمام طويلة وطبع هندسي — تركواز وأسود" data-order="103" style="--sw:4">
     <a class="top" href="/p/B0DY6TMLLB.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DY6TMLLB_11.jpg?v=mxssryx1" alt="فستان ماكسي بأكمام طويلة وطبع هندسي — تركواز وأسود" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0DY6TMLLB.html"><h3 class="nm">فستان ماكسي بأكمام طويلة وطبع هندسي — تركواز وأسود</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DY6TMLLB?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DY6TMLLB?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DY6TMLLB" data-title="فستان ماكسي بأكمام طويلة وطبع هندسي — تركواز وأسود">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DWLJ49QY" data-type="dresses" data-name="فستان قميص مطبوع بالورد — أزرق من ترينديول" data-order="104" style="--sw:5">
     <a class="top" href="/p/B0DWLJ49QY.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DWLJ49QY_11.jpg?v=mxssryx3" alt="فستان قميص مطبوع بالورد — أزرق من ترينديول" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0DWLJ49QY.html"><h3 class="nm">فستان قميص مطبوع بالورد — أزرق من ترينديول</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DWLJ49QY?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DWLJ49QY?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DWLJ49QY" data-title="فستان قميص مطبوع بالورد — أزرق من ترينديول">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

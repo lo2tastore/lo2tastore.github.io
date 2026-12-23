@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>Knitted winter gloves for women, touchscreen</h1>
           
           <p class="body" style="margin-top:10px">Knitted winter gloves for women, touchscreen. المقاس والخامة على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0BKZMN6BX?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0BKZMN6BX?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0BKZMN6BX" data-title="Knitted winter gloves for women, touchscreen">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>Payment on Amazon</span><span>Shipping from Amazon</span><span>Returns under their policy</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/en/p/B0BKZMN6BX.html" data-share-title="Knitted winter gloves for women, touchscreen">Share this piece</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/en/p/B0BKZMN6BX.html">Copy link</button></div>
           <p class="hint">Sizes, colours and availability are on the Amazon page. We are not the seller.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">Gloves</div>
     <a href="/en/p/B0HRFRMJPT.html"><h3 class="nm">Women's fingerless gloves with soft faux fur trim</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HRFRMJPT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HRFRMJPT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HRFRMJPT" data-title="Women's fingerless gloves with soft faux fur trim">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HVY3TYWT" data-type="gloves" data-name="Women's knit fingerless gloves with fur trim" data-order="321" style="--sw:0">
     <a class="top" href="/en/p/B0HVY3TYWT.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/B0HVY3TYWT_45.jpg?v=mxzdvg2j" alt="Women's knit fingerless gloves with fur trim" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">Gloves</div>
     <a href="/en/p/B0HVY3TYWT.html"><h3 class="nm">Women's knit fingerless gloves with fur trim</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HVY3TYWT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HVY3TYWT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HVY3TYWT" data-title="Women's knit fingerless gloves with fur trim">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0G5R8382B" data-type="gloves" data-name="Wool half-finger gloves for girls and women" data-order="322" style="--sw:1">
     <a class="top" href="/en/p/B0G5R8382B.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/B0G5R8382B_45.jpg?v=mxzdvg3n" alt="Wool half-finger gloves for girls and women" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">Gloves</div>
     <a href="/en/p/B0G5R8382B.html"><h3 class="nm">Wool half-finger gloves for girls and women</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0G5R8382B?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0G5R8382B?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0G5R8382B" data-title="Wool half-finger gloves for girls and women">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0C48DH2DJ" data-type="dresses" data-name="ONLY Adaline 3/4 Woven Midi Dress — Printed Leopard" data-order="2" style="--sw:2">
     <a class="top" href="/en/p/B0C48DH2DJ.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0C48DH2DJ_45.jpg?v=mxhf2su8" alt="ONLY Adaline 3/4 Woven Midi Dress — Printed Leopard" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">Dresses</div>
     <a href="/en/p/B0C48DH2DJ.html"><h3 class="nm">ONLY Adaline 3/4 Woven Midi Dress — Printed Leopard</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0C48DH2DJ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0C48DH2DJ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0C48DH2DJ" data-title="ONLY Adaline 3/4 Woven Midi Dress — Printed Leopard">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0CYNBTSWS" data-type="dresses" data-name="Long-Sleeve Embroidered Maxi Dress" data-order="3" style="--sw:3">
     <a class="top" href="/en/p/B0CYNBTSWS.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0CYNBTSWS_45.jpg?v=mxhf2tsd" alt="Long-Sleeve Embroidered Maxi Dress" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">Dresses</div>
     <a href="/en/p/B0CYNBTSWS.html"><h3 class="nm">Long-Sleeve Embroidered Maxi Dress</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CYNBTSWS?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CYNBTSWS?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CYNBTSWS" data-title="Long-Sleeve Embroidered Maxi Dress">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GMR3J9JH" data-type="dresses" data-name="LC WAIKIKI Slash Neck Short Sleeve Dress" data-order="4" style="--sw:4">
     <a class="top" href="/en/p/B0GMR3J9JH.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0GMR3J9JH_45.jpg?v=mxhf2ufv" alt="LC WAIKIKI Slash Neck Short Sleeve Dress" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">Dresses</div>
     <a href="/en/p/B0GMR3J9JH.html"><h3 class="nm">LC WAIKIKI Slash Neck Short Sleeve Dress</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GMR3J9JH?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GMR3J9JH?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GMR3J9JH" data-title="LC WAIKIKI Slash Neck Short Sleeve Dress">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0C65FWJD9" data-type="shoes" data-name="Skechers BOBS Squad Women's Sneakers" data-order="5" style="--sw:5">
     <a class="top" href="/en/p/B0C65FWJD9.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0C65FWJD9_45.jpg?v=mxhf2syr" alt="Skechers BOBS Squad Women's Sneakers" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">Shoes</div>
     <a href="/en/p/B0C65FWJD9.html"><h3 class="nm">Skechers BOBS Squad Women's Sneakers</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0C65FWJD9?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0C65FWJD9?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0C65FWJD9" data-title="Skechers BOBS Squad Women's Sneakers">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DF7YWKL3" data-type="shoes" data-name="Puma Women's Tennis-Style Sneakers" data-order="6" style="--sw:6">
     <a class="top" href="/en/p/B0DF7YWKL3.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DF7YWKL3_11.jpg?v=mxopst36" alt="Puma Women's Tennis-Style Sneakers" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">Shoes</div>
     <a href="/en/p/B0DF7YWKL3.html"><h3 class="nm">Puma Women's Tennis-Style Sneakers</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DF7YWKL3?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DF7YWKL3?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DF7YWKL3" data-title="Puma Women's Tennis-Style Sneakers">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

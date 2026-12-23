@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>Silver Town JEWELRY Pharaonic Bracelet • egyptian handmade. • inlaid</h1>
           
           <p class="body" style="margin-top:10px">The name and department come from the catalogue; details and price are on the Amazon page.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0C3463TQ3?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0C3463TQ3?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0C3463TQ3" data-title="Silver Town JEWELRY Pharaonic Bracelet • egyptian handmade. • inlaid">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>Payment on Amazon</span><span>Shipping from Amazon</span><span>Returns under their policy</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/en/p/B0C3463TQ3.html" data-share-title="Silver Town JEWELRY Pharaonic Bracelet • egyptian handmade. • inlaid">Share this piece</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/en/p/B0C3463TQ3.html">Copy link</button></div>
           <p class="hint">Sizes, colours and availability are on the Amazon page. We are not the seller.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">Bracelets</div>
     <a href="/en/p/B08ND2N34F.html"><h3 class="nm">Horus Artesanía de Egipto Ancient Egypt Replica Cleopatra Crown and</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B08ND2N34F?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B08ND2N34F?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B08ND2N34F" data-title="Horus Artesanía de Egipto Ancient Egypt Replica Cleopatra Crown and">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0BH932DWB" data-type="necklaces" data-name="Jawhara Golden Circles Necklace Necklace of yellow gold &quot;18K&quot; from" data-order="86" style="--sw:4">
     <a class="top" href="/en/p/B0BH932DWB.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0BH932DWB_45.jpg?v=mxho8nly" alt="Jawhara Golden Circles Necklace Necklace of yellow gold &quot;18K&quot; from" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">Necklaces</div>
     <a href="/en/p/B0BH932DWB.html"><h3 class="nm">Jawhara Golden Circles Necklace Necklace of yellow gold &quot;18K&quot; from</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0BH932DWB?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0BH932DWB?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0BH932DWB" data-title="Jawhara Golden Circles Necklace Necklace of yellow gold &quot;18K&quot; from">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0C85BBCYG" data-type="necklaces" data-name="LEXODY Gold Necklaces for Women Dainty Necklace Cuban Link Diamond" data-order="87" style="--sw:5">
     <a class="top" href="/en/p/B0C85BBCYG.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0C85BBCYG_45.jpg?v=mxho8npn" alt="LEXODY Gold Necklaces for Women Dainty Necklace Cuban Link Diamond" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">Necklaces</div>
     <a href="/en/p/B0C85BBCYG.html"><h3 class="nm">LEXODY Gold Necklaces for Women Dainty Necklace Cuban Link Diamond</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0C85BBCYG?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0C85BBCYG?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0C85BBCYG" data-title="LEXODY Gold Necklaces for Women Dainty Necklace Cuban Link Diamond">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B07JPH531T" data-type="rings" data-name="Pandora Open Silver Ring with White Freshwater Cultured Pearl (197573P)" data-order="97" style="--sw:6">
     <a class="top" href="/en/p/B07JPH531T.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B07JPH531T_45.jpg?v=mxjup2uv" alt="Pandora Open Silver Ring with White Freshwater Cultured Pearl (197573P)" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">Rings</div>
     <a href="/en/p/B07JPH531T.html"><h3 class="nm">Pandora Open Silver Ring with White Freshwater Cultured Pearl (197573P)</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B07JPH531T?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B07JPH531T?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B07JPH531T" data-title="Pandora Open Silver Ring with White Freshwater Cultured Pearl (197573P)">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B097T6JR5C" data-type="rings" data-name="Pandora Rose Wildflower Meadow Ring, 14k Rose Gold-Plated (187083NPRMX)" data-order="101" style="--sw:0">
     <a class="top" href="/en/p/B097T6JR5C.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B097T6JR5C_45.jpg?v=mxjup1sz" alt="Pandora Rose Wildflower Meadow Ring, 14k Rose Gold-Plated (187083NPRMX)" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">Rings</div>
     <a href="/en/p/B097T6JR5C.html"><h3 class="nm">Pandora Rose Wildflower Meadow Ring, 14k Rose Gold-Plated (187083NPRMX)</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B097T6JR5C?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B097T6JR5C?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B097T6JR5C" data-title="Pandora Rose Wildflower Meadow Ring, 14k Rose Gold-Plated (187083NPRMX)">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B08C2DZ4FR" data-type="jewelry" data-name="Lcherry Dainty Paperclip Choker Necklace 14K Gold Plated Paper Clip" data-order="138" style="--sw:1">
     <a class="top" href="/en/p/B08C2DZ4FR.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B08C2DZ4FR_11.jpg?v=mxssryx0" alt="Lcherry Dainty Paperclip Choker Necklace 14K Gold Plated Paper Clip" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">Jewellery</div>
     <a href="/en/p/B08C2DZ4FR.html"><h3 class="nm">Lcherry Dainty Paperclip Choker Necklace 14K Gold Plated Paper Clip</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B08C2DZ4FR?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B08C2DZ4FR?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B08C2DZ4FR" data-title="Lcherry Dainty Paperclip Choker Necklace 14K Gold Plated Paper Clip">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DP5FVCHR" data-type="jewelry" data-name="PAVOI 14K Gold Plated Women's Letter Initial Pendant Necklace with" data-order="139" style="--sw:2">
     <a class="top" href="/en/p/B0DP5FVCHR.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DP5FVCHR_11.jpg?v=mxssryx3" alt="PAVOI 14K Gold Plated Women's Letter Initial Pendant Necklace with" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">Jewellery</div>
     <a href="/en/p/B0DP5FVCHR.html"><h3 class="nm">PAVOI 14K Gold Plated Women's Letter Initial Pendant Necklace with</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DP5FVCHR?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DP5FVCHR?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DP5FVCHR" data-title="PAVOI 14K Gold Plated Women's Letter Initial Pendant Necklace with">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DLVBT5PD" data-type="jewelry" data-name="Fayrouz Jewellery 18K Gold Plated Stainless Steel Clover Pendant" data-order="140" style="--sw:3">
     <a class="top" href="/en/p/B0DLVBT5PD.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DLVBT5PD_11.jpg?v=mxssryx3" alt="Fayrouz Jewellery 18K Gold Plated Stainless Steel Clover Pendant" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">Jewellery</div>
     <a href="/en/p/B0DLVBT5PD.html"><h3 class="nm">Fayrouz Jewellery 18K Gold Plated Stainless Steel Clover Pendant</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DLVBT5PD?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DLVBT5PD?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DLVBT5PD" data-title="Fayrouz Jewellery 18K Gold Plated Stainless Steel Clover Pendant">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

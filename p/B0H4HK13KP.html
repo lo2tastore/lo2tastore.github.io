@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>شنطة كروس Fashion Instinct خفيفة — أسود</h1>
           
           <p class="body" style="margin-top:10px">شنطة كروس خفيفة من Fashion Instinct بلون أسود. الحجم والخامة على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0H4HK13KP?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0H4HK13KP?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0H4HK13KP" data-title="شنطة كروس Fashion Instinct خفيفة — أسود">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>الدفع على أمازون</span><span>الشحن من أمازون</span><span>الإرجاع حسب سياستهم</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/p/B0H4HK13KP.html" data-share-title="شنطة كروس Fashion Instinct خفيفة — أسود">شارك المنتج</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/p/B0H4HK13KP.html">انسخ الرابط</button></div>
           <p class="hint">المقاسات والألوان والتوافر على صفحة أمازون. نحن لسنا البائع.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">شنط</div>
     <a href="/p/B0CF2423V7.html"><h3 class="nm">شنطة كروس متعددة الجيوب</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CF2423V7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CF2423V7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CF2423V7" data-title="شنطة كروس متعددة الجيوب">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HCP787DD" data-type="bags" data-name="شنطة يد بمقابض علوية وتفاصيل ذهبية" data-order="10" style="--sw:6">
     <a class="top" href="/p/B0HCP787DD.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HCP787DD_11.jpg?v=mxopsuma" alt="شنطة يد بمقابض علوية وتفاصيل ذهبية" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">شنط</div>
     <a href="/p/B0HCP787DD.html"><h3 class="nm">شنطة يد بمقابض علوية وتفاصيل ذهبية</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HCP787DD?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HCP787DD?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HCP787DD" data-title="شنطة يد بمقابض علوية وتفاصيل ذهبية">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0D9D7ZPDN" data-type="bags" data-name="شنطة كروس مارك رايدن مقاومة للماء بإبزيم مغناطيسي" data-order="31" style="--sw:0">
     <a class="top" href="/p/B0D9D7ZPDN.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0D9D7ZPDN_45.jpg?v=mxhf1zwo" alt="شنطة كروس مارك رايدن مقاومة للماء بإبزيم مغناطيسي" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">شنط</div>
     <a href="/p/B0D9D7ZPDN.html"><h3 class="nm">شنطة كروس مارك رايدن مقاومة للماء بإبزيم مغناطيسي</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0D9D7ZPDN?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0D9D7ZPDN?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0D9D7ZPDN" data-title="شنطة كروس مارك رايدن مقاومة للماء بإبزيم مغناطيسي">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DY82N34S" data-type="bags" data-name="شنطة يد جلد صناعي — Ivy" data-order="45" style="--sw:1">
     <a class="top" href="/p/B0DY82N34S.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0DY82N34S_45.jpg?v=mxho8jc7" alt="شنطة يد جلد صناعي — Ivy" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">شنط</div>
     <a href="/p/B0DY82N34S.html"><h3 class="nm">شنطة يد جلد صناعي — Ivy</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DY82N34S?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DY82N34S?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DY82N34S" data-title="شنطة يد جلد صناعي — Ivy">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0D9D8J8VP" data-type="bags" data-name="شنطة كروس من مارك رايدن" data-order="63" style="--sw:2">
     <a class="top" href="/p/B0D9D8J8VP.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0D9D8J8VP_45.jpg?v=mxho8l6b" alt="شنطة كروس من مارك رايدن" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">شنط</div>
     <a href="/p/B0D9D8J8VP.html"><h3 class="nm">شنطة كروس من مارك رايدن</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0D9D8J8VP?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0D9D8J8VP?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0D9D8J8VP" data-title="شنطة كروس من مارك رايدن">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HCPFVGY7" data-type="bags" data-name="شنطة يد للنساء بمقابض علوية زرقاء فاتحة بتفاصيل ذهبية" data-order="126" style="--sw:3">
     <a class="top" href="/p/B0HCPFVGY7.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HCPFVGY7_11.jpg?v=mxssryx4" alt="شنطة يد للنساء بمقابض علوية زرقاء فاتحة بتفاصيل ذهبية" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">شنط</div>
     <a href="/p/B0HCPFVGY7.html"><h3 class="nm">شنطة يد للنساء بمقابض علوية زرقاء فاتحة بتفاصيل ذهبية</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HCPFVGY7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HCPFVGY7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HCPFVGY7" data-title="شنطة يد للنساء بمقابض علوية زرقاء فاتحة بتفاصيل ذهبية">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DBJG5JF7" data-type="bags" data-name="شنطة يد PU جلد بثلاث طبقات" data-order="127" style="--sw:4">
     <a class="top" href="/p/B0DBJG5JF7.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DBJG5JF7_11.jpg?v=mxssryx0" alt="شنطة يد PU جلد بثلاث طبقات" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">شنط</div>
     <a href="/p/B0DBJG5JF7.html"><h3 class="nm">شنطة يد PU جلد بثلاث طبقات</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DBJG5JF7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DBJG5JF7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DBJG5JF7" data-title="شنطة يد PU جلد بثلاث طبقات">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GHKYCMB3" data-type="bags" data-name="شنطة كتف مطبوع بالورد" data-order="178" style="--sw:5">
     <a class="top" href="/p/B0GHKYCMB3.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0GHKYCMB3_11.jpg?v=mxsssb5j" alt="شنطة كتف مطبوع بالورد" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">شنط</div>
     <a href="/p/B0GHKYCMB3.html"><h3 class="nm">شنطة كتف مطبوع بالورد</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GHKYCMB3?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GHKYCMB3?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GHKYCMB3" data-title="شنطة كتف مطبوع بالورد">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

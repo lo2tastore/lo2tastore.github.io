@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>حذاء — أسود من أديداس</h1>
           
           <p class="body" style="margin-top:10px">الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0DMVHXGYT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0DMVHXGYT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0DMVHXGYT" data-title="حذاء — أسود من أديداس">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>الدفع على أمازون</span><span>الشحن من أمازون</span><span>الإرجاع حسب سياستهم</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/p/B0DMVHXGYT.html" data-share-title="حذاء — أسود من أديداس">شارك المنتج</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/p/B0DMVHXGYT.html">انسخ الرابط</button></div>
           <p class="hint">المقاسات والألوان والتوافر على صفحة أمازون. نحن لسنا البائع.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">أحذية</div>
     <a href="/p/B0DHZGRZ22.html"><h3 class="nm">حذاء — أبيض من أديداس</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DHZGRZ22?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DHZGRZ22?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DHZGRZ22" data-title="حذاء — أبيض من أديداس">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GX6VLKTM" data-type="dresses" data-name="فستان بناتي إل سي وايكيكي وردي برقبة دائرية ونقشة" data-order="36" style="--sw:3">
     <a class="top" href="/p/B0GX6VLKTM.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0GX6VLKTM_45.jpg?v=mxhf4rsw" alt="فستان بناتي إل سي وايكيكي وردي برقبة دائرية ونقشة" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0GX6VLKTM.html"><h3 class="nm">فستان بناتي إل سي وايكيكي وردي برقبة دائرية ونقشة</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GX6VLKTM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GX6VLKTM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GX6VLKTM" data-title="فستان بناتي إل سي وايكيكي وردي برقبة دائرية ونقشة">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0FR9QSWB8" data-type="sets" data-name="طقم تيشيرتات إل سي وايكيكي ولادي، قطعتين كحلي ومخطط" data-order="37" style="--sw:4">
     <a class="top" href="/p/B0FR9QSWB8.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0FR9QSWB8_45.jpg?v=mxhf54jz" alt="طقم تيشيرتات إل سي وايكيكي ولادي، قطعتين كحلي ومخطط" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">طقم</div>
     <a href="/p/B0FR9QSWB8.html"><h3 class="nm">طقم تيشيرتات إل سي وايكيكي ولادي، قطعتين كحلي ومخطط</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FR9QSWB8?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FR9QSWB8?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FR9QSWB8" data-title="طقم تيشيرتات إل سي وايكيكي ولادي، قطعتين كحلي ومخطط">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DTF8177N" data-type="tees" data-name="تيشيرت كوتون ولادي بأكمام قصيرة وطبعة" data-order="38" style="--sw:5">
     <a class="top" href="/p/B0DTF8177N.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0DTF8177N_45.jpg?v=mxhf1zxn" alt="تيشيرت كوتون ولادي بأكمام قصيرة وطبعة" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0DTF8177N.html"><h3 class="nm">تيشيرت كوتون ولادي بأكمام قصيرة وطبعة</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DTF8177N?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DTF8177N?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DTF8177N" data-title="تيشيرت كوتون ولادي بأكمام قصيرة وطبعة">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0G4WJM2QY" data-type="dresses" data-name="فستان مطبوع — أزرق من إل سي وايكيكي" data-order="55" style="--sw:6">
     <a class="top" href="/p/B0G4WJM2QY.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0G4WJM2QY_45.jpg?v=mxho8kc7" alt="فستان مطبوع — أزرق من إل سي وايكيكي" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0G4WJM2QY.html"><h3 class="nm">فستان مطبوع — أزرق من إل سي وايكيكي</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0G4WJM2QY?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0G4WJM2QY?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0G4WJM2QY" data-title="فستان مطبوع — أزرق من إل سي وايكيكي">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GK1W639F" data-type="dresses" data-name="فستان أطفال أخضر بأكمام منفوشة" data-order="64" style="--sw:0">
     <a class="top" href="/p/B0GK1W639F.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0GK1W639F_45.jpg?v=mxho8la2" alt="فستان أطفال أخضر بأكمام منفوشة" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0GK1W639F.html"><h3 class="nm">فستان أطفال أخضر بأكمام منفوشة</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GK1W639F?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GK1W639F?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GK1W639F" data-title="فستان أطفال أخضر بأكمام منفوشة">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GX6WNWKM" data-type="dresses" data-name="فستان أطفال وردي بحمالات وأزرار" data-order="65" style="--sw:1">
     <a class="top" href="/p/B0GX6WNWKM.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0GX6WNWKM_45.jpg?v=mxho8ldz" alt="فستان أطفال وردي بحمالات وأزرار" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">فساتين</div>
     <a href="/p/B0GX6WNWKM.html"><h3 class="nm">فستان أطفال وردي بحمالات وأزرار</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GX6WNWKM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GX6WNWKM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GX6WNWKM" data-title="فستان أطفال وردي بحمالات وأزرار">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HFQC9CYQ" data-type="sets" data-name="طقم سويتشيرت ميكي وبنطلون" data-order="66" style="--sw:2">
     <a class="top" href="/p/B0HFQC9CYQ.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0HFQC9CYQ_45.jpg?v=mxho8lhv" alt="طقم سويتشيرت ميكي وبنطلون" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">طقم</div>
     <a href="/p/B0HFQC9CYQ.html"><h3 class="nm">طقم سويتشيرت ميكي وبنطلون</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HFQC9CYQ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HFQC9CYQ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HFQC9CYQ" data-title="طقم سويتشيرت ميكي وبنطلون">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

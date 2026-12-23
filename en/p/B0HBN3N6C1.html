@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>Billion Blouse, Size 11, Yellow SG26-340-Yellow-11</h1>
           
           <p class="body" style="margin-top:10px">بلوزة صفراء من بيليون. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0HBN3N6C1?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0HBN3N6C1?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0HBN3N6C1" data-title="Billion Blouse, Size 11, Yellow SG26-340-Yellow-11">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>Payment on Amazon</span><span>Shipping from Amazon</span><span>Returns under their policy</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/en/p/B0HBN3N6C1.html" data-share-title="Billion Blouse, Size 11, Yellow SG26-340-Yellow-11">Share this piece</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/en/p/B0HBN3N6C1.html">Copy link</button></div>
           <p class="hint">Sizes, colours and availability are on the Amazon page. We are not the seller.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">Blouses</div>
     <a href="/en/p/B0FH1YSFC8.html"><h3 class="nm">BEBO Women's Long-Sleeve Embroidered Blouse, M, Black</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FH1YSFC8?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FH1YSFC8?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FH1YSFC8" data-title="BEBO Women's Long-Sleeve Embroidered Blouse, M, Black">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HJ8SQ3X1" data-type="blouses" data-name="Women's Plus Size Long Tunic, Cotton Winter Tunic, Beige" data-order="21" style="--sw:6">
     <a class="top" href="/en/p/B0HJ8SQ3X1.html"><img loading="eager" class="pimg scene" src="/assets/scenes/card/B0HJ8SQ3X1_45.jpg?v=mxhf2ul0" alt="Women's Plus Size Long Tunic, Cotton Winter Tunic, Beige" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">Blouses</div>
     <a href="/en/p/B0HJ8SQ3X1.html"><h3 class="nm">Women's Plus Size Long Tunic, Cotton Winter Tunic, Beige</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HJ8SQ3X1?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HJ8SQ3X1?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HJ8SQ3X1" data-title="Women's Plus Size Long Tunic, Cotton Winter Tunic, Beige">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HJ8YZFNT" data-type="blouses" data-name="Women's Plus Size Long Tunic, Maroon Cotton Winter" data-order="23" style="--sw:0">
     <a class="top" href="/en/p/B0HJ8YZFNT.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0HJ8YZFNT_45.jpg?v=mxhf2us4" alt="Women's Plus Size Long Tunic, Maroon Cotton Winter" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">Blouses</div>
     <a href="/en/p/B0HJ8YZFNT.html"><h3 class="nm">Women's Plus Size Long Tunic, Maroon Cotton Winter</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HJ8YZFNT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HJ8YZFNT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HJ8YZFNT" data-title="Women's Plus Size Long Tunic, Maroon Cotton Winter">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HKMZRX54" data-type="blouses" data-name="BEBO Women's Long Sleeve Printed Sweatshirt" data-order="24" style="--sw:1">
     <a class="top" href="/en/p/B0HKMZRX54.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0HKMZRX54_45.jpg?v=mxhf2uwd" alt="BEBO Women's Long Sleeve Printed Sweatshirt" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">Blouses</div>
     <a href="/en/p/B0HKMZRX54.html"><h3 class="nm">BEBO Women's Long Sleeve Printed Sweatshirt</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKMZRX54?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKMZRX54?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HKMZRX54" data-title="BEBO Women's Long Sleeve Printed Sweatshirt">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0FHP6TDRS" data-type="blouses" data-name="DeFacto Woman Tricot B7865AX Pullover CAMEL, XL (Pack of 2)" data-order="53" style="--sw:2">
     <a class="top" href="/en/p/B0FHP6TDRS.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0FHP6TDRS_45.jpg?v=mxho8k4j" alt="DeFacto Woman Tricot B7865AX Pullover CAMEL, XL (Pack of 2)" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">Blouses</div>
     <a href="/en/p/B0FHP6TDRS.html"><h3 class="nm">DeFacto Woman Tricot B7865AX Pullover CAMEL, XL (Pack of 2)</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FHP6TDRS?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FHP6TDRS?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FHP6TDRS" data-title="DeFacto Woman Tricot B7865AX Pullover CAMEL, XL (Pack of 2)">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DWJ163H7" data-type="blouses" data-name="Koton Slim BLOUSE SS for WOMEN BLACK Size M" data-order="110" style="--sw:3">
     <a class="top" href="/en/p/B0DWJ163H7.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DWJ163H7_11.jpg?v=mxssryx1" alt="Koton Slim BLOUSE SS for WOMEN BLACK Size M" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">Blouses</div>
     <a href="/en/p/B0DWJ163H7.html"><h3 class="nm">Koton Slim BLOUSE SS for WOMEN BLACK Size M</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DWJ163H7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DWJ163H7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DWJ163H7" data-title="Koton Slim BLOUSE SS for WOMEN BLACK Size M">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HKT7V8R2" data-type="blouses" data-name="LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red" data-order="111" style="--sw:4">
     <a class="top" href="/en/p/B0HKT7V8R2.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HKT7V8R2_11.jpg?v=mxssryx1" alt="LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">Blouses</div>
     <a href="/en/p/B0HKT7V8R2.html"><h3 class="nm">LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKT7V8R2?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKT7V8R2?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HKT7V8R2" data-title="LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HBMWNKHG" data-type="blouses" data-name="Billion Blouse, Size 16, Beige SG26-442-Beige-16" data-order="112" style="--sw:5">
     <a class="top" href="/en/p/B0HBMWNKHG.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HBMWNKHG_11.jpg?v=mxssryx1" alt="Billion Blouse, Size 16, Beige SG26-442-Beige-16" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">Blouses</div>
     <a href="/en/p/B0HBMWNKHG.html"><h3 class="nm">Billion Blouse, Size 16, Beige SG26-442-Beige-16</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HBMWNKHG?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HBMWNKHG?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HBMWNKHG" data-title="Billion Blouse, Size 16, Beige SG26-442-Beige-16">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

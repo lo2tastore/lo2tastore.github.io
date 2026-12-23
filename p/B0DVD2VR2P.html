@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>تيشرت بقبة دائرية ضيقة وشعار مونو جرام مزين للنساء من كالفن</h1>
           
           <p class="body" style="margin-top:10px">تيشيرت نسائي من كالفن بقبة دائرية ضيقة وشعار مونو جرام مزين. المقاس والخامة على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0DVD2VR2P?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0DVD2VR2P?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0DVD2VR2P" data-title="تيشرت بقبة دائرية ضيقة وشعار مونو جرام مزين للنساء من كالفن">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>الدفع على أمازون</span><span>الشحن من أمازون</span><span>الإرجاع حسب سياستهم</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/p/B0DVD2VR2P.html" data-share-title="تيشرت بقبة دائرية ضيقة وشعار مونو جرام مزين للنساء من كالفن">شارك المنتج</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/p/B0DVD2VR2P.html">انسخ الرابط</button></div>
           <p class="hint">المقاسات والألوان والتوافر على صفحة أمازون. نحن لسنا البائع.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0FV9X7J4T.html"><h3 class="nm">تيشيرت قطن نص كم مربع نسائي — أصفر</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FV9X7J4T?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FV9X7J4T?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FV9X7J4T" data-title="تيشيرت قطن نص كم مربع نسائي — أصفر">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DCW4Y99V" data-type="tees" data-name="تيشيرت من ليفايز" data-order="120" style="--sw:3">
     <a class="top" href="/p/B0DCW4Y99V.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DCW4Y99V_11.jpg?v=mxssryx0" alt="تيشيرت من ليفايز" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0DCW4Y99V.html"><h3 class="nm">تيشيرت من ليفايز</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DCW4Y99V?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DCW4Y99V?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DCW4Y99V" data-title="تيشيرت من ليفايز">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0CYHJDLP2" data-type="tees" data-name="تيشيرت من أديداس" data-order="121" style="--sw:4">
     <a class="top" href="/p/B0CYHJDLP2.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0CYHJDLP2_11.jpg?v=mxssryx3" alt="تيشيرت من أديداس" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0CYHJDLP2.html"><h3 class="nm">تيشيرت من أديداس</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CYHJDLP2?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CYHJDLP2?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CYHJDLP2" data-title="تيشيرت من أديداس">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0FGWDYXCL" data-type="tees" data-name="Groowii Basic Cotton T-Shirt تيشيرت قطن ساده من جرووي" data-order="150" style="--sw:5">
     <a class="top" href="/p/B0FGWDYXCL.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0FGWDYXCL_11.jpg?v=mxssryx3" alt="Groowii Basic Cotton T-Shirt تيشيرت قطن ساده من جرووي" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0FGWDYXCL.html"><h3 class="nm">Groowii Basic Cotton T-Shirt تيشيرت قطن ساده من جرووي</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FGWDYXCL?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FGWDYXCL?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FGWDYXCL" data-title="Groowii Basic Cotton T-Shirt تيشيرت قطن ساده من جرووي">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0H4FX9MQT" data-type="tees" data-name="تيشيرت AIRLIFE رقبة دائرية — برتقالي (مقاس ٦)" data-order="194" style="--sw:6">
     <a class="top" href="/p/B0H4FX9MQT.html"><img loading="lazy" class="pimg" src="/assets/scenes/B0H4FX9MQT_11.jpg?v=mxsssb5i" alt="تيشيرت AIRLIFE رقبة دائرية — برتقالي (مقاس ٦)" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0H4FX9MQT.html"><h3 class="nm">تيشيرت AIRLIFE رقبة دائرية — برتقالي (مقاس ٦)</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0H4FX9MQT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0H4FX9MQT?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0H4FX9MQT" data-title="تيشيرت AIRLIFE رقبة دائرية — برتقالي (مقاس ٦)">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0FK7ZGYSK" data-type="tees" data-name="تيشيرت قطن نص كم Perfect — أصفر (L)" data-order="225" style="--sw:0">
     <a class="top" href="/p/B0FK7ZGYSK.html"><img loading="lazy" class="pimg" src="/assets/scenes/B0FK7ZGYSK_11.jpg?v=mxssvae6" alt="تيشيرت قطن نص كم Perfect — أصفر (L)" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0FK7ZGYSK.html"><h3 class="nm">تيشيرت قطن نص كم Perfect — أصفر (L)</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FK7ZGYSK?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FK7ZGYSK?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FK7ZGYSK" data-title="تيشيرت قطن نص كم Perfect — أصفر (L)">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DB5YGQ9N" data-type="tees" data-name="تيشيرت شبكي من الجيرسيه حديث للارتداء العادي للنساء من اديداس" data-order="229" style="--sw:1">
     <a class="top" href="/p/B0DB5YGQ9N.html"><img loading="lazy" class="pimg" src="/assets/scenes/B0DB5YGQ9N_11.jpg?v=mxssvae4" alt="تيشيرت شبكي من الجيرسيه حديث للارتداء العادي للنساء من اديداس" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0DB5YGQ9N.html"><h3 class="nm">تيشيرت شبكي من الجيرسيه حديث للارتداء العادي للنساء من اديداس</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DB5YGQ9N?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DB5YGQ9N?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DB5YGQ9N" data-title="تيشيرت شبكي من الجيرسيه حديث للارتداء العادي للنساء من اديداس">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DJFDP86R" data-type="tees" data-name="تيشرت تدريب أساسي بقصة مربعة للنساء مناسب للتمارين الرياضية" data-order="285" style="--sw:2">
     <a class="top" href="/p/B0DJFDP86R.html"><img loading="lazy" class="pimg" src="/assets/scenes/B0DJFDP86R_11.jpg?v=mxsszkrs" alt="تيشرت تدريب أساسي بقصة مربعة للنساء مناسب للتمارين الرياضية" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0DJFDP86R.html"><h3 class="nm">تيشرت تدريب أساسي بقصة مربعة للنساء مناسب للتمارين الرياضية</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DJFDP86R?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DJFDP86R?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DJFDP86R" data-title="تيشرت تدريب أساسي بقصة مربعة للنساء مناسب للتمارين الرياضية">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

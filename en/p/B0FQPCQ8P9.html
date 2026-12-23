@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>Kids Cargo Pants with Elastic Waist (Grey, 3 Years)</h1>
           
           <p class="body" style="margin-top:10px">Yoga Pants - 2 Line White, Black (L) كارجو Kids رمادي بوسط مطاطي، مقاس 3 سنين. المقاس والخامة على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0FQPCQ8P9?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0FQPCQ8P9?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0FQPCQ8P9" data-title="Kids Cargo Pants with Elastic Waist (Grey, 3 Years)">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>Payment on Amazon</span><span>Shipping from Amazon</span><span>Returns under their policy</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/en/p/B0FQPCQ8P9.html" data-share-title="Kids Cargo Pants with Elastic Waist (Grey, 3 Years)">Share this piece</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/en/p/B0FQPCQ8P9.html">Copy link</button></div>
           <p class="hint">Sizes, colours and availability are on the Amazon page. We are not the seller.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">Trousers</div>
     <a href="/en/p/B0G1MJ2FRK.html"><h3 class="nm">Albadi Jeans Boy's Wide Leg Velvet Pants (Camel, 6 Yrs)</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0G1MJ2FRK?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0G1MJ2FRK?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0G1MJ2FRK" data-title="Albadi Jeans Boy's Wide Leg Velvet Pants (Camel, 6 Yrs)">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GX6VLKTM" data-type="dresses" data-name="LC WAIKIKI Girls' Pink Patterned Dress with Crew Neck" data-order="36" style="--sw:4">
     <a class="top" href="/en/p/B0GX6VLKTM.html"><img loading="eager" class="pimg scene" src="/assets/scenes/card/B0GX6VLKTM_45.jpg?v=mxhf4rsw" alt="LC WAIKIKI Girls' Pink Patterned Dress with Crew Neck" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">Dresses</div>
     <a href="/en/p/B0GX6VLKTM.html"><h3 class="nm">LC WAIKIKI Girls' Pink Patterned Dress with Crew Neck</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GX6VLKTM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GX6VLKTM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GX6VLKTM" data-title="LC WAIKIKI Girls' Pink Patterned Dress with Crew Neck">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0FR9QSWB8" data-type="sets" data-name="LC WAIKIKI Boys' T-Shirt Set, Navy and Striped, 2 Pieces" data-order="37" style="--sw:5">
     <a class="top" href="/en/p/B0FR9QSWB8.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0FR9QSWB8_45.jpg?v=mxhf54jz" alt="LC WAIKIKI Boys' T-Shirt Set, Navy and Striped, 2 Pieces" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">Sets</div>
     <a href="/en/p/B0FR9QSWB8.html"><h3 class="nm">LC WAIKIKI Boys' T-Shirt Set, Navy and Striped, 2 Pieces</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FR9QSWB8?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FR9QSWB8?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FR9QSWB8" data-title="LC WAIKIKI Boys' T-Shirt Set, Navy and Striped, 2 Pieces">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DTF8177N" data-type="tees" data-name="Koton Boys' Short-Sleeve T-Shirt with Graphic Print" data-order="38" style="--sw:6">
     <a class="top" href="/en/p/B0DTF8177N.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0DTF8177N_45.jpg?v=mxhf1zxn" alt="Koton Boys' Short-Sleeve T-Shirt with Graphic Print" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">Tees</div>
     <a href="/en/p/B0DTF8177N.html"><h3 class="nm">Koton Boys' Short-Sleeve T-Shirt with Graphic Print</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DTF8177N?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DTF8177N?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DTF8177N" data-title="Koton Boys' Short-Sleeve T-Shirt with Graphic Print">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0G4WJM2QY" data-type="dresses" data-name="LC WAIKIKI Square Collar Girls' Poplin Dress - 6-7 Years - Blue" data-order="55" style="--sw:0">
     <a class="top" href="/en/p/B0G4WJM2QY.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0G4WJM2QY_45.jpg?v=mxho8kc7" alt="LC WAIKIKI Square Collar Girls' Poplin Dress - 6-7 Years - Blue" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">Dresses</div>
     <a href="/en/p/B0G4WJM2QY.html"><h3 class="nm">LC WAIKIKI Square Collar Girls' Poplin Dress - 6-7 Years - Blue</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0G4WJM2QY?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0G4WJM2QY?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0G4WJM2QY" data-title="LC WAIKIKI Square Collar Girls' Poplin Dress - 6-7 Years - Blue">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GK1W639F" data-type="dresses" data-name="Kids Green Dress with Puff Sleeves" data-order="64" style="--sw:1">
     <a class="top" href="/en/p/B0GK1W639F.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0GK1W639F_45.jpg?v=mxho8la2" alt="Kids Green Dress with Puff Sleeves" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">Dresses</div>
     <a href="/en/p/B0GK1W639F.html"><h3 class="nm">Kids Green Dress with Puff Sleeves</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GK1W639F?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GK1W639F?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GK1W639F" data-title="Kids Green Dress with Puff Sleeves">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GX6WNWKM" data-type="dresses" data-name="Kids Pink Dress with Straps and Buttons" data-order="65" style="--sw:2">
     <a class="top" href="/en/p/B0GX6WNWKM.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0GX6WNWKM_45.jpg?v=mxho8ldz" alt="Kids Pink Dress with Straps and Buttons" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">Dresses</div>
     <a href="/en/p/B0GX6WNWKM.html"><h3 class="nm">Kids Pink Dress with Straps and Buttons</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GX6WNWKM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GX6WNWKM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GX6WNWKM" data-title="Kids Pink Dress with Straps and Buttons">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HFQC9CYQ" data-type="sets" data-name="Kids Mickey Sweatshirt and Trousers Set" data-order="66" style="--sw:3">
     <a class="top" href="/en/p/B0HFQC9CYQ.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0HFQC9CYQ_45.jpg?v=mxho8lhv" alt="Kids Mickey Sweatshirt and Trousers Set" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">Sets</div>
     <a href="/en/p/B0HFQC9CYQ.html"><h3 class="nm">Kids Mickey Sweatshirt and Trousers Set</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HFQC9CYQ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HFQC9CYQ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HFQC9CYQ" data-title="Kids Mickey Sweatshirt and Trousers Set">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>ساعة كاسيو رجالي بسوار ستانلس فضي</h1>
           
           <p class="body" style="margin-top:10px">الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B09BB3CKGV?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B09BB3CKGV?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B09BB3CKGV" data-title="ساعة كاسيو رجالي بسوار ستانلس فضي">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>الدفع على أمازون</span><span>الشحن من أمازون</span><span>الإرجاع حسب سياستهم</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/p/B09BB3CKGV.html" data-share-title="ساعة كاسيو رجالي بسوار ستانلس فضي">شارك المنتج</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/p/B09BB3CKGV.html">انسخ الرابط</button></div>
           <p class="hint">المقاسات والألوان والتوافر على صفحة أمازون. نحن لسنا البائع.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">ساعات</div>
     <a href="/p/B00HRB8AX4.html"><h3 class="nm">ساعة من ديزل</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B00HRB8AX4?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B00HRB8AX4?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B00HRB8AX4" data-title="ساعة من ديزل">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B003WVJNNY" data-type="watches" data-name="ساعة فوسيل كرونوغراف ستانلس ستيل — فضي بمينا أسود" data-order="88" style="--sw:3">
     <a class="top" href="/p/B003WVJNNY.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B003WVJNNY_45.jpg?v=mxho8o7z" alt="ساعة فوسيل كرونوغراف ستانلس ستيل — فضي بمينا أسود" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">ساعات</div>
     <a href="/p/B003WVJNNY.html"><h3 class="nm">ساعة فوسيل كرونوغراف ستانلس ستيل — فضي بمينا أسود</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B003WVJNNY?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B003WVJNNY?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B003WVJNNY" data-title="ساعة فوسيل كرونوغراف ستانلس ستيل — فضي بمينا أسود">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0039YOHI0" data-type="watches" data-name="ساعة — أسود من كاسيو" data-order="100" style="--sw:4">
     <a class="top" href="/p/B0039YOHI0.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0039YOHI0_45.jpg?v=mxjucqz3" alt="ساعة — أسود من كاسيو" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">ساعات</div>
     <a href="/p/B0039YOHI0.html"><h3 class="nm">ساعة — أسود من كاسيو</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0039YOHI0?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0039YOHI0?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0039YOHI0" data-title="ساعة — أسود من كاسيو">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B07WPB6QBF" data-type="watches" data-name="ساعة — أسود من سيتيزن" data-order="132" style="--sw:5">
     <a class="top" href="/p/B07WPB6QBF.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B07WPB6QBF_11.jpg?v=mxssrywz" alt="ساعة — أسود من سيتيزن" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">ساعات</div>
     <a href="/p/B07WPB6QBF.html"><h3 class="nm">ساعة — أسود من سيتيزن</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B07WPB6QBF?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B07WPB6QBF?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B07WPB6QBF" data-title="ساعة — أسود من سيتيزن">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0845MVL9M" data-type="watches" data-name="ساعة — أسود من فوسيل" data-order="135" style="--sw:6">
     <a class="top" href="/p/B0845MVL9M.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0845MVL9M_11.jpg?v=mxssryx0" alt="ساعة — أسود من فوسيل" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">ساعات</div>
     <a href="/p/B0845MVL9M.html"><h3 class="nm">ساعة — أسود من فوسيل</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0845MVL9M?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0845MVL9M?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0845MVL9M" data-title="ساعة — أسود من فوسيل">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0CTQYR7ZK" data-type="watches" data-name="ساعة من نافيفورس" data-order="136" style="--sw:0">
     <a class="top" href="/p/B0CTQYR7ZK.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0CTQYR7ZK_11.jpg?v=mxssryx0" alt="ساعة من نافيفورس" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">ساعات</div>
     <a href="/p/B0CTQYR7ZK.html"><h3 class="nm">ساعة من نافيفورس</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CTQYR7ZK?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CTQYR7ZK?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CTQYR7ZK" data-title="ساعة من نافيفورس">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B07QHGWTWG" data-type="watches" data-name="ساعة — أسود من كاسيو" data-order="214" style="--sw:1">
     <a class="top" href="/p/B07QHGWTWG.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B07QHGWTWG_11.jpg?v=mxssvae5" alt="ساعة — أسود من كاسيو" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">ساعات</div>
     <a href="/p/B07QHGWTWG.html"><h3 class="nm">ساعة — أسود من كاسيو</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B07QHGWTWG?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B07QHGWTWG?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B07QHGWTWG" data-title="ساعة — أسود من كاسيو">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0FJMGFZ79" data-type="shirts" data-name="قميص ليفايز أوكسفورد بجيبه صدر وقصة ستاندرد" data-order="14" style="--sw:2">
     <a class="top" href="/p/B0FJMGFZ79.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0FJMGFZ79_45.jpg?v=mxhf2ubi" alt="قميص ليفايز أوكسفورد بجيبه صدر وقصة ستاندرد" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">قمصان</div>
     <a href="/p/B0FJMGFZ79.html"><h3 class="nm">قميص ليفايز أوكسفورد بجيبه صدر وقصة ستاندرد</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FJMGFZ79?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FJMGFZ79?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FJMGFZ79" data-title="قميص ليفايز أوكسفورد بجيبه صدر وقصة ستاندرد">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>كوفية صوف رجالي طويلة بتصميم كلاسيكي</h1>
           
           <p class="body" style="margin-top:10px">كوفية صوف رجالي طويلة بتصميم كلاسيكي. المقاس والخامة على صفحة أمازون.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0G4KH5SJ8?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0G4KH5SJ8?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0G4KH5SJ8" data-title="كوفية صوف رجالي طويلة بتصميم كلاسيكي">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>الدفع على أمازون</span><span>الشحن من أمازون</span><span>الإرجاع حسب سياستهم</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/p/B0G4KH5SJ8.html" data-share-title="كوفية صوف رجالي طويلة بتصميم كلاسيكي">شارك المنتج</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/p/B0G4KH5SJ8.html">انسخ الرابط</button></div>
           <p class="hint">المقاسات والألوان والتوافر على صفحة أمازون. نحن لسنا البائع.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">أوشحة</div>
     <a href="/p/B0HQS993FV.html"><h3 class="nm">كوفية صوف شتوية طبقتين طويلة مقاومة للبرد والرياح</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HQS993FV?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HQS993FV?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HQS993FV" data-title="كوفية صوف شتوية طبقتين طويلة مقاومة للبرد والرياح">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0FJMGFZ79" data-type="shirts" data-name="قميص ليفايز أوكسفورد بجيبه صدر وقصة ستاندرد" data-order="14" style="--sw:4">
     <a class="top" href="/p/B0FJMGFZ79.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0FJMGFZ79_45.jpg?v=mxhf2ubi" alt="قميص ليفايز أوكسفورد بجيبه صدر وقصة ستاندرد" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">قمصان</div>
     <a href="/p/B0FJMGFZ79.html"><h3 class="nm">قميص ليفايز أوكسفورد بجيبه صدر وقصة ستاندرد</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FJMGFZ79?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0FJMGFZ79?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0FJMGFZ79" data-title="قميص ليفايز أوكسفورد بجيبه صدر وقصة ستاندرد">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0F53PHHWL" data-type="tees" data-name="تيشيرت أديداس إسنشالز بشعار صغير" data-order="15" style="--sw:5">
     <a class="top" href="/p/B0F53PHHWL.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0F53PHHWL_45.jpg?v=mxhf2txh" alt="تيشيرت أديداس إسنشالز بشعار صغير" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0F53PHHWL.html"><h3 class="nm">تيشيرت أديداس إسنشالز بشعار صغير</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0F53PHHWL?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0F53PHHWL?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0F53PHHWL" data-title="تيشيرت أديداس إسنشالز بشعار صغير">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0F5NBLN21" data-type="tees" data-name="تيشيرت برقبة V من إسطنبول موديل" data-order="16" style="--sw:6">
     <a class="top" href="/p/B0F5NBLN21.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0F5NBLN21_45.jpg?v=mxhf2u2t" alt="تيشيرت برقبة V من إسطنبول موديل" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">تيشيرتات</div>
     <a href="/p/B0F5NBLN21.html"><h3 class="nm">تيشيرت برقبة V من إسطنبول موديل</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0F5NBLN21?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0F5NBLN21?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0F5NBLN21" data-title="تيشيرت برقبة V من إسطنبول موديل">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0CM622NDL" data-type="sets" data-name="طقم قبعات محبوكة للشتاء — قطعتين، رمادي وأسود" data-order="25" style="--sw:0">
     <a class="top" href="/p/B0CM622NDL.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0CM622NDL_45.jpg?v=mxhf2teo" alt="طقم قبعات محبوكة للشتاء — قطعتين، رمادي وأسود" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">طقم</div>
     <a href="/p/B0CM622NDL.html"><h3 class="nm">طقم قبعات محبوكة للشتاء — قطعتين، رمادي وأسود</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CM622NDL?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CM622NDL?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CM622NDL" data-title="طقم قبعات محبوكة للشتاء — قطعتين، رمادي وأسود">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0BD5H5CJK" data-type="sets" data-name="طقم قبعة ووشاح وقفازات للرجال من جارسيلا" data-order="27" style="--sw:1">
     <a class="top" href="/p/B0BD5H5CJK.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0BD5H5CJK_45.jpg?v=mxhf2shf" alt="طقم قبعة ووشاح وقفازات للرجال من جارسيلا" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">طقم</div>
     <a href="/p/B0BD5H5CJK.html"><h3 class="nm">طقم قبعة ووشاح وقفازات للرجال من جارسيلا</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0BD5H5CJK?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0BD5H5CJK?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0BD5H5CJK" data-title="طقم قبعة ووشاح وقفازات للرجال من جارسيلا">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HV84QGTQ" data-type="hoodies" data-name="هودي عربي للجنسين" data-order="28" style="--sw:2">
     <a class="top" href="/p/B0HV84QGTQ.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0HV84QGTQ_45.jpg?v=mxhf2vo1" alt="هودي عربي للجنسين" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">هوديز</div>
     <a href="/p/B0HV84QGTQ.html"><h3 class="nm">هودي عربي للجنسين</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HV84QGTQ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HV84QGTQ?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HV84QGTQ" data-title="هودي عربي للجنسين">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HV82QFRX" data-type="hoodies" data-name="هودي بطبعة خط عربي للجنسين" data-order="29" style="--sw:3">
     <a class="top" href="/p/B0HV82QFRX.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0HV82QFRX_45.jpg?v=mxhf2vh5" alt="هودي بطبعة خط عربي للجنسين" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">هوديز</div>
     <a href="/p/B0HV82QFRX.html"><h3 class="nm">هودي بطبعة خط عربي للجنسين</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HV82QFRX?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HV82QFRX?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HV82QFRX" data-title="هودي بطبعة خط عربي للجنسين">شوف السعر الحالي على أمازون <svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>LC WAIKIKI Kids Denim Jacket</h1>
           
           <p class="body" style="margin-top:10px">The name and department come from the catalogue; details and price are on the Amazon page.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0HKTFXLKL?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0HKTFXLKL?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0HKTFXLKL" data-title="LC WAIKIKI Kids Denim Jacket">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>Payment on Amazon</span><span>Shipping from Amazon</span><span>Returns under their policy</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/en/p/B0HKTFXLKL.html" data-share-title="LC WAIKIKI Kids Denim Jacket">Share this piece</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/en/p/B0HKTFXLKL.html">Copy link</button></div>
           <p class="hint">Sizes, colours and availability are on the Amazon page. We are not the seller.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">Boys</div>
     <a href="/en/p/B0DHQRKWVW.html"><h3 class="nm">Kids Grey Hoodie with Pocket</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DHQRKWVW?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DHQRKWVW?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DHQRKWVW" data-title="Kids Grey Hoodie with Pocket">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DHGWVQ8G" data-type="boys" data-name="adidas Kids White Trainer with Strap" data-order="69" style="--sw:4">
     <a class="top" href="/en/p/B0DHGWVQ8G.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0DHGWVQ8G_45.jpg?v=mxho8lsr" alt="adidas Kids White Trainer with Strap" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">Boys</div>
     <a href="/en/p/B0DHGWVQ8G.html"><h3 class="nm">adidas Kids White Trainer with Strap</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DHGWVQ8G?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DHGWVQ8G?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DHGWVQ8G" data-title="adidas Kids White Trainer with Strap">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HKT3XS89" data-type="boys" data-name="Kids Black PlayStation Sweatshirt" data-order="72" style="--sw:5">
     <a class="top" href="/en/p/B0HKT3XS89.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0HKT3XS89_45.jpg?v=mxho8m53" alt="Kids Black PlayStation Sweatshirt" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">Boys</div>
     <a href="/en/p/B0HKT3XS89.html"><h3 class="nm">Kids Black PlayStation Sweatshirt</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKT3XS89?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKT3XS89?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HKT3XS89" data-title="Kids Black PlayStation Sweatshirt">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0CKXWSN1L" data-type="boys" data-name="Puma Evostripe FZ Hoodie DK B, PUMA Black, Unisex Kids" data-order="95" style="--sw:6">
     <a class="top" href="/en/p/B0CKXWSN1L.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0CKXWSN1L_45.jpg?v=mxjducep" alt="Puma Evostripe FZ Hoodie DK B, PUMA Black, Unisex Kids" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">Boys</div>
     <a href="/en/p/B0CKXWSN1L.html"><h3 class="nm">Puma Evostripe FZ Hoodie DK B, PUMA Black, Unisex Kids</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CKXWSN1L?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CKXWSN1L?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CKXWSN1L" data-title="Puma Evostripe FZ Hoodie DK B, PUMA Black, Unisex Kids">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HKSSB5NX" data-type="boys" data-name="LC WAIKIKI Crew Neck Boys' T-Shirt 8-9 Years White" data-order="191" style="--sw:0">
     <a class="top" href="/en/p/B0HKSSB5NX.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HKSSB5NX_11.jpg?v=mxsssb5i" alt="LC WAIKIKI Crew Neck Boys' T-Shirt 8-9 Years White" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">Boys</div>
     <a href="/en/p/B0HKSSB5NX.html"><h3 class="nm">LC WAIKIKI Crew Neck Boys' T-Shirt 8-9 Years White</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKSSB5NX?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKSSB5NX?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HKSSB5NX" data-title="LC WAIKIKI Crew Neck Boys' T-Shirt 8-9 Years White">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HKT4MS3W" data-type="boys" data-name="LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo" data-order="192" style="--sw:1">
     <a class="top" href="/en/p/B0HKT4MS3W.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HKT4MS3W_11.jpg?v=mxsssb5i" alt="LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">Boys</div>
     <a href="/en/p/B0HKT4MS3W.html"><h3 class="nm">LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKT4MS3W?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKT4MS3W?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HKT4MS3W" data-title="LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HKTMVHMD" data-type="boys" data-name="LC WAIKIKI Printed Boys' T-Shirt And Shorts Set 6-7 Years Yellow" data-order="248" style="--sw:2">
     <a class="top" href="/en/p/B0HKTMVHMD.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HKTMVHMD_11.jpg?v=mxssx5y9" alt="LC WAIKIKI Printed Boys' T-Shirt And Shorts Set 6-7 Years Yellow" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">Boys</div>
     <a href="/en/p/B0HKTMVHMD.html"><h3 class="nm">LC WAIKIKI Printed Boys' T-Shirt And Shorts Set 6-7 Years Yellow</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKTMVHMD?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HKTMVHMD?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HKTMVHMD" data-title="LC WAIKIKI Printed Boys' T-Shirt And Shorts Set 6-7 Years Yellow">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DT5PV1QM" data-type="boys" data-name="Koton Boys Cargo Pants BEIGE (057) size 7/8 Years" data-order="250" style="--sw:3">
     <a class="top" href="/en/p/B0DT5PV1QM.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DT5PV1QM_11.jpg?v=mxssx5y9" alt="Koton Boys Cargo Pants BEIGE (057) size 7/8 Years" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">Boys</div>
     <a href="/en/p/B0DT5PV1QM.html"><h3 class="nm">Koton Boys Cargo Pants BEIGE (057) size 7/8 Years</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DT5PV1QM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DT5PV1QM?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DT5PV1QM" data-title="Koton Boys Cargo Pants BEIGE (057) size 7/8 Years">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>

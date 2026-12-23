@@ -20,18 +20,28 @@ addEventListener("load", function () {
     if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("amazon.eg") < 0 && h.indexOf("amazon.com") < 0 && h.indexOf("amzn.to") < 0) return;
-    var asin = "";
-    var parts = h.split("/dp/");
-    if (parts.length < 2) parts = h.split("/gp/product/");
-    if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
-    if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    var card = a.closest ? a.closest("[data-card]") : null;
+    var asin = (card && card.getAttribute("data-card")) || a.getAttribute("data-asin") || "";
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      asin = "";
+      var parts = h.split("/dp/");
+      if (parts.length < 2) parts = h.split("/gp/product/");
+      if (parts.length > 1) asin = (parts[1].split(/[?&#]/)[0] || "");
+      if (!/^[A-Z0-9]{10}$/.test(asin)) asin = "";
+    }
+    var name = (card && card.getAttribute("data-name")) || a.getAttribute("data-title") || "";
+    if (!name && card) { var nm = card.querySelector("h3, .nm"); if (nm) name = nm.textContent || ""; }
+    if (!name) name = a.getAttribute("aria-label") || a.textContent || "";
+    name = name.replace(/s+/g, " ").trim().slice(0, 90);
     var host = "";
     try { host = new URL(h, location.href).hostname; } catch (err) {}
     gtag("event", "amazon_outbound", {
       link_url: h,
       link_domain: host,
+      asin: asin,
+      product: name,
       item_id: asin,
-      item_name: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 90),
+      item_name: name,
       page_type: document.body.getAttribute("data-page") || ""
     });
   });
@@ -92,7 +102,7 @@ addEventListener("load", function () {
           <h1>MARK RYDEN 422 Crossbody Bag - Waterproof, Lightweight, and</h1>
           
           <p class="body" style="margin-top:10px">The name and department come from the catalogue; details and price are on the Amazon page.</p>
-          <a class="cta" href="https://www.amazon.eg/dp/B0D9D8J8VP?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+          <a class="cta" href="https://www.amazon.eg/dp/B0D9D8J8VP?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-asin="B0D9D8J8VP" data-title="MARK RYDEN 422 Crossbody Bag - Waterproof, Lightweight, and">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
           <div class="pdpbar"><span>Payment on Amazon</span><span>Shipping from Amazon</span><span>Returns under their policy</span></div>
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="/en/p/B0D9D8J8VP.html" data-share-title="MARK RYDEN 422 Crossbody Bag - Waterproof, Lightweight, and">Share this piece</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="/en/p/B0D9D8J8VP.html">Copy link</button></div>
           <p class="hint">Sizes, colours and availability are on the Amazon page. We are not the seller.</p>
@@ -110,7 +120,7 @@ addEventListener("load", function () {
     <div class="cat">Bags</div>
     <a href="/en/p/B0CF2423V7.html"><h3 class="nm">Multi-pocket crossbody bag</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CF2423V7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CF2423V7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CF2423V7" data-title="Multi-pocket crossbody bag">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HCP787DD" data-type="bags" data-name="Top-handle bag with gold hardware" data-order="10" style="--sw:3">
     <a class="top" href="/en/p/B0HCP787DD.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HCP787DD_11.jpg?v=mxopsuma" alt="Top-handle bag with gold hardware" width="600" height="600" decoding="async">
@@ -118,7 +128,7 @@ addEventListener("load", function () {
     <div class="cat">Bags</div>
     <a href="/en/p/B0HCP787DD.html"><h3 class="nm">Top-handle bag with gold hardware</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HCP787DD?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HCP787DD?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HCP787DD" data-title="Top-handle bag with gold hardware">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0D9D7ZPDN" data-type="bags" data-name="MARK RYDEN Water-Resistant Crossbody Bag with Magnetic Buckle" data-order="31" style="--sw:4">
     <a class="top" href="/en/p/B0D9D7ZPDN.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0D9D7ZPDN_45.jpg?v=mxhf1zwo" alt="MARK RYDEN Water-Resistant Crossbody Bag with Magnetic Buckle" width="600" height="600" decoding="async">
@@ -126,7 +136,7 @@ addEventListener("load", function () {
     <div class="cat">Bags</div>
     <a href="/en/p/B0D9D7ZPDN.html"><h3 class="nm">MARK RYDEN Water-Resistant Crossbody Bag with Magnetic Buckle</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0D9D7ZPDN?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0D9D7ZPDN?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0D9D7ZPDN" data-title="MARK RYDEN Water-Resistant Crossbody Bag with Magnetic Buckle">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DY82N34S" data-type="bags" data-name="Women Handbag faux leather — Ivy" data-order="45" style="--sw:5">
     <a class="top" href="/en/p/B0DY82N34S.html"><img loading="lazy" class="pimg scene" src="/assets/scenes/card/B0DY82N34S_45.jpg?v=mxho8jc7" alt="Women Handbag faux leather — Ivy" width="600" height="600" decoding="async">
@@ -134,7 +144,7 @@ addEventListener("load", function () {
     <div class="cat">Bags</div>
     <a href="/en/p/B0DY82N34S.html"><h3 class="nm">Women Handbag faux leather — Ivy</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DY82N34S?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DY82N34S?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DY82N34S" data-title="Women Handbag faux leather — Ivy">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0HCPFVGY7" data-type="bags" data-name="Women's handbag with light blue top handles and gold details" data-order="126" style="--sw:6">
     <a class="top" href="/en/p/B0HCPFVGY7.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0HCPFVGY7_11.jpg?v=mxssryx4" alt="Women's handbag with light blue top handles and gold details" width="600" height="600" decoding="async">
@@ -142,7 +152,7 @@ addEventListener("load", function () {
     <div class="cat">Bags</div>
     <a href="/en/p/B0HCPFVGY7.html"><h3 class="nm">Women's handbag with light blue top handles and gold details</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HCPFVGY7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0HCPFVGY7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0HCPFVGY7" data-title="Women's handbag with light blue top handles and gold details">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0DBJG5JF7" data-type="bags" data-name="Elegant Handbag - Triple Inlay - PU Leather Anti Scratch and Water -" data-order="127" style="--sw:0">
     <a class="top" href="/en/p/B0DBJG5JF7.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0DBJG5JF7_11.jpg?v=mxssryx0" alt="Elegant Handbag - Triple Inlay - PU Leather Anti Scratch and Water -" width="600" height="600" decoding="async">
@@ -150,7 +160,7 @@ addEventListener("load", function () {
     <div class="cat">Bags</div>
     <a href="/en/p/B0DBJG5JF7.html"><h3 class="nm">Elegant Handbag - Triple Inlay - PU Leather Anti Scratch and Water -</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DBJG5JF7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0DBJG5JF7?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0DBJG5JF7" data-title="Elegant Handbag - Triple Inlay - PU Leather Anti Scratch and Water -">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0GHKYCMB3" data-type="bags" data-name="Tote Bag - Best Mom Ever Canvas Zipper B" data-order="178" style="--sw:1">
     <a class="top" href="/en/p/B0GHKYCMB3.html"><img loading="eager" fetchpriority="high" class="pimg" src="/assets/scenes/B0GHKYCMB3_11.jpg?v=mxsssb5j" alt="Tote Bag - Best Mom Ever Canvas Zipper B" width="600" height="600" decoding="async">
@@ -158,7 +168,7 @@ addEventListener("load", function () {
     <div class="cat">Bags</div>
     <a href="/en/p/B0GHKYCMB3.html"><h3 class="nm">Tote Bag - Best Mom Ever Canvas Zipper B</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GHKYCMB3?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0GHKYCMB3?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0GHKYCMB3" data-title="Tote Bag - Best Mom Ever Canvas Zipper B">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article><article class="pc" data-card="B0CS2R1S1B" data-type="bags" data-name="bagsmart Women Bm0305067an tote bag, Beige, L, Puffy | 20L for 15.6&quot;" data-order="179" style="--sw:2">
     <a class="top" href="/en/p/B0CS2R1S1B.html"><img loading="lazy" class="pimg" src="/assets/scenes/B0CS2R1S1B_11.jpg?v=mxsssb5h" alt="bagsmart Women Bm0305067an tote bag, Beige, L, Puffy | 20L for 15.6&quot;" width="600" height="600" decoding="async">
@@ -166,7 +176,7 @@ addEventListener("load", function () {
     <div class="cat">Bags</div>
     <a href="/en/p/B0CS2R1S1B.html"><h3 class="nm">bagsmart Women Bm0305067an tote bag, Beige, L, Puffy | 20L for 15.6&quot;</h3></a>
     
-    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CS2R1S1B?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz>View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
+    <div class="cfoot"><a class="amz" href="https://www.amazon.eg/dp/B0CS2R1S1B?tag=lo2tastore11-21" target="_blank" rel="nofollow sponsored noopener" data-amz data-asin="B0CS2R1S1B" data-title="bagsmart Women Bm0305067an tote bag, Beige, L, Puffy | 20L for 15.6&quot;">View current price on Amazon<svg class="ico" viewBox="0 0 24 24"><path d="M14 5l-1.4 1.4L17.2 11H4v2h13.2l-4.6 4.6L14 19l7-7z"/></svg></a>
       </div>
   </article></div></section>
     </div></div><footer class="foot"><div class="wrap">
@@ -180,4 +190,4 @@ addEventListener("load", function () {
     <div class="disc"><div>الأسعار والتوافر بيتغيّروا على أمازون. السعر النهائي والتوافر اللي بتشوفهم على صفحة أمازون وقت الشراء هم اللي بيتطبّقوا.</div>
       <div class="en">As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</div>
       <div class="en">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div></div>
-  </div></footer><script src="/assets/app.js?v=mxzes8n1" defer></script></body></html>
+  </div></footer><script src="/assets/app.js?v=mxzg194s" defer></script></body></html>
