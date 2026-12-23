@@ -19,8 +19,7 @@ jobs:
           git checkout -b vendor-source
           tar -xzf source.tar.gz
           rm -f source.tar.gz
-          sed -i '/name: unpack source/,+1d' .github/workflows/daily-build.yml
           git add -A
           git commit -m "vendor the site source as plain files"
           git push origin vendor-source
-          gh pr create --base main --head vendor-source --title "Vendor site source as plain files" --body "Extracted from source.tar.gz, archive removed, and the daily build now reads build.mjs, data/, tools/ and founder/ directly." || true
+          gh pr create --base main --head vendor-source --title "Vendor site source as plain files" --body "Extracted from source.tar.gz, archive removed. The workflow edit is separate because the bot token cannot touch workflow files." || true
