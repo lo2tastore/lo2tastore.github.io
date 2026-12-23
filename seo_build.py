@@ -517,8 +517,10 @@ def build_sitemap(changed, skipped):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm, pr in urls:
-        out.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq>"
-                   "<priority>%s</priority></url>" % (SITE, u, lm, pr))
+        # no <lastmod>: every publish rewrites every page (asset version stamps), so the
+        # date would always be today's build date, and search engines stop trusting it.
+        out.append("  <url><loc>%s%s</loc><changefreq>weekly</changefreq>"
+                   "<priority>%s</priority></url>" % (SITE, u, pr))
     out.append("</urlset>")
     write(os.path.join(ROOT, "sitemap.xml"), "\n".join(out) + "\n")
     json.dump(state, open(state_p, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)

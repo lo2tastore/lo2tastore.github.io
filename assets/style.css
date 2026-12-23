@@ -2045,6 +2045,7 @@ body[data-page="home"] .head .hrow{display:none}
 .hv2-title{width:100%;max-width:620px;height:auto;aspect-ratio:3/2;object-fit:contain;
   filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
 .hv2-tag{display:flex;align-items:center;gap:.7rem;margin:10px 0 0;width:100%;max-width:620px}
+.hv2-h1{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(12px,1.35vw,14.5px);font-weight:600;color:#C8D3E6;line-height:1.7;letter-spacing:0;text-align:center;margin:12px 0 0;max-width:640px}
 .hv2-tag .rule{flex:1 1 auto;height:1px;background:linear-gradient(90deg,transparent,#d4af63,transparent)}
 .hv2-tag span{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
   letter-spacing:.04em;font-size:clamp(.95rem,1.8vw,1.55rem);white-space:nowrap}
