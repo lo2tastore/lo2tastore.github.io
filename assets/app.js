@@ -801,8 +801,9 @@ window.__sweepWatch();
   rows.forEach(function (row) { io.observe(row); });
 })();
 
-/* ring captions: a label fades once its card has turned past the front of the ring,
-   so the card at the far side never shows a squeezed sliver of text */
+/* ring cards: a card fades once it has turned past the front of the ring, so a nearly
+   edge-on card never shows up as a dark sliver. 65deg keeps two or three cards in view at
+   every moment of the turn; a tighter angle left some frames with a single card. */
 (function(){
   var ring = document.querySelector('.ring');
   if (!ring || typeof DOMMatrixReadOnly === 'undefined') return;
@@ -822,7 +823,7 @@ window.__sweepWatch();
       for (var i = 0; i < panels.length; i++){
         var a = (base + i * step) % 360;
         if (a > 180) a -= 360; if (a < -180) a += 360;
-        panels[i].classList.toggle('cap-off', Math.abs(a) > 50);
+        panels[i].classList.toggle('cap-off', Math.abs(a) > 58);
       }
     }
     requestAnimationFrame(tick);
