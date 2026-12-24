@@ -1,7 +1,7 @@
 {
  "rule": "No product priced 1000 EGP or more, and no product without a usable recent price, stays on the site. Owner decision 24 Dec 2026.",
  "source": "sheet «الكتالوج» column S (السعر التقريبي ج.م), timestamp column T, source column V",
- "read_at": "2026-12-24 10:34",
+ "read_at": "2026-12-24 10:42",
  "stale_after_days": 3,
  "rows": {
   "B00I7PK3GQ": {
@@ -2786,6 +2786,12 @@
    "price": 699.0,
    "raw": 699,
    "readAt": "2026-12-24 10:34",
+   "source": "صفحة المنتج"
+  },
+  "B0FY4B83WX": {
+   "price": 399.0,
+   "raw": 399,
+   "readAt": "2026-12-24 10:42",
    "source": "صفحة المنتج"
   }
  }
