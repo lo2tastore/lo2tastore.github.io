@@ -27,7 +27,18 @@ const OOS = new Set((() => {
   } catch (e) { return []; }
 })());
 if (OOS.size) console.log('out of stock: ' + OOS.size + ' ASINs excluded from the build');
-const products = allRows.filter((p) => !p.hold && !OOS.has(p.asin));
+// Owner rule, 24 Dec 2026: no product priced 1000 EGP or more stays on the site, and no
+// product whose price is missing or too old is put on it. tools/price_filter.py writes this
+// list from the sheet's price snapshot; the site still shows no price anywhere, the list only
+// decides which products exist.
+const PRICE_OUT = new Set((() => {
+  try {
+    return fs.readFileSync(path.join(ROOT, 'data/price-excluded.txt'), 'utf8')
+      .split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#'));
+  } catch (e) { return []; }
+})());
+if (PRICE_OUT.size) console.log('price rule: ' + PRICE_OUT.size + ' ASINs excluded (1000 EGP or more, or no usable price)');
+const products = allRows.filter((p) => !p.hold && !OOS.has(p.asin) && !PRICE_OUT.has(p.asin));
 const PRICES = (() => { try { return read('data/prices.json'); } catch (e) { return {}; } })();
 const edits = read('data/edits.json');
 const articles = read('data/articles.json');
@@ -1325,7 +1336,7 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
 // exact-vs-search button split were checked signed out on 13 Dec and must not drift.
 {
   let n = 0, cards = 0, pagesTouched = 0;
-  const gone = new Set([...OOS, ...BLOCKED]);
+  const gone = new Set([...OOS, ...BLOCKED, ...PRICE_OUT]);
   const CARD = /<article class="pc" data-card="([A-Z0-9]{10})"[^>]*>.*?<\/article>/gs;
   for (const e of FOUNDER) {
     const src = path.join(ROOT, 'founder/pages', e.asin + '.html');

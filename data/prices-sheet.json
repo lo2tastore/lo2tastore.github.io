@@ -1,0 +1,2726 @@
+{
+ "rule": "No product priced 1000 EGP or more, and no product without a usable recent price, stays on the site. Owner decision 24 Dec 2026.",
+ "source": "sheet «الكتالوج» column S (السعر التقريبي ج.م), timestamp column T, source column V",
+ "read_at": "2026-12-23 09:35",
+ "stale_after_days": 3,
+ "rows": {
+  "B00I7PK3GQ": {
+   "price": 6274.02,
+   "raw": 6274.02,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0C48DH2DJ": {
+   "price": 395.75,
+   "raw": 395.75,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CYNBTSWS": {
+   "price": 530.0,
+   "raw": 530,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GMR3J9JH": {
+   "price": 899.0,
+   "raw": 899,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B0C65FWJD9": {
+   "price": 3818.0,
+   "raw": 3818,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DF7YWKL3": {
+   "price": 3029.0,
+   "raw": 3029,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FT42WXZV": {
+   "price": 2991.0,
+   "raw": 2991,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0H5KQ6SJ7": {
+   "price": 299.0,
+   "raw": 299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CF2423V7": {
+   "price": 400.0,
+   "raw": 400,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HCP787DD": {
+   "price": 361.25,
+   "raw": 361.25,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BR5F4K6W": {
+   "price": 3403.55,
+   "raw": 3403.55,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CR7H8BPG": {
+   "price": 3125.0,
+   "raw": 3125,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CSCTQTK6": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FJMGFZ79": {
+   "price": 2605.0,
+   "raw": 2605,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F53PHHWL": {
+   "price": 1215.0,
+   "raw": 1215,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F5NBLN21": {
+   "price": 314.99,
+   "raw": 314.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DT5DRMGX": {
+   "price": 339.0,
+   "raw": 339,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B085TLLZRN": {
+   "price": 1865.0,
+   "raw": 1865,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BRVRJQJM": {
+   "price": 1222.86,
+   "raw": 1222.86,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0C6NNH2MY": {
+   "price": 7590.0,
+   "raw": 7590,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FH1YSFC8": {
+   "price": 385.0,
+   "raw": 385,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HJ8SQ3X1": {
+   "price": 636.0,
+   "raw": 636,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HNH7T7NX": {
+   "price": 629.0,
+   "raw": 629,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HSRVD7ZM": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HJ8YZFNT": {
+   "price": 636.0,
+   "raw": 636,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKMZRX54": {
+   "price": 663.0,
+   "raw": 663,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CM622NDL": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HMP5RL5R": {
+   "price": 1012.0,
+   "raw": 1012,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BD5H5CJK": {
+   "price": 405.0,
+   "raw": 405,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HV84QGTQ": {
+   "price": 899.99,
+   "raw": 899.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HV82QFRX": {
+   "price": 899.99,
+   "raw": 899.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GK22ZFMM": {
+   "price": 1198.5,
+   "raw": 1198.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D9D7ZPDN": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B08YYGD2P2": {
+   "price": 1617.0,
+   "raw": 1617,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B0G2T21CLX": {
+   "price": 689.0,
+   "raw": 689,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G4K7SLQX": {
+   "price": 299.99,
+   "raw": 299.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09BB3CKGV": {
+   "price": 2052.0,
+   "raw": 2052,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GX6VLKTM": {
+   "price": 523.5,
+   "raw": 523.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FR9QSWB8": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DTF8177N": {
+   "price": 259.0,
+   "raw": 259,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DBF65JYY": {
+   "price": 1100.0,
+   "raw": 1100,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FT3P6WJR": {
+   "price": 185.0,
+   "raw": 185,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BTNXPW6J": {
+   "price": 900.37,
+   "raw": 900.37,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FCJS2KLB": {
+   "price": 2879.0,
+   "raw": 2879,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DV4J7GCB": {
+   "price": 279.0,
+   "raw": 279,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09W2PZRBY": {
+   "price": 1349.0,
+   "raw": 1349,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FG1LN98T": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DY6TMLLB": {
+   "price": 550.0,
+   "raw": 550,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09WF5V2JW": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B09WF4X4V2": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CG9Y8V5G": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DWLJ49QY": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CJCNJ9D5": {
+   "price": 455.0,
+   "raw": 455,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0H8ZCV982": {
+   "price": 22120.0,
+   "raw": 22120,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09W2QSTXV": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BB7TFTPF": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G4X4JSGR": {
+   "price": 319.9,
+   "raw": 319.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CG9XD1HG": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CQGH2X5B": {
+   "price": 500.0,
+   "raw": 500,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DWJ163H7": {
+   "price": 269.0,
+   "raw": 269,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKT7V8R2": {
+   "price": 714.0,
+   "raw": 714,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HBMWNKHG": {
+   "price": 545.0,
+   "raw": 545,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GZ4BSGZF": {
+   "price": 269.9,
+   "raw": 269.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CYCJFSPY": {
+   "price": 255.0,
+   "raw": 255,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0C6H1L18C": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0HBN3N6C1": {
+   "price": 385.0,
+   "raw": 385,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0C1WC4QQR": {
+   "price": 524.0,
+   "raw": 524,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DSWMXBTH": {
+   "price": 299.0,
+   "raw": 299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTLNPXG": {
+   "price": 1099.0,
+   "raw": 1099,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FV9X7J4T": {
+   "price": 199.99,
+   "raw": 199.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GVJTJPNH": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DCW4Y99V": {
+   "price": 793.0,
+   "raw": 793,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CYHJDLP2": {
+   "price": 1529.0,
+   "raw": 1529,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CTHZDKRH": {
+   "price": 998.0,
+   "raw": 998,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0C5MW3BKV": {
+   "price": 289.0,
+   "raw": 289,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTPXT1V": {
+   "price": 1099.0,
+   "raw": 1099,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DNXWF1LJ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0HBN7FCVN": {
+   "price": 545.0,
+   "raw": 545,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G2YK65LM": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HCPFVGY7": {
+   "price": 361.25,
+   "raw": 361.25,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DT4RS3F6": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DBJG5JF7": {
+   "price": 1675.0,
+   "raw": 1675,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CBL4YWHZ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DY82N34S": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B00WM0OTWQ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B083F47RZJ": {
+   "price": 1677.07,
+   "raw": 1677.07,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CW2X5B82": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B014HVAO80": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FX2X1WVY": {
+   "price": 16590.23,
+   "raw": 16590.23,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CQXMV4WM": {
+   "price": 8291.35,
+   "raw": 8291.35,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B003WVJNNY": {
+   "price": 4201.0,
+   "raw": 4201,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B07WPB6QBF": {
+   "price": 10929.39,
+   "raw": 10929.39,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B01J7NDY1W": {
+   "price": 7299.0,
+   "raw": 7299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B00VQIH20G": {
+   "price": 5672.27,
+   "raw": 5672.27,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0845MVL9M": {
+   "price": 9390.0,
+   "raw": 9390,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CTQYR7ZK": {
+   "price": 2464.0,
+   "raw": 2464,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B00HRB8AX4": {
+   "price": 9033.0,
+   "raw": 9033,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0B9YMXLMP": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B083F4RVVF": {
+   "price": 1549.0,
+   "raw": 1549,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0C85BBCYG": {
+   "price": 325.0,
+   "raw": 325,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B08C2DZ4FR": {
+   "price": 125.0,
+   "raw": 125,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GZLT9T9K": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DP5FVCHR": {
+   "price": 135.0,
+   "raw": 135,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DLVBT5PD": {
+   "price": 225.0,
+   "raw": 225,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B091CZ3762": {
+   "price": 1080.0,
+   "raw": 1080,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F2RZMJXH": {
+   "price": 350.0,
+   "raw": 350,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B091J545Z9": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B078BMWXN4": {
+   "price": 250.0,
+   "raw": 250,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0843SMRLC": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BWND6741": {
+   "price": 899.0,
+   "raw": 899,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09W2SSPY1": {
+   "price": 1349.0,
+   "raw": 1349,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FHM18FCL": {
+   "price": 405.0,
+   "raw": 405,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F5NL8YD1": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BYJXN9ZS": {
+   "price": 690.0,
+   "raw": 690,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0B9XS12WH": {
+   "price": 235.0,
+   "raw": 235,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DQPZRNJP": {
+   "price": 251.85,
+   "raw": 251.85,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F2GF4Z21": {
+   "price": 3235.0,
+   "raw": 3235,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CRF9HVJX": {
+   "price": 279.0,
+   "raw": 279,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09MQS74JV": {
+   "price": 8079.0,
+   "raw": 8079,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0924YK2XX": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0GYJK476J": {
+   "price": 360.0,
+   "raw": 360,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09RB8Z738": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FGWDYXCL": {
+   "price": 160.0,
+   "raw": 160,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CZXWJZR1": {
+   "price": 1415.0,
+   "raw": 1415,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09WD9PJ8Z": {
+   "price": 1702.75,
+   "raw": 1702.75,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DHRZ6VZ4": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FZCNBVXP": {
+   "price": 519.0,
+   "raw": 519,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BGV8RP84": {
+   "price": 2119.0,
+   "raw": 2119,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GGJ6SBWX": {
+   "price": 1599.0,
+   "raw": 1599,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CJVFLZXH": {
+   "price": 327.0,
+   "raw": 327,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G5LJPXQL": {
+   "price": 699.0,
+   "raw": 699,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DN5N5SMZ": {
+   "price": 1159.0,
+   "raw": 1159,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CZP7RTG3": {
+   "price": 1827.0,
+   "raw": 1827,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTB82QM": {
+   "price": 1348.5,
+   "raw": 1348.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKT8ZTZ3": {
+   "price": 1498.5,
+   "raw": 1498.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTCGMTB": {
+   "price": 999.0,
+   "raw": 999,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DNBFRGKJ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DGDQ1RDN": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0F1DKJ1QS": {
+   "price": 337.99,
+   "raw": 337.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CBXXTCNW": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B093G2JQQX": {
+   "price": 1180.0,
+   "raw": 1180,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FHN6XCHT": {
+   "price": 898.5,
+   "raw": 898.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CVQPY65T": {
+   "price": 1099.0,
+   "raw": 1099,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FWRR1JKZ": {
+   "price": 1095.0,
+   "raw": 1095,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D43KFKBJ": {
+   "price": 399.99,
+   "raw": 399.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DTDQVJWG": {
+   "price": 1079.0,
+   "raw": 1079,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GNTGFHDP": {
+   "price": 490.0,
+   "raw": 490,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CKGMQ3SL": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CW6HQ5RT": {
+   "price": 730.3,
+   "raw": 730.3,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D45ZBMQW": {
+   "price": 399.99,
+   "raw": 399.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D5W9SBMG": {
+   "price": 245.0,
+   "raw": 245,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CBSQZ714": {
+   "price": 1177.0,
+   "raw": 1177,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B0FNRDRMGB": {
+   "price": 350.0,
+   "raw": 350,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0C3463TQ3": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B091K23NMZ": {
+   "price": 686.0,
+   "raw": 686,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BRWST61L": {
+   "price": 6520.0,
+   "raw": 6520,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B082RJLL6Z": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0GQL9JZS7": {
+   "price": 7499.0,
+   "raw": 7499,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0H6WPFMTN": {
+   "price": 2480.0,
+   "raw": 2480,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FPG9P54B": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0H1D6V1BB": {
+   "price": 26405.0,
+   "raw": 26405,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GH14BQB6": {
+   "price": 802.8,
+   "raw": 802.8,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F32QWXHV": {
+   "price": 7444.44,
+   "raw": 7444.44,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B096L9C5JR": {
+   "price": 1625.55,
+   "raw": 1625.55,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B005J8HTWU": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B091Q885YT": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B096L7YWTS": {
+   "price": 927.05,
+   "raw": 927.05,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0923155WC": {
+   "price": 999.0,
+   "raw": 999,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GZSVPXB6": {
+   "price": 229.0,
+   "raw": 229,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GHKYCMB3": {
+   "price": 199.99,
+   "raw": 199.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CS2R1S1B": {
+   "price": 3800.0,
+   "raw": 3800,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BCKYXHJY": {
+   "price": 144.0,
+   "raw": 144,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G816GXW7": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0GZF1YLV8": {
+   "price": 299.0,
+   "raw": 299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CGTQ1XBK": {
+   "price": 599.0,
+   "raw": 599,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FP9F3GBC": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0C1WCQQ9B": {
+   "price": 999.0,
+   "raw": 999,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FVTZ4QRM": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0G2YD7M48": {
+   "price": 1156.0,
+   "raw": 1156,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G4WJM2QY": {
+   "price": 449.9,
+   "raw": 449.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F48YVQCK": {
+   "price": 228.79,
+   "raw": 228.79,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GX6RT48L": {
+   "price": 1048.5,
+   "raw": 1048.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTS28KR": {
+   "price": 449.9,
+   "raw": 449.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0H4GLH5NF": {
+   "price": 299.0,
+   "raw": 299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKV3DPKM": {
+   "price": 599.0,
+   "raw": 599,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTWC4VX": {
+   "price": 599.9,
+   "raw": 599.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTVTP11": {
+   "price": 539.9,
+   "raw": 539.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKV2DC65": {
+   "price": 779.9,
+   "raw": 779.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HJSPHXYV": {
+   "price": 1048.5,
+   "raw": 1048.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKSSB5NX": {
+   "price": 748.5,
+   "raw": 748.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKT4MS3W": {
+   "price": 239.9,
+   "raw": 239.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKSX1SYZ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DWX8B9FD": {
+   "price": 315.0,
+   "raw": 315,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0H4FX9MQT": {
+   "price": 309.0,
+   "raw": 309,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D2DTR7WK": {
+   "price": 785.79,
+   "raw": 785.79,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F9FT1TP9": {
+   "price": 250.0,
+   "raw": 250,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G1ZKLRGB": {
+   "price": 349.99,
+   "raw": 349.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D9FQFV3P": {
+   "price": 269.1,
+   "raw": 269.1,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GZQ3BJW5": {
+   "price": 361.84,
+   "raw": 361.84,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CJW8LQZC": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GZQZW6Z3": {
+   "price": 549.0,
+   "raw": 549,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GZPTWVKB": {
+   "price": 549.0,
+   "raw": 549,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09QZTSCBR": {
+   "price": 350.0,
+   "raw": 350,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0B9S882CP": {
+   "price": 982.0,
+   "raw": 982,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0C8BDKXQD": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CW3MF3SV": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FR3RBBZ3": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0B4V4GNJF": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FXBY845C": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FHP6TDRS": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FWNKQQBY": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0HKT52H16": {
+   "price": 699.0,
+   "raw": 699,
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BCR189Q9": {
+   "price": 624.0,
+   "raw": 624,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B0CJ5GBZPC": {
+   "price": 453.0,
+   "raw": 453,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B001GNBVRQ": {
+   "price": 949.0,
+   "raw": 949,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B0F5P42RD1": {
+   "price": 184.99,
+   "raw": 184.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FHHSN3J7": {
+   "price": 945.0,
+   "raw": 945,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DGLP7TTT": {
+   "price": 1590.0,
+   "raw": 1590,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CQRVN5K3": {
+   "price": 2835.0,
+   "raw": 2835,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DZ2V4S3W": {
+   "price": 425.0,
+   "raw": 425,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F49PF232": {
+   "price": 14999.0,
+   "raw": 14999,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FBRYFWQZ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DVD2VR2P": {
+   "price": 1892.12,
+   "raw": 1892.12,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HM5CB4Z3": {
+   "price": 575.0,
+   "raw": 575,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D9D8J8VP": {
+   "price": 1900.0,
+   "raw": 1900,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CSDR3TJ5": {
+   "price": 12741.5,
+   "raw": 12741.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CQRLLD1H": {
+   "price": 10929.39,
+   "raw": 10929.39,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B07QHGWTWG": {
+   "price": 2299.0,
+   "raw": 2299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B01D5P6FJ6": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0D4MP7M7B": {
+   "price": 450.0,
+   "raw": 450,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F3SH34PT": {
+   "price": 130.0,
+   "raw": 130,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F44C6QFD": {
+   "price": 715.0,
+   "raw": 715,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DZHQT6HD": {
+   "price": 1590.0,
+   "raw": 1590,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FCJPBP8M": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DQKNJ58N": {
+   "price": 979.0,
+   "raw": 979,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B091C8MGV1": {
+   "price": 959.0,
+   "raw": 959,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B091C26X7Y": {
+   "price": 1181.0,
+   "raw": 1181,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HBNZDPM3": {
+   "price": 956.0,
+   "raw": 956,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F817P9TF": {
+   "price": 403.75,
+   "raw": 403.75,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DPX3C81Q": {
+   "price": 420.0,
+   "raw": 420,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D6RC25NQ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FK7ZGYSK": {
+   "price": 170.0,
+   "raw": 170,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FR3XH3JM": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FF55XJMW": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B07CHPWFXK": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FPX87BRC": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D8PMVVBN": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FVVRMBVH": {
+   "price": 182.82,
+   "raw": 182.82,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DK7TPLPK": {
+   "price": 1050.0,
+   "raw": 1050,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GCN6HXG8": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B07CY4K6VT": {
+   "price": 320.0,
+   "raw": 320,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BH932DWB": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FBMDT4R1": {
+   "price": 633.6,
+   "raw": 633.6,
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DB5YGQ9N": {
+   "price": 4589.0,
+   "raw": 4589,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HC87D9P3": {
+   "price": 382.5,
+   "raw": 382.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0039YOHI0": {
+   "price": 1838.0,
+   "raw": 1838,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CW1Y1W4X": {
+   "price": 2689.41,
+   "raw": 2689.41,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DHY4RK8X": {
+   "price": 11172.27,
+   "raw": 11172.27,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B08SWNY2BZ": {
+   "price": 6089.0,
+   "raw": 6089,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FWG8Q1J4": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B096L5RG5Q": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B08ND2N34F": {
+   "price": 425.94,
+   "raw": 425.94,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0H6K3WZMN": {
+   "price": 802.0,
+   "raw": 802,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DZ2ZNCDJ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B01AR3VBC0": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CN2N33SX": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HQ446K18": {
+   "price": 479.9,
+   "raw": 479.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CCP3THP9": {
+   "price": 18443.87,
+   "raw": 18443.87,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B007BOKAH6": {
+   "price": 223.75,
+   "raw": 223.75,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DFZPR9Z4": {
+   "price": 2098.43,
+   "raw": 2098.43,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DHX6ZZ8L": {
+   "price": 2416.0,
+   "raw": 2416,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DHX9XVMH": {
+   "price": 3149.0,
+   "raw": 3149,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0B853W4GM": {
+   "price": 119.0,
+   "raw": 119,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F8QW288D": {
+   "price": 809.0,
+   "raw": 809,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FHJ4Q7PW": {
+   "price": 323.4,
+   "raw": 323.4,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FF2Q1VVQ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FM8JRSZ1": {
+   "price": 230.0,
+   "raw": 230,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GKYSTSJR": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FM8M6812": {
+   "price": 230.0,
+   "raw": 230,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FPBTDDWR": {
+   "price": 255.0,
+   "raw": 255,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DSJTCLDD": {
+   "price": 3245.0,
+   "raw": 3245,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GX6W22V7": {
+   "price": 673.5,
+   "raw": 673.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GK1W639F": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GX6WNWKM": {
+   "price": 299.0,
+   "raw": 299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTMVHMD": {
+   "price": 599.9,
+   "raw": 599.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HLZMMCVC": {
+   "price": 805.0,
+   "raw": 805,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HFQC9CYQ": {
+   "price": 599.0,
+   "raw": 599,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GQTPR4VS": {
+   "price": 349.0,
+   "raw": 349,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTKKDMF": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DT5PV1QM": {
+   "price": 635.0,
+   "raw": 635,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DT65BYNB": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0HKT3QLCF": {
+   "price": 1048.5,
+   "raw": 1048.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G1MJ2FRK": {
+   "price": 540.0,
+   "raw": 540,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FVG6FRYL": {
+   "price": 546.12,
+   "raw": 546.12,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FQPCQ8P9": {
+   "price": 449.0,
+   "raw": 449,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DHZGRZ22": {
+   "price": 2849.0,
+   "raw": 2849,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DMVHXGYT": {
+   "price": 2456.0,
+   "raw": 2456,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTFXLKL": {
+   "price": 1498.5,
+   "raw": 1498.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTKVD6W": {
+   "price": 589.9,
+   "raw": 589.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTCD8PT": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0HKSY7KWM": {
+   "price": 1199.9,
+   "raw": 1199.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G6GKSMQD": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0G6G1BJJY": {
+   "price": 900.0,
+   "raw": 900,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G6GBWX5D": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0G6GKC12J": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BNNF64P6": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DTF8VVC3": {
+   "price": 241.39,
+   "raw": 241.39,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DHQRKWVW": {
+   "price": 299.0,
+   "raw": 299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKT3XS89": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G1Z8QZZT": {
+   "price": 666.0,
+   "raw": 666,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CKXWSN1L": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G1Z68DWZ": {
+   "price": 677.1,
+   "raw": 677.1,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GRZNFG5M": {
+   "price": 350.0,
+   "raw": 350,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CJRXG38G": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0GRZZ9CDS": {
+   "price": 350.0,
+   "raw": 350,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FTB3ZC2Q": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DNRJ5W1P": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0GCXNK56V": {
+   "price": 445.0,
+   "raw": 445,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GCXWB1FC": {
+   "price": 445.0,
+   "raw": 445,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DTGFXQW4": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTD94T9": {
+   "price": 599.0,
+   "raw": 599,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTLFVXK": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DTGFPB3F": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0HKTQ75MX": {
+   "price": 1048.5,
+   "raw": 1048.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTLF2QZ": {
+   "price": 1048.5,
+   "raw": 1048.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTGMHSD": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FXMNMTL2": {
+   "price": 10220.0,
+   "raw": 10220,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HRSCNMF7": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B07JPH531T": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B097T6JR5C": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B07K5JKDZ1": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B07GZNGZ5N": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0F1DNLRMS": {
+   "price": 491.0,
+   "raw": 491,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FPRDDZPX": {
+   "price": 359.3,
+   "raw": 359.3,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BXT3965N": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B008IU6P9O": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0C7VM4LZN": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BV33BCCP": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CQVPF22C": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BV32VGQ6": {
+   "price": 299.0,
+   "raw": 299,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BV2YVKRK": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BV3116DD": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CB4L53D1": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0C5DH32FL": {
+   "price": 399.0,
+   "raw": 399,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F6JZWYXP": {
+   "price": 216.0,
+   "raw": 216,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FJ4QZCFB": {
+   "price": 2950.0,
+   "raw": 2950,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0B8J17NSX": {
+   "price": 400.0,
+   "raw": 400,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B073W882M9": {
+   "price": 252.0,
+   "raw": 252,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BZ7K3PS7": {
+   "price": 405.0,
+   "raw": 405,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BNJCBWWR": {
+   "price": 65.0,
+   "raw": 65,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BN4D3GM2": {
+   "price": 65.0,
+   "raw": 65,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BN45N96K": {
+   "price": 65.0,
+   "raw": 65,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F5BDRM7C": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FVS247GT": {
+   "price": 859.0,
+   "raw": 859,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BYJTXWJD": {
+   "price": 690.0,
+   "raw": 690,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FJ7QJBSZ": {
+   "price": 325.0,
+   "raw": 325,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0D98NBH1K": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0GJ5M7DP4": {
+   "price": 3301.64,
+   "raw": 3301.64,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DMLWBZXB": {
+   "price": 2085.0,
+   "raw": 2085,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09VCP3J5Q": {
+   "price": 2000.0,
+   "raw": 2000,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HFQCMLCH": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CHFMRLKP": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0FVVPBF2C": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BGSK91PJ": {
+   "price": 551.0,
+   "raw": 551,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GCJKHK2D": {
+   "price": 1175.0,
+   "raw": 1175,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0GCJB27VQ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0BJB8PDRK": {
+   "price": 4367.5,
+   "raw": 4367.5,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DJFDP86R": {
+   "price": 1470.0,
+   "raw": 1470,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HT4T1X53": {
+   "price": 1623.08,
+   "raw": 1623.08,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B000J34HN4": {
+   "price": 1595.0,
+   "raw": 1595,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B00HFPIIOI": {
+   "price": 1595.0,
+   "raw": 1595,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B0BZZG29FX": {
+   "price": 5805.82,
+   "raw": 5805.82,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DSV5YTC6": {
+   "price": 1799.0,
+   "raw": 1799,
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CR8NJGDH": {
+   "price": 238.0,
+   "raw": 238,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0976FWQDX": {
+   "price": 196.0,
+   "raw": 196,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B0B3S5CSLC": {
+   "price": 192.48,
+   "raw": 192.48,
+   "readAt": "2026-12-23 09:35",
+   "source": "أقل عرض في نتيجة البحث"
+  },
+  "B0H4HK13KP": {
+   "price": 112.0,
+   "raw": 112,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CZ11Z9WY": {
+   "price": 3549.0,
+   "raw": 3549,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HBNLP293": {
+   "price": 956.0,
+   "raw": 956,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DHGWVQ8G": {
+   "price": 2849.25,
+   "raw": 2849.25,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HKTM8ZM2": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0G543542S": {
+   "price": 269.9,
+   "raw": 269.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DDPZC2S6": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CR8PD6H7": {
+   "price": 293.8,
+   "raw": 293.8,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DDQ1RZ55": {
+   "price": 440.0,
+   "raw": 440,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BV33385T": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CM9W2CSJ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0GQVNRNM7": {
+   "price": 700.0,
+   "raw": 700,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0DMF39Q72": {
+   "price": 252.0,
+   "raw": 252,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CPJ7P398": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0923MQHCK": {
+   "price": 445.0,
+   "raw": 445,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F4P99G7R": {
+   "price": 399.0,
+   "raw": 399,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0G2QT1XXZ": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DK3MW6V8": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0DRG9NF3P": {
+   "price": 699.0,
+   "raw": 699,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B077SMDM9S": {
+   "price": 450.0,
+   "raw": 450,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B012AIU89C": {
+   "price": 187.9,
+   "raw": 187.9,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F9X3KWYS": {
+   "price": 260.0,
+   "raw": 260,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0F7LQXNBV": {
+   "price": 220.0,
+   "raw": 220,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0CVVW3P7S": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0D3YRSZTP": {
+   "price": 399.0,
+   "raw": 399,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FYFQK8N6": {
+   "price": 680.0,
+   "raw": 680,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FKNNY9S9": {
+   "price": 299.99,
+   "raw": 299.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0H9HJQJCG": {
+   "price": 560.0,
+   "raw": 560,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0BV31TZ1H": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": null
+  },
+  "B0CBSPCSHX": {
+   "price": 1362.54,
+   "raw": 1362.54,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0FQHSJNV7": {
+   "price": 1073.65,
+   "raw": 1073.65,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HD1D48X5": {
+   "price": 900.0,
+   "raw": 900,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B09FVXXQ5T": {
+   "price": 999.0,
+   "raw": 999,
+   "readAt": "2026-12-23 09:35",
+   "source": "صفحة المنتج"
+  },
+  "B0HQ3HFG4H": {
+   "price": 130.0,
+   "raw": 130,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0BL8DTBVZ": {
+   "price": 139.7,
+   "raw": 139.7,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HVVVHYH7": {
+   "price": 149.0,
+   "raw": 149,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0BFFVF2YW": {
+   "price": 150.0,
+   "raw": 150,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0G4KH5SJ8": {
+   "price": 160.0,
+   "raw": 160,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HQS993FV": {
+   "price": 160.0,
+   "raw": 160,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HRFRMJPT": {
+   "price": null,
+   "raw": "غير متاح",
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0BKZMN6BX": {
+   "price": 110.0,
+   "raw": 110,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0G4WJVHKB": {
+   "price": 116.36,
+   "raw": 116.36,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HVY3TYWT": {
+   "price": 120.0,
+   "raw": 120,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0G5R8382B": {
+   "price": 160.0,
+   "raw": 160,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0BNBY1QXF": {
+   "price": 100.0,
+   "raw": 100,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B091BS8QB8": {
+   "price": 110.0,
+   "raw": 110,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0G6NVNYP6": {
+   "price": 129.0,
+   "raw": 129,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0BSTMBPJ7": {
+   "price": 134.8,
+   "raw": 134.8,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0BJTLZWKH": {
+   "price": 135.0,
+   "raw": 135,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0CMXSTPZ4": {
+   "price": 135.0,
+   "raw": 135,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HVVFTBYL": {
+   "price": 199.0,
+   "raw": 199,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HVD5Q46V": {
+   "price": 220.0,
+   "raw": 220,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HPP2X9R7": {
+   "price": 275.0,
+   "raw": 275,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0G2H8DLF2": {
+   "price": 532.0,
+   "raw": 532,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HVC9K92Z": {
+   "price": 355.0,
+   "raw": 355,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0FSDY2Y6P": {
+   "price": 559.99,
+   "raw": 559.99,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HQ6G2GD5": {
+   "price": 220.0,
+   "raw": 220,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HTFVR3PH": {
+   "price": 450.0,
+   "raw": 450,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HW23G1D6": {
+   "price": 199.0,
+   "raw": 199,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0DJTHGS45": {
+   "price": 184.0,
+   "raw": 184,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HVZLNDTG": {
+   "price": 150.0,
+   "raw": 150,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HPYL388N": {
+   "price": 150.0,
+   "raw": 150,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0CPKGNB57": {
+   "price": 184.0,
+   "raw": 184,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0DDKY9H8M": {
+   "price": 252.0,
+   "raw": 252,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B07KSBH3VB": {
+   "price": 252.0,
+   "raw": 252,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B07KS8ZQX4": {
+   "price": 299.0,
+   "raw": 299,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B09MV1FL9C": {
+   "price": 252.0,
+   "raw": 252,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0CFTYHT2S": {
+   "price": 275.0,
+   "raw": 275,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HN567TY3": {
+   "price": 495.0,
+   "raw": 495,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HNPWQL6W": {
+   "price": 449.1,
+   "raw": 449.1,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HNPN68DB": {
+   "price": 359.1,
+   "raw": 359.1,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HNGCPQG5": {
+   "price": 539.1,
+   "raw": 539.1,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0HNR3HXDH": {
+   "price": 350.0,
+   "raw": 350,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0H67183B9": {
+   "price": 749.0,
+   "raw": 749,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0H66P7NNR": {
+   "price": 749.0,
+   "raw": 749,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0CZ7MRX53": {
+   "price": 600.0,
+   "raw": 600,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0H66W8VS1": {
+   "price": 749.0,
+   "raw": 749,
+   "readAt": "2026-12-23 09:35",
+   "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  }
+ }
+}

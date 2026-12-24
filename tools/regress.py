@@ -41,6 +41,9 @@ try:
     GONE |= set(json.load(open(os.path.join(ROOT, 'site.config.json'), encoding='utf-8')).get('blockedAsins') or [])
 except (ValueError, OSError):
     pass
+_PRICE_P = os.path.join(ROOT, 'data/price-excluded.txt')
+if os.path.exists(_PRICE_P):
+    GONE |= {l.strip() for l in open(_PRICE_P, encoding='utf-8') if l.strip() and not l.strip().startswith('#')}
 CARD_RE = re.compile(r'<article class="pc" data-card="([A-Z0-9]{10})"[^>]*>.*?</article>', re.S)
 INJECTED_LD = re.compile(r'<script type="application/ld\+json">\{"@context":"https://schema\.org","@type":"Product"[^<]*</script>')
 
@@ -149,7 +152,9 @@ _rows = list(_csv.DictReader(open(os.path.join(ROOT, 'data/products.csv'), encod
 _oos_p = os.path.join(ROOT, 'data/out-of-stock.txt')
 _out = {l.strip() for l in open(_oos_p, encoding='utf-8') if l.strip() and not l.strip().startswith('#')} if os.path.exists(_oos_p) else set()
 _blocked = set(json.load(open(os.path.join(ROOT, 'site.config.json'), encoding='utf-8')).get('blockedAsins') or [])
-_live = [r for r in _rows if not r.get('hold') and r['asin'] not in _out and r['asin'] not in _blocked]
+_price_p = os.path.join(ROOT, 'data/price-excluded.txt')
+_price_out = {l.strip() for l in open(_price_p, encoding='utf-8') if l.strip() and not l.strip().startswith('#')} if os.path.exists(_price_p) else set()
+_live = [r for r in _rows if not r.get('hold') and r['asin'] not in _out and r['asin'] not in _blocked and r['asin'] not in _price_out]
 EXPECT = len(_live) + 46
 if len(cat) != EXPECT: fails.append('catalog.json has %d entries, expected %d' % (len(cat), EXPECT))
 if len(fnd) != 46: fails.append('catalog.json has %d founder entries, expected 46' % len(fnd))
@@ -171,6 +176,26 @@ for c in cat:
 if ld_missing: fails.append('%d catalogue page(s) with no JSON-LD (e.g. %s)' % (len(ld_missing), ld_missing[:5]))
 if ld_multi: fails.append('%d catalogue page(s) with more than one JSON-LD block (e.g. %s)' % (len(ld_multi), ld_multi[:5]))
 notes.append('json-ld: %d catalogue pages checked, %d without a block, %d with more than one' % (len(cat), len(ld_missing), len(ld_multi)))
+
+# 1e. owner rule, 24 Dec 2026: no product priced 1000 EGP or more may be on the site, and a
+# product without a usable recent price is not put on it either. The build reads
+# data/price-excluded.txt; this is the gate that proves the rule held, straight from the price
+# snapshot rather than from the list the build used.
+_snap_p = os.path.join(ROOT, 'data/prices-sheet.json')
+LIMIT = 1000
+if os.path.exists(_snap_p):
+    _snap = json.load(open(_snap_p, encoding='utf-8'))
+    _rows = _snap.get('rows') or {}
+    _over = {a for a, v in _rows.items() if isinstance(v.get('price'), (int, float)) and v['price'] >= LIMIT}
+    _live_cat = {c['asin'] for c in cat}
+    _leaked = sorted(_over & _live_cat)
+    if _leaked:
+        fails.append('%d product(s) priced %d EGP or more are still on the site (e.g. %s)'
+                     % (len(_leaked), LIMIT, _leaked[:5]))
+    notes.append('price rule: %d ASINs at or above %d EGP in the sheet, %d of them on the site'
+                 % (len(_over), LIMIT, len(_leaked)))
+else:
+    warns.append('no data/prices-sheet.json: the price rule could not be checked')
 
 # 1c. an excluded product must never reach a pick surface. If it ever does, the daily job
 # must abort rather than publish it: that is the whole point of excluding it.
