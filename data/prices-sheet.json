@@ -1,7 +1,7 @@
 {
  "rule": "No product priced 1000 EGP or more, and no product without a usable recent price, stays on the site. Owner decision 24 Dec 2026.",
  "source": "sheet «الكتالوج» column S (السعر التقريبي ج.م), timestamp column T, source column V",
- "read_at": "2026-12-23 09:35",
+ "read_at": "2026-12-24 10:04",
  "stale_after_days": 3,
  "rows": {
   "B00I7PK3GQ": {
@@ -2721,6 +2721,66 @@
    "raw": 749,
    "readAt": "2026-12-23 09:35",
    "source": "قراءة مباشرة من صفحة أمازون — داخلي فقط"
+  },
+  "B0GV1N3HSB": {
+   "price": 399.0,
+   "raw": 399,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0HMSMD2HW": {
+   "price": 499.0,
+   "raw": 499,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0HKMNX4YM": {
+   "price": 220.0,
+   "raw": 220,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0GY5JTZ6V": {
+   "price": 599.0,
+   "raw": 599,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0HNDCMTVW": {
+   "price": 449.0,
+   "raw": 449,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0H2HQFHV6": {
+   "price": 420.0,
+   "raw": 420,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0G4SF18JQ": {
+   "price": 449.0,
+   "raw": 449,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0GD6DLNZ1": {
+   "price": 999.0,
+   "raw": 999,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0GVBVCFXH": {
+   "price": 382.0,
+   "raw": 382,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
+  },
+  "B0G4SGWFL6": {
+   "price": 449.0,
+   "raw": 449,
+   "readAt": "2026-12-24 10:04",
+   "source": "صفحة المنتج"
   }
  }
 }
