@@ -9,15 +9,19 @@ echo "== deps =="
 python3 -m pip install --quiet pillow
 
 echo "== rotation state =="
-# The state has to survive the run, and the workflow cannot commit it to main: main needs an
-# approving review for every push, and the workflow token is not an admin. So the state is
-# published with the site and read back at the start of the next run, which keeps the rule
-# "do not repeat yesterday's picks" pointed at the last day that actually ran.
-if curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/gh-pages/_state/rotation-state.json" -o /tmp/rotation-state.published.json; then
-  python3 tools/restore_rotation_state.py /tmp/rotation-state.published.json
-else
-  echo "no published rotation state yet; using the committed one"
-fi
+# The rotation output has to survive the run, and the workflow cannot commit it to main: every
+# push there needs an approving review and the workflow token is not an admin. So the state and
+# the picks it produced are published with the site (_state/, which GitHub Pages does not serve)
+# and read back through the API at the start of the next run. Restoring all three keeps a second
+# run on the same day faithful: rotate.py skips a day it already ran, so without the published
+# picks that skip would rebuild the home page from an older committed list.
+mkdir -p /tmp/rotation-state
+for f in rotation-state featured picks; do
+  curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github.raw" \
+    "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/_state/${f}.json?ref=gh-pages" \
+    -o "/tmp/rotation-state/${f}.json" || echo "no published ${f}.json yet"
+done
+python3 tools/restore_rotation_state.py /tmp/rotation-state
 
 echo "== rotate =="
 python3 tools/rotate.py || echo "rotate step failed; building without rotation"
@@ -26,7 +30,10 @@ echo "== build =="
 node build.mjs
 
 echo "== rotation state out =="
-mkdir -p dist/_state && cp data/rotation-state.json dist/_state/rotation-state.json
+mkdir -p dist/_state
+cp data/rotation-state.json dist/_state/rotation-state.json
+cp data/featured.json dist/_state/featured.json
+cp data/picks.json dist/_state/picks.json
 python3 -c "import json;print('rotation state published: last_run=%s' % json.load(open('data/rotation-state.json')).get('last_run'))"
 
 echo "== regress =="
