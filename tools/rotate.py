@@ -43,9 +43,16 @@ def load_products():
     cfg = json.loads((ROOT / 'site.config.json').read_text(encoding='utf-8'))
     blocked = set(cfg.get('blockedAsins') or [])
     excluded = set(cfg.get('picksExcluded') or [])   # kept in the catalogue, never a pick
+    # what the build leaves out must never be a pick: out of stock, and the price rule
+    gone = set(blocked) | set(excluded)
+    for name in ('out-of-stock.txt', 'price-excluded.txt'):
+        p = ROOT / 'data' / name
+        if p.exists():
+            gone |= {l.strip() for l in p.read_text(encoding='utf-8').splitlines()
+                     if l.strip() and not l.strip().startswith('#')}
     rows = []
     for r in csv.DictReader(open(ROOT / 'data/products.csv', encoding='utf-8')):
-        if not r.get('image') or not r['asin'] or r['asin'] in blocked or r['asin'] in excluded:
+        if not r.get('image') or not r['asin'] or r['asin'] in gone:
             continue
         if r['category'].strip() in EXCLUDE_CATS:
             continue
