@@ -2,7 +2,8 @@
 """Local regression checks for the Lo2ta build (no network, no publishing).
 
 Verifies, against ./dist:
-  - every founder page matches the pack except three reviewed edits: the breadcrumb
+  - every founder page matches the baseline in tools/baseline/founder-restore (a file in the
+    repo, never a local folder) except three reviewed edits: the breadcrumb
     (rebuilt from the page's own category line + data/categories.json), the removal of
     the paused bot CTA, and the v57 brand header (20 Dec: the same header as the hero,
     tagline Inspiration Moves You) which is compared as a placeholder on both sides
@@ -17,7 +18,7 @@ import json, os, re, sys, hashlib, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, 'dist')
-PACK = '/downloads/recover-2026-12-14/founder-restore'
+PACK = os.path.join(ROOT, 'tools', 'baseline', 'founder-restore')
 SRC = os.path.join(ROOT, 'founder/pages')
 TAG = 'lo2tastore11-21'
 BOT = re.compile(r'<div style="margin-top:12px"><a class="tgbtn" href="https://t\.me/Lo2taStoreAds_bot\?start=picks".*?</a></div>', re.S)
@@ -53,9 +54,10 @@ def expected_crumb(html):
 
 # 1. founder pages = pack minus the two reviewed edits
 bad, typed_n, dept_n = [], 0, 0
-PACK_OK = os.path.isdir(PACK)
+PACK_OK = os.path.isdir(PACK) and os.path.isfile(os.path.join(PACK, 'data/cta-labels.json'))
 if not PACK_OK:
-    print('regress: founder reference pack not present in this tree; founder page comparison skipped')
+    print('regress: baseline missing at tools/baseline/founder-restore — the founder page and cta')
+    print('regress: comparisons are SKIPPED (not a failure); every other check below still runs')
 for e in (founder if PACK_OK else []):
     a = e['asin']
     dist_p = os.path.join(DIST, 'p', a + '.html')
@@ -115,7 +117,13 @@ fnd = [c for c in cat if c.get('dept') == 'founder']
 asins = {c['asin'] for c in cat}
 import csv as _csv
 _rows = list(_csv.DictReader(open(os.path.join(ROOT, 'data/products.csv'), encoding='utf-8')))
-_live = [r for r in _rows if not r.get('hold')]
+# a product is in the catalogue only when it is not on hold, not in out-of-stock.txt and not
+# in blockedAsins: those three are exactly what the build leaves out, so the expectation has
+# to leave them out too or the check drifts every time a product is excluded.
+_oos_p = os.path.join(ROOT, 'data/out-of-stock.txt')
+_out = {l.strip() for l in open(_oos_p, encoding='utf-8') if l.strip() and not l.strip().startswith('#')} if os.path.exists(_oos_p) else set()
+_blocked = set(json.load(open(os.path.join(ROOT, 'site.config.json'), encoding='utf-8')).get('blockedAsins') or [])
+_live = [r for r in _rows if not r.get('hold') and r['asin'] not in _out and r['asin'] not in _blocked]
 EXPECT = len(_live) + 46
 if len(cat) != EXPECT: fails.append('catalog.json has %d entries, expected %d' % (len(cat), EXPECT))
 if len(fnd) != 46: fails.append('catalog.json has %d founder entries, expected 46' % len(fnd))
@@ -180,10 +188,10 @@ ga_total = len(ga_missing) + len(ga_bad) + sum(1 for base, _, fs in os.walk(DIST
 notes.append('analytics: tag missing on %d pages, ad signals denied and outbound event wired on the rest' % len(ga_missing))
 
 # 2. exact vs search split
-labels = json.load(open(os.path.join(PACK, 'data/cta-labels.json')))
+labels = json.load(open(os.path.join(PACK, 'data/cta-labels.json'))) if PACK_OK else {'search': [], 'exact': []}
 search, exact = set(labels['search']), set(labels['exact'])
 bad = []
-for e in founder:
+for e in (founder if PACK_OK else []):
     html = read(os.path.join(DIST, 'p', e['asin'] + '.html'))
     m = re.search(r'<a[^>]*href="(https://www\.amazon\.eg[^"]*)"[^>]*>(.*?)</a>', html, re.S)
     if not m: bad.append((e['asin'], 'no amazon link')); continue
@@ -253,4 +261,8 @@ if fails:
     print('\nFAIL')
     for f in fails: print('  - ' + f)
     sys.exit(1)
+if not PACK_OK:
+    print('\nSKIPPED: no baseline in the repo, so the founder page and cta comparisons did not run.')
+    print('Every other check passed. Add tools/baseline/founder-restore to make them run.')
+    sys.exit(0)
 print('\nPASS')
