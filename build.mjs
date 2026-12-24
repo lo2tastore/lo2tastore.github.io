@@ -1324,16 +1324,40 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
 // They are not regenerated from a template: their bodies, titles, categories and the
 // exact-vs-search button split were checked signed out on 13 Dec and must not drift.
 {
-  let n = 0;
+  let n = 0, cards = 0, pagesTouched = 0;
+  const gone = new Set([...OOS, ...BLOCKED]);
+  const CARD = /<article class="pc" data-card="([A-Z0-9]{10})"[^>]*>.*?<\/article>/gs;
   for (const e of FOUNDER) {
     const src = path.join(ROOT, 'founder/pages', e.asin + '.html');
     if (!fs.existsSync(src)) throw new Error('founder page missing: ' + src);
     fs.mkdirSync(path.join(ROOT, 'dist/p'), { recursive: true });
-    fs.copyFileSync(src, path.join(ROOT, 'dist/p', e.asin + '.html'));
+    // One exception to the copy, and it is not a rewrite: a card inside the page that points
+    // at a product which has left the catalogue (out of stock or blocked) is removed, exactly
+    // as the catalogue drops that product. The rest of the page is untouched, and the card
+    // comes back by itself the moment the ASIN leaves data/out-of-stock.txt again.
+    let body = fs.readFileSync(src, 'utf8');
+    let dropped = 0;
+    body = body.replace(CARD, (m, asin) => {
+      if (!gone.has(asin)) return m;
+      dropped++;
+      return '';
+    });
+    if (dropped) { cards += dropped; pagesTouched++; }
+    // Same Product markup the generated product pages carry (no offers, no price, no
+    // availability), so every catalogue entry answers a search engine the same way. The
+    // founder body itself is untouched: this is one script tag before </head>.
+    if (!body.includes('application/ld+json') && body.includes('</head>')) {
+      const ld = { '@context': 'https://schema.org', '@type': 'Product', name: e.t, sku: e.asin,
+        url: site + '/p/' + e.asin + '.html', brand: { '@type': 'Brand', name: cfg.brand.nameAr } };
+      if (e.img) ld.image = [ORIGIN + '/' + String(e.img).replace(/^\/+/, '')];
+      body = body.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(ld) + '</script></head>');
+    }
+    fs.writeFileSync(path.join(ROOT, 'dist/p', e.asin + '.html'), body);
     out.push('p/' + e.asin + '.html');
     n++;
   }
   if (n) console.log(`founder: ${n} pages copied verbatim`);
+  if (cards) console.log(`founder: ${cards} card(s) removed on ${pagesTouched} page(s) because the product left the catalogue`);
 }
 
 console.log(`built ${out.length} pages, ${products.length} products, ${liveDepts.length}/${depts.length} departments, tag=${TAG}, source=${env.source}, guard=ok`);
