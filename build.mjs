@@ -1331,11 +1331,25 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
   }
 }
 
+const DEPT_AR = { 'حريمي': 'women', 'رجالي': 'men', 'أطفال': 'kids', 'جمال وعطور': 'beauty', 'مجوهرات': 'jewelry' };
+// Which department and type a founder page belongs to, read from its own category line. The
+// replacement cards below come from the same type first, then the same department, so the row
+// still looks like the page it sits on instead of being filled at random.
+function pageScope(html) {
+  const m = html.match(/<div class="cat"[^>]*>([\s\S]*?)<\/div>/);
+  if (!m) return { dept: null, type: null };
+  const txt = m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const parts = txt.split('/').map((x) => (x || '').trim());
+  const dept = DEPT_AR[parts[0]] || null;
+  const t = dept && parts[1] ? (catOf(dept)?.types || []).find((x) => x.title === parts[1]) : null;
+  return { dept, type: t ? t.slug : null };
+}
 // ---- founder pages: copied through exactly as verified -------------------
 // They are not regenerated from a template: their bodies, titles, categories and the
 // exact-vs-search button split were checked signed out on 13 Dec and must not drift.
 {
-  let n = 0, cards = 0, pagesTouched = 0;
+  let n = 0, cards = 0, pagesTouched = 0, fillers = 0, shortPages = 0;
+  const TARGET = 8;
   const gone = new Set([...OOS, ...BLOCKED, ...PRICE_OUT]);
   const CARD = /<article class="pc" data-card="([A-Z0-9]{10})"[^>]*>.*?<\/article>/gs;
   for (const e of FOUNDER) {
@@ -1354,6 +1368,26 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
       return '';
     });
     if (dropped) { cards += dropped; pagesTouched++; }
+    // The page keeps its design of eight cards: whatever was removed is replaced from the
+    // catalogue under the same rules (nothing out of stock, nothing at 1000 EGP or more).
+    let cardCount = (body.match(/<article class="pc"/g) || []).length;
+    if (cardCount < TARGET) {
+      const present = new Set([...body.matchAll(/data-card="([A-Z0-9]{10})"/g)].map((x) => x[1]));
+      present.add(e.asin);
+      const scope = pageScope(body);
+      const pool = products.filter((p) => !present.has(p.asin));
+      const sameType = scope.type ? pool.filter((p) => p.type === scope.type) : [];
+      const sameDept = scope.dept ? pool.filter((p) => p.dept === scope.dept && p.type !== scope.type) : [];
+      const fill = [...sameType, ...sameDept].slice(0, TARGET - cardCount);
+      if (fill.length) {
+        const add = fill.map((p) => card(p)).join('');
+        const cut = body.lastIndexOf('</article>') + '</article>'.length;
+        body = body.slice(0, cut) + add + body.slice(cut);
+        cardCount += fill.length;
+        fillers += fill.length;
+      }
+      if (cardCount < TARGET) shortPages++;
+    }
     // Same Product markup the generated product pages carry (no offers, no price, no
     // availability), so every catalogue entry answers a search engine the same way. The
     // founder body itself is untouched: this is one script tag before </head>.
@@ -1369,6 +1403,8 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
   }
   if (n) console.log(`founder: ${n} pages copied verbatim`);
   if (cards) console.log(`founder: ${cards} card(s) removed on ${pagesTouched} page(s) because the product left the catalogue`);
+  if (fillers) console.log(`founder: ${fillers} card(s) filled back from the catalogue to keep ${TARGET} per page`);
+  if (shortPages) console.log(`founder: WARNING ${shortPages} page(s) short of ${TARGET} cards — the catalogue has nothing left to fill from`);
 }
 
 console.log(`built ${out.length} pages, ${products.length} products, ${liveDepts.length}/${depts.length} departments, tag=${TAG}, source=${env.source}, guard=ok`);

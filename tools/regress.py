@@ -49,7 +49,7 @@ INJECTED_LD = re.compile(r'<script type="application/ld\+json">\{"@context":"htt
 
 
 def drop_cards(html):
-    return CARD_RE.sub(lambda m: '' if m.group(1) in GONE else m.group(0), html)
+    return CARD_RE.sub('', html)
 
 
 def strip_injected_ld(html):
@@ -97,7 +97,22 @@ for e in (founder if PACK_OK else []):
     got = re.sub(r'\n?<script>(?:(?!</script>).)*?(?:G-[A-Z0-9]{6,}|amazon_outbound)(?:(?!</script>).)*?</script>', '', got, flags=re.S)
     got = HEAD.sub('<HEADER/>', got)
     got = strip_injected_ld(got)
+    got = drop_cards(got)
     if drop_cards(strip_injected_ld(raw)) != drop_cards(read(src_p)): bad.append((a, 'dist differs from source page')); continue
+    # the card row: eight cards, none of them pointing at a product that has left the catalogue,
+    # and every one of them landing on a page that exists
+    page_cards = CARD_RE.findall(raw)
+    if len(page_cards) != 8:
+        bad.append((a, '%d cards, expected 8' % len(page_cards)))
+        continue
+    stale = [x for x in page_cards if x in GONE]
+    if stale:
+        bad.append((a, 'card points at a product that left the catalogue: %s' % stale[:3]))
+        continue
+    no_page = [x for x in page_cards if not os.path.exists(os.path.join(DIST, 'p', x + '.html'))]
+    if no_page:
+        bad.append((a, 'card points at a missing page: %s' % no_page[:3]))
+        continue
     want_crumb, dept, typ = expected_crumb(read(pack_p))
     if not want_crumb: bad.append((a, 'unknown dept ' + dept)); continue
     base = BOT.sub('', drop_cards(read(pack_p)))
