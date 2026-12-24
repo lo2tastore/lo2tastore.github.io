@@ -1,41 +1,60 @@
 #!/usr/bin/env python3
-"""Restore the rotation state published by the previous build.
+"""Restore the rotation output published by the previous build.
 
-The workflow publishes data/rotation-state.json to gh-pages as _state/rotation-state.json
-(main cannot take a workflow push: every push there needs an approving review). At the start
-of the next run .ci/run.sh fetches that file and hands it here, so rotate.py sees the last
-day that actually ran instead of the committed seed.
+The workflow cannot commit to main (every push there needs an approving review), so the
+rotation output is published with the site instead: .ci/run.sh copies data/rotation-state.json,
+data/featured.json and data/picks.json into dist/_state/, and at the start of the next run it
+fetches those three files back and hands the folder to this script.
 
-Usage: python3 tools/restore_rotation_state.py /tmp/rotation-state.published.json
-Fails quietly (exit 0, keeps the committed state) when the file is missing or unusable.
+Restoring all three, not just the state, keeps a second run on the same day faithful: rotate.py
+skips a day it already ran, and without the published picks that skip would rebuild the home
+page from an older committed list.
+
+Usage: python3 tools/restore_rotation_state.py /tmp/rotation-state
+Fails quietly (exit 0, keeps whatever the repo has) when a file is missing or unusable.
 """
 import json
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TARGET = ROOT / 'data/rotation-state.json'
+DATA = ROOT / 'data'
+NAMES = ('rotation-state', 'featured', 'picks')
+
+
+def valid(name, value):
+    if name == 'rotation-state':
+        return isinstance(value, dict) and 'last_run' in value
+    return isinstance(value, list) and len(value) > 0
 
 
 def main():
     if len(sys.argv) < 2:
-        print('restore_rotation_state: no path given; keeping the committed state')
+        print('restore_rotation_state: no folder given; keeping the committed rotation files')
         return 0
     src = pathlib.Path(sys.argv[1])
-    if not src.is_file():
-        print('restore_rotation_state: %s not found; keeping the committed state' % src)
-        return 0
-    try:
-        data = json.loads(src.read_text(encoding='utf-8'))
-    except (ValueError, OSError) as exc:
-        print('restore_rotation_state: %s is not valid JSON (%s); keeping the committed state' % (src, exc))
-        return 0
-    if not isinstance(data, dict) or 'last_run' not in data:
-        print('restore_rotation_state: %s has no last_run; keeping the committed state' % src)
-        return 0
-    TARGET.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
-    print('rotation state restored from the published build: last_run=%s, %d recent asins'
-          % (data.get('last_run'), len(data.get('recent') or [])))
+    restored, kept = [], []
+    for name in NAMES:
+        fp = src / (name + '.json')
+        if not fp.is_file():
+            kept.append(name)
+            continue
+        try:
+            value = json.loads(fp.read_text(encoding='utf-8'))
+        except (ValueError, OSError):
+            kept.append(name)
+            continue
+        if not valid(name, value):
+            kept.append(name)
+            continue
+        (DATA / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, indent=1), encoding='utf-8')
+        restored.append(name)
+    print('restore_rotation_state: restored %s; kept from the repo %s'
+          % (restored or 'nothing', kept or 'nothing'))
+    if 'rotation-state' in restored:
+        st = json.loads((DATA / 'rotation-state.json').read_text(encoding='utf-8'))
+        print('restore_rotation_state: last_run=%s, %d recent asins'
+              % (st.get('last_run'), len(st.get('recent') or [])))
     return 0
 
 
