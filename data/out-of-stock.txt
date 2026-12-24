@@ -1,6 +1,10 @@
 # ASINs read live as out of stock on amazon.eg — one per line, # starts a comment.
 # Source: daily availability probe, 23 Dec 2026 09:36 EET (92 of 454).
 # The build excludes every ASIN listed here from the catalogue, the home rows and the sitemap.
+# B0G5LJPXQL — pulled 2026-12-23: Amazon page has no buy box (reported by main).
+# It comes back by itself when the daily availability probe sees a buy box again.
+# --- 2026-12-23 14:31 — synced from sheet column W «التوافر» (read 09:35 today). ---
+# Added: 24 ASINs whose cell says غير متاح and were not in this file.
 B005J8HTWU
 B00WM0OTWQ
 B01AR3VBC0
@@ -93,12 +97,6 @@ B0HKTM8ZM2
 B0HRFRMJPT
 B0HRSCNMF7
 B0HSRVD7ZM
-
-# B0G5LJPXQL — pulled 2026-12-23: Amazon page has no buy box (reported by main).
-# It comes back by itself when the daily availability probe sees a buy box again.
-B0G5LJPXQL
-# --- 2026-12-23 14:31 — synced from sheet column W «التوافر» (read 09:35 today). ---
-# Added: 24 ASINs whose cell says غير متاح and were not in this file.
 B0C6H1L18C
 B014HVAO80
 B091J545Z9

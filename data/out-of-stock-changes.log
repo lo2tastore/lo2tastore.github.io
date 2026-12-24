@@ -24,3 +24,4 @@
 2026-12-23 | B0DDPZC2S6 | absent -> excluded | added | sheet W «التوافر» = غير متاح (read 2026-12-23 09:35)
 2026-12-23 | B0CPJ7P398 | absent -> excluded | added | sheet W «التوافر» = غير متاح (read 2026-12-23 09:35)
 2026-12-23 | B0G5LJPXQL | excluded -> excluded | kept | conflict: sheet W «متاح» read 2026-12-23 09:35 vs main reported no buy box 2026-12-23 12:00 -> newer reading wins, stays excluded; tomorrow's read decides
+2026-12-24 | B0G5LJPXQL | excluded -> included | removed | sheet W «التوافر» = متاح (read 2026-12-24 05:26)
