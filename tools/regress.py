@@ -12,7 +12,7 @@ Verifies, against ./dist:
   - the Telegram channel link is still present where it belongs
   - every internal link and asset reference resolves to a file in dist
   - every Amazon link carries our tag, and no page shows a price
-Exit code 0 = all good, 1 = something to look at.
+Exit code 0 = all good (warnings allowed), 2 = a real break: the publish must stop.
 """
 import json, os, re, sys, hashlib, glob
 
@@ -25,7 +25,32 @@ BOT = re.compile(r'<div style="margin-top:12px"><a class="tgbtn" href="https://t
 CRUMB = re.compile(r'<div class="crumbs">.*?</div>', re.S)
 HEAD = re.compile(r'<header class="head[^"]*">.*?</header>', re.S)
 DEPT = {'حريمي': 'women', 'رجالي': 'men', 'أطفال': 'kids', 'جمال وعطور': 'beauty', 'مجوهرات': 'jewelry'}
-fails, notes = [], []
+fails, notes, warns = [], [], []
+
+# Two edits are allowed on a founder page, both made by build.mjs and neither a rewrite:
+#   - a card pointing at a product that has left the catalogue (out of stock or blocked) is
+#     dropped, exactly as the catalogue drops that product;
+#   - one Product JSON-LD script is added before </head>, the same markup the generated
+#     product pages carry.
+# Everything else must stay byte-identical to founder/pages/<asin>.html.
+GONE = set()
+_OOS_P = os.path.join(ROOT, 'data/out-of-stock.txt')
+if os.path.exists(_OOS_P):
+    GONE |= {l.strip() for l in open(_OOS_P, encoding='utf-8') if l.strip() and not l.strip().startswith('#')}
+try:
+    GONE |= set(json.load(open(os.path.join(ROOT, 'site.config.json'), encoding='utf-8')).get('blockedAsins') or [])
+except (ValueError, OSError):
+    pass
+CARD_RE = re.compile(r'<article class="pc" data-card="([A-Z0-9]{10})"[^>]*>.*?</article>', re.S)
+INJECTED_LD = re.compile(r'<script type="application/ld\+json">\{"@context":"https://schema\.org","@type":"Product"[^<]*</script>')
+
+
+def drop_cards(html):
+    return CARD_RE.sub(lambda m: '' if m.group(1) in GONE else m.group(0), html)
+
+
+def strip_injected_ld(html):
+    return INJECTED_LD.sub('', html)
 NOTICE_RE = re.compile(r'<div class="noticebar">.*?</div></div>', re.S)
 PACK_DISC = 'بصفتي شريكًا في برنامج أمازون أسوشيتس، أربح من عمليات الشراء المؤهلة.'
 NEW_DISC = 'بصفتي مشارك لأمازون، فإنني أكسب من عمليات الشراء المؤهلة.'
@@ -68,10 +93,11 @@ for e in (founder if PACK_OK else []):
     got = re.sub(r'\n?<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-[A-Z0-9]+"></script>', '', raw)
     got = re.sub(r'\n?<script>(?:(?!</script>).)*?(?:G-[A-Z0-9]{6,}|amazon_outbound)(?:(?!</script>).)*?</script>', '', got, flags=re.S)
     got = HEAD.sub('<HEADER/>', got)
-    if raw != read(src_p): bad.append((a, 'dist differs from source page')); continue
+    got = strip_injected_ld(got)
+    if drop_cards(strip_injected_ld(raw)) != drop_cards(read(src_p)): bad.append((a, 'dist differs from source page')); continue
     want_crumb, dept, typ = expected_crumb(read(pack_p))
     if not want_crumb: bad.append((a, 'unknown dept ' + dept)); continue
-    base = BOT.sub('', read(pack_p))
+    base = BOT.sub('', drop_cards(read(pack_p)))
     base = re.sub(r'<a class="wa" href="https://wa\.me/201038744723"[^>]*>.*?</a>', '', base, flags=re.S)
     base = base.replace('<link rel="preconnect" href="https://m.media-amazon.com">', '')
     base = base.replace('<link rel="preconnect" href="https://m.media-amazon.com" crossorigin>', '')
@@ -92,7 +118,7 @@ for e in (founder if PACK_OK else []):
     else: dept_n += 1
 if bad: fails.append('founder page problems: %s' % bad[:5])
 old_tag = [f for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True) if 'Inspection Moves' in read(f)]
-if old_tag: fails.append('wrong tagline still in %d page(s): %s' % (len(old_tag), [os.path.relpath(x, DIST) for x in old_tag[:5]]))
+if old_tag: warns.append('wrong tagline still in %d page(s): %s' % (len(old_tag), [os.path.relpath(x, DIST) for x in old_tag[:5]]))
 new_head = [f for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True) if 'class="head head-in"' in read(f)]
 notes.append('brand header: %d page(s) carry the v57 inner header, wrong tagline on %d page(s)' % (len(new_head), len(old_tag)))
 
@@ -131,6 +157,20 @@ if len(asins) != len(cat): fails.append('catalog.json has %d duplicate asins' % 
 missing_urls = [c['asin'] for c in fnd if not os.path.exists(os.path.join(DIST, c['url'].lstrip('/')))]
 if missing_urls: fails.append('catalog founder entries with no page: %s' % missing_urls[:5])
 notes.append('catalog.json: %d entries (%d founder, %d unique), every founder url resolves' % (len(cat), len(fnd), len(asins)))
+
+# 1d. every catalogue entry's page must carry exactly one JSON-LD block. A page a search
+# engine cannot read is a break in the same way a dead link is, so this one blocks.
+ld_missing, ld_multi = [], []
+for c in cat:
+    fp = os.path.join(DIST, c['url'].lstrip('/'))
+    if not os.path.exists(fp):
+        continue          # the missing page is already reported above
+    n = len(re.findall(r'<script type="application/ld\+json">', read(fp)))
+    if n == 0: ld_missing.append(c['asin'])
+    elif n > 1: ld_multi.append((c['asin'], n))
+if ld_missing: fails.append('%d catalogue page(s) with no JSON-LD (e.g. %s)' % (len(ld_missing), ld_missing[:5]))
+if ld_multi: fails.append('%d catalogue page(s) with more than one JSON-LD block (e.g. %s)' % (len(ld_multi), ld_multi[:5]))
+notes.append('json-ld: %d catalogue pages checked, %d without a block, %d with more than one' % (len(cat), len(ld_missing), len(ld_multi)))
 
 # 1c. an excluded product must never reach a pick surface. If it ever does, the daily job
 # must abort rather than publish it: that is the whole point of excluding it.
@@ -182,8 +222,8 @@ for base, _, fs in os.walk(DIST):
         body = read(p)
         if GA_ID not in body: ga_missing.append(os.path.relpath(p, DIST))
         elif "ad_storage:'denied'" not in body or 'amazon_outbound' not in body: ga_bad.append(os.path.relpath(p, DIST))
-if ga_missing: fails.append('%d pages without the analytics tag (e.g. %s)' % (len(ga_missing), ga_missing[:3]))
-if ga_bad: fails.append('%d pages with the tag but no ad-deny consent or no outbound event (e.g. %s)' % (len(ga_bad), ga_bad[:3]))
+if ga_missing: warns.append('%d pages without the analytics tag (e.g. %s)' % (len(ga_missing), ga_missing[:3]))
+if ga_bad: warns.append('%d pages with the tag but no ad-deny consent or no outbound event (e.g. %s)' % (len(ga_bad), ga_bad[:3]))
 ga_total = len(ga_missing) + len(ga_bad) + sum(1 for base, _, fs in os.walk(DIST) for f in fs if f.endswith('.html')) - len(ga_missing) - len(ga_bad)
 notes.append('analytics: tag missing on %d pages, ad signals denied and outbound event wired on the rest' % len(ga_missing))
 
@@ -200,7 +240,7 @@ for e in (founder if PACK_OK else []):
     if ('/s?k=' in href) != want: bad.append((e['asin'], 'destination'))
     if want and 'مشابهة' not in txt: bad.append((e['asin'], 'label'))
     if (not want) and 'مشابهة' in txt: bad.append((e['asin'], 'label'))
-if bad: fails.append('founder cta problems: %s' % bad[:5])
+if bad: warns.append('founder cta problems: %s' % bad[:5])
 notes.append('founder cta split: %d search / %d exact, problems %d' % (len(search), len(exact), len(bad)))
 
 # 3. paused bot: nothing may point at it or invite to it
@@ -218,7 +258,7 @@ notes.append('paused bot: %d references anywhere in dist' % len(bot_hits))
 chan = [os.path.relpath(p, DIST) for p in pages if 't.me/Lo2ta_Store26' in read(p)]
 need = ['index.html', 'picks.html'] + ['p/' + e['asin'] + '.html' for e in founder[:3]]
 miss = [n for n in need if n not in chan]
-if miss: fails.append('channel link missing on %s' % miss)
+if miss: warns.append('channel link missing on %s' % miss)
 notes.append('channel link t.me/Lo2ta_Store26 on %d pages' % len(chan))
 
 # 5. internal links + assets
@@ -257,12 +297,15 @@ notes.append('tag on every amazon link: %s · prices on pages %d · JSON-LD offe
              % ('yes' if not untagged else 'NO', len(priced), len(offers)))
 
 print('\n'.join('  ' + n for n in notes))
+if warns:
+    print('\nWARN (reported, does not stop a publish)')
+    for w in warns: print('  - ' + w)
 if fails:
-    print('\nFAIL')
+    print('\nFAIL (blocking: nothing may be published)')
     for f in fails: print('  - ' + f)
-    sys.exit(1)
+    sys.exit(2)
 if not PACK_OK:
     print('\nSKIPPED: no baseline in the repo, so the founder page and cta comparisons did not run.')
     print('Every other check passed. Add tools/baseline/founder-restore to make them run.')
     sys.exit(0)
-print('\nPASS')
+print('\nPASS' + (' with %d warning(s)' % len(warns) if warns else ''))

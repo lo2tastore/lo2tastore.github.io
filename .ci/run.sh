@@ -37,13 +37,18 @@ cp data/picks.json dist/_state/picks.json
 python3 -c "import json;print('rotation state published: last_run=%s' % json.load(open('data/rotation-state.json')).get('last_run'))"
 
 echo "== regress =="
-# regress.py compares against a local reference pack that does not exist in CI, so a
-# failure here is logged rather than fatal; build.mjs still enforces its own guards
-# (Amazon tag on every link, duplicate ASIN, unknown dept/type) and exits non-zero.
-if python3 tools/regress.py; then
-  echo "regress: PASS"
-else
+# Exit 2 means a real break: a dead internal link, a missing page, a page without JSON-LD,
+# an untagged Amazon link, a price, a bot reference. Nothing is published in that case.
+# Exit 0 with warnings is fine; the warnings are printed and the publish continues.
+rc=0
+python3 tools/regress.py || rc=$?
+if [ "$rc" -eq 2 ]; then
+  echo "regress: BLOCKING — a real break was found, nothing is published"
+  exit 1
+elif [ "$rc" -ne 0 ]; then
   echo "regress: FAILED (logged; publishing continues on the build guards)"
+else
+  echo "regress: PASS"
 fi
 
 echo "== stage to gh-pages =="
