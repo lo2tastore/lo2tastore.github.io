@@ -14,7 +14,7 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/sheet.json'
 DEVALIAS = {'حريمي': 'women', 'نساء': 'women', 'رجالي': 'men', 'رجال': 'men', 'أطفال': 'kids', 'اطفال': 'kids',
             'جمال وعناية': 'beauty', 'جمال وعطور': 'beauty'}
 TYPEALIAS = {'فساتين': 'dresses', 'أحذية': 'shoes', 'احذية': 'shoes', 'حقائب': 'bags', 'شنط': 'bags', 'ساعات': 'watches',
-             'بلوزات': 'blouses', 'بناطيل': 'trousers', 'بنطلونات': 'trousers', 'بيجاما': 'pyjamas', 'بيجامات': 'pyjamas',
+             'بلوزات': 'blouses', 'بلوزات وقمصان': 'blouses', 'بناطيل': 'trousers', 'بنطلونات': 'trousers', 'بيجاما': 'pyjamas', 'بيجامات': 'pyjamas',
              'شرابات': 'socks', 'جوارب': 'socks', 'تيشيرتات': 'tees', 'قمصان': 'shirts', 'جاكيتات': 'jackets',
              'هودي': 'hoodies', 'هوديز': 'hoodies', 'تريكو': 'knitwear', 'عبايات': 'abayas', 'كارديجان': 'cardigans',
              'أوشحة': 'scarves', 'اوشحة': 'scarves', 'محافظ': 'wallets', 'أحزمة': 'belts', 'احزمة': 'belts',
