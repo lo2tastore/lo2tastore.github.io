@@ -1,5 +1,5 @@
 {
- "_note": "Ratings the owner read from the live amazon.eg page and asked to show. A rating only ever renders together with its review count. No price and no availability belongs in this file.",
+ "_note": "Ratings shown on product pages. Owner rule, 25 Dec 2026: a rating is read straight from the live page's rating widget - never from a sheet cell - and it is written here with the date it was read and who read it. A rating only ever renders together with its review count; the build refuses to show one without the other. No price and no availability belongs in this file.",
  "B0HKDK8WXK": {
   "rating": 3.5,
   "reviewCount": 29,
