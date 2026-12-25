@@ -26,3 +26,8 @@
 2026-12-23 | B0G5LJPXQL | excluded -> excluded | kept | conflict: sheet W «متاح» read 2026-12-23 09:35 vs main reported no buy box 2026-12-23 12:00 -> newer reading wins, stays excluded; tomorrow's read decides
 2026-12-24 | B0G5LJPXQL | excluded -> included | removed | sheet W «التوافر» = متاح (read 2026-12-24 05:26)
 2026-12-25T08:18	B0FVVPBF2C	removed from out-of-stock: owner verified available on amazon.eg 25 Dec 10:15; product chosen for the 27/30 Dec A/B test and needs a live page
+2026-12-25 | B07CHPWFXK | excluded -> included | removed | sheet W «التوافر» = متاح (read 2026-12-25 10:24)
+2026-12-25 | B0CJW8LQZC | excluded -> included | removed | sheet W «التوافر» = متاح (read 2026-12-25 10:24)
+2026-12-25 | B0CN2N33SX | excluded -> included | removed | sheet W «التوافر» = متاح (read 2026-12-25 10:24)
+2026-12-25 | B0FHP6TDRS | excluded -> included | removed | sheet W «التوافر» = متاح (read 2026-12-25 10:24)
+2026-12-25 | B0HRSCNMF7 | excluded -> included | removed | sheet W «التوافر» = متاح (read 2026-12-25 10:24)
