@@ -16,6 +16,9 @@ const cats = read('data/categories.json').sort((a, b) => a.order - b.order);
 // Rows marked in the sheet as hold (no real photo yet) stay in data/products.csv and
 // in the review sheet, and never reach a page, a card, the search index or the sitemap.
 const allRows = read('data/products.json');
+// Ratings the owner supplied from the live page, in one small file so the CSV schema and the
+// sheet sync stay untouched. A rating is never shown without its review count.
+const RATINGS = (() => { try { return read('data/ratings.json'); } catch (e) { return {}; } })();
 // ASINs read live as out of stock sit in data/out-of-stock.txt, one per line, # for a
 // comment. That file is the only source for this: a listing leaves the catalogue, the
 // home rows and the sitemap while its ASIN is listed there, and comes back the moment the
@@ -38,7 +41,9 @@ const PRICE_OUT = new Set((() => {
   } catch (e) { return []; }
 })());
 if (PRICE_OUT.size) console.log('price rule: ' + PRICE_OUT.size + ' ASINs excluded (1000 EGP or more, or no usable price)');
-const products = allRows.filter((p) => !p.hold && !OOS.has(p.asin) && !PRICE_OUT.has(p.asin));
+const products = allRows
+  .map((p) => (RATINGS[p.asin] ? { ...p, rating: RATINGS[p.asin].rating, reviewCount: RATINGS[p.asin].reviewCount } : p))
+  .filter((p) => !p.hold && !OOS.has(p.asin) && !PRICE_OUT.has(p.asin));
 const PRICES = (() => { try { return read('data/prices.json'); } catch (e) { return {}; } })();
 const edits = read('data/edits.json');
 const articles = read('data/articles.json');

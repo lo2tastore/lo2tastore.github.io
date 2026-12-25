@@ -1,0 +1,21 @@
+{
+ "_note": "Ratings the owner read from the live amazon.eg page and asked to show. A rating only ever renders together with its review count. No price and no availability belongs in this file.",
+ "B0HKDK8WXK": {
+  "rating": 3.5,
+  "reviewCount": 29,
+  "readAt": "2026-12-25",
+  "source": "owner, live amazon.eg page"
+ },
+ "B0BH19FNMZ": {
+  "rating": 4.1,
+  "reviewCount": 536,
+  "readAt": "2026-12-25",
+  "source": "owner, live amazon.eg page"
+ },
+ "B0FGFDRBQC": {
+  "rating": 4.5,
+  "reviewCount": 4,
+  "readAt": "2026-12-25",
+  "source": "owner, live amazon.eg page"
+ }
+}
