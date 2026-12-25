@@ -1,1 +1,38 @@
-{"B0G5LJPXQL": {"state": "غير متاح", "readAt": "2026-12-23 12:00", "source": "main", "note": "no buy box on the Amazon page at 12:00"}}
+{
+ "B07CHPWFXK": {
+  "note": "production agent read the live page 10:26-10:27: «غير متوفر حالياً», no cart button and no price; control products B0GVBVCFXH and B0B853W4GM read in the same minute showed cart + price. Conflicts with the 10:24 reading that said available - held out until verified.",
+  "readAt": "2026-12-25 10:27",
+  "source": "main",
+  "state": "غير متاح"
+ },
+ "B0CJW8LQZC": {
+  "note": "production agent read the live page 10:26-10:27: «غير متوفر حالياً», no cart button and no price; control products B0GVBVCFXH and B0B853W4GM read in the same minute showed cart + price. Conflicts with the 10:24 reading that said available - held out until verified.",
+  "readAt": "2026-12-25 10:27",
+  "source": "main",
+  "state": "غير متاح"
+ },
+ "B0CN2N33SX": {
+  "note": "production agent read the live page 10:26-10:27: «غير متوفر حالياً», no cart button and no price; control products B0GVBVCFXH and B0B853W4GM read in the same minute showed cart + price. Conflicts with the 10:24 reading that said available - held out until verified.",
+  "readAt": "2026-12-25 10:27",
+  "source": "main",
+  "state": "غير متاح"
+ },
+ "B0FHP6TDRS": {
+  "note": "production agent read the live page 10:26-10:27: «غير متوفر حالياً», no cart button and no price; control products B0GVBVCFXH and B0B853W4GM read in the same minute showed cart + price. Conflicts with the 10:24 reading that said available - held out until verified.",
+  "readAt": "2026-12-25 10:27",
+  "source": "main",
+  "state": "غير متاح"
+ },
+ "B0G5LJPXQL": {
+  "note": "no buy box on the Amazon page at 12:00",
+  "readAt": "2026-12-23 12:00",
+  "source": "main",
+  "state": "غير متاح"
+ },
+ "B0HRSCNMF7": {
+  "note": "production agent read the live page 10:26-10:27: «غير متوفر حالياً», no cart button and no price; control products B0GVBVCFXH and B0B853W4GM read in the same minute showed cart + price. Conflicts with the 10:24 reading that said available - held out until verified.",
+  "readAt": "2026-12-25 10:27",
+  "source": "main",
+  "state": "غير متاح"
+ }
+}
