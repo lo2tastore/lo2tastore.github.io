@@ -46,14 +46,31 @@ if (PRICE_OUT.size) console.log('price rule: ' + PRICE_OUT.size + ' ASINs exclud
 // products and lives with the production agent, not here: applying it to the whole catalogue
 // would empty it. A product with no rating is unaffected - most of the catalogue has none.
 const RATING_FLOOR = 3.5;
-const BELOW_FLOOR = new Set();
+const REVIEWS_FLOOR = 3;
+const BELOW_FLOOR = new Map();
 const products = allRows
   .map((p) => (RATINGS[p.asin] ? { ...p, rating: RATINGS[p.asin].rating, reviewCount: RATINGS[p.asin].reviewCount } : p))
   .filter((p) => {
-    if (typeof p.rating === 'number' && p.rating > 0 && p.rating < RATING_FLOOR) { BELOW_FLOOR.add(p.asin); return false; }
+    if (typeof p.rating === 'number' && p.rating > 0) {
+      const reviews = typeof p.reviewCount === 'number' ? p.reviewCount : null;
+      if (p.rating < RATING_FLOOR || (reviews !== null && reviews < REVIEWS_FLOOR)) {
+        BELOW_FLOOR.set(p.asin, {
+          rating: p.rating,
+          reviews,
+          reason: p.rating < RATING_FLOOR
+            ? 'rating ' + p.rating + ' is below the ' + RATING_FLOOR + ' publishing floor'
+            : 'only ' + reviews + ' review(s), below the ' + REVIEWS_FLOOR + '-review floor',
+        });
+        return false;
+      }
+    }
     return !p.hold && !OOS.has(p.asin) && !PRICE_OUT.has(p.asin);
   });
-if (BELOW_FLOOR.size) console.log('rating floor: ' + BELOW_FLOOR.size + ' product(s) below ' + RATING_FLOOR + ' excluded (' + [...BELOW_FLOOR].join(', ') + ')');
+if (BELOW_FLOOR.size) {
+  console.log('rating floor: ' + BELOW_FLOOR.size + ' product(s) below the floor blocked (' + [...BELOW_FLOOR.keys()].join(', ') + ')');
+  fs.writeFileSync(path.join(ROOT, 'data/rating-blocked.json'),
+    JSON.stringify({ read_at: new Date().toISOString().slice(0, 10), rating_floor: RATING_FLOOR, reviews_floor: REVIEWS_FLOOR, rows: Object.fromEntries(BELOW_FLOOR) }, null, 1) + '\n');
+}
 const PRICES = (() => { try { return read('data/prices.json'); } catch (e) { return {}; } })();
 const edits = read('data/edits.json');
 const articles = read('data/articles.json');
@@ -108,6 +125,9 @@ const CATALOGUE_UPDATED = (() => {
 // price bands: a band exists only where the sheet's price log has a real reading.
 // The exact figure is never published, only the band and the day it was read.
 const BLOCKED = new Set((cfg.blockedAsins || []));
+// A product under the rating floor is blocked like a hand-blocked one: no catalogue entry, no
+// sitemap URL, no card, and its /p/ URL serves the notice page instead of a product page.
+for (const asin of BELOW_FLOOR.keys()) BLOCKED.add(asin);
 // picksExcluded: stays in the catalogue and keeps its page, but is never chosen for the
 // home featured row or the picks lists. B0GQTPR4VS is here pending the operator's review.
 const PICKS_EXCLUDED = new Set((cfg.picksExcluded || []));
@@ -1168,7 +1188,7 @@ for (const asin of BLOCKED) {
     .replace('</head>', NOINDEX));
 }
 
-const catalog = products.map((p) => ({ asin: p.asin, t: p.titleAr, te: p.titleEn || '', img: (SCENE_CATALOG.has(p.asin) ? sceneFp(p.asin) : imgOf(p)), dept: p.dept, type: p.type, tags: (p.titleEn || '') + ' ' + ((typeOf(p.dept, p.type) || {}).titleEn || ''), url: u('p/' + p.asin + '.html'), amz: amazon(p.asin) }));
+const catalog = products.map((p) => ({ asin: p.asin, t: p.titleAr, te: p.titleEn || '', img: (SCENE_CATALOG.has(p.asin) ? sceneFp(p.asin) : imgOf(p)), dept: p.dept, type: p.type, tags: (p.titleEn || '') + ' ' + ((typeOf(p.dept, p.type) || {}).titleEn || ''), url: u('p/' + p.asin + '.html'), amz: amazon(p.asin), rating: (typeof p.rating === 'number' ? p.rating : null), reviews: (typeof p.reviewCount === 'number' ? p.reviewCount : null) }));
 fs.mkdirSync(path.join(ROOT, 'dist/data'), { recursive: true });
 // the 46 recovered founder products are real catalogue entries too, not only pages:
 // they go into the same JSON so anything reading it sees the full 149
