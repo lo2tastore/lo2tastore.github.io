@@ -81,8 +81,11 @@ def main():
         products.append(rec)
 
     ratings = json.loads((ROOT / 'data/ratings.json').read_text(encoding='utf-8'))
-    rated = {k: v for k, v in ratings.items() if not k.startswith('_') and isinstance(v, dict)
-             and isinstance(v.get('rating'), (int, float))}
+    entries = {k: v for k, v in ratings.items() if not k.startswith('_') and isinstance(v, dict)}
+    rated = {k: v for k, v in entries.items() if isinstance(v.get('rating'), (int, float))}
+    # A product read and found to have no rating is read, not unknown: it stays on the site
+    # and is never labelled or given a number. Only a product nobody has read is unknown.
+    no_rating = {k for k, v in entries.items() if v.get('rating') is None}
     oos, price_out = lines('out-of-stock.txt'), lines('price-excluded.txt')
     blocked = set(json.loads((ROOT / 'site.config.json').read_text(encoding='utf-8')).get('blockedAsins') or [])
 
@@ -91,7 +94,8 @@ def main():
             and p['asin'] not in price_out and p['asin'] not in blocked]
 
     with_rating = [p['asin'] for p in live if p['asin'] in rated]
-    unknown = [p for p in live if p['asin'] not in rated]
+    read_no_rating = [p['asin'] for p in live if p['asin'] in no_rating and p['asin'] not in rated]
+    unknown = [p for p in live if p['asin'] not in rated and p['asin'] not in no_rating]
 
     # Exposure order. Tier 1 is a product already seen on a channel, tier 2 is one
     # featured on the home page, tier 3 is everything else, each in catalogue order.
@@ -133,22 +137,27 @@ def main():
         'batch_size': batch_size,
         'total_products': len(live),
         'with_rating': len(with_rating),
+        'read_no_rating': len(read_no_rating),
         'unknown': len(unknown),
         'batches_remaining': len(batches),
         'priority': {'on_channel': tiers[1], 'featured': tiers[2], 'rest': tiers[3]},
         'with_rating_asins': with_rating,
+        'read_no_rating_asins': read_no_rating,
         'unknown_asins': [p['asin'] for p in unknown],
         'batches': batches,
     }
     (ROOT / 'data/rating-unknown.json').write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print('rating coverage: %d live products, %d with a rating, %d unknown, %d batch(es) of %d'
-          % (len(live), len(with_rating), len(unknown), len(batches), batch_size))
+    print('rating coverage: %d live products, %d with a rating, %d read with no rating, '
+          '%d never read, %d batch(es) of %d'
+          % (len(live), len(with_rating), len(read_no_rating), len(unknown), len(batches), batch_size))
     print('unknown by exposure: %d already on a channel, %d featured, %d rest'
           % (tiers[1], tiers[2], tiers[3]))
     if batches:
         print('next batch: %s' % ', '.join(batches[0]['asins']))
-    below = [a for a, v in rated.items() if v['rating'] < 3.5 or (v.get('reviewCount') or 0) < 3]
+    live_set = {p['asin'] for p in live}
+    below = [a for a, v in rated.items()
+             if a in live_set and (v['rating'] < 3.5 or (v.get('reviewCount') or 0) < 3)]
     print('below the floor right now: %d%s' % (len(below), (' (' + ', '.join(below) + ')') if below else ''))
 
 

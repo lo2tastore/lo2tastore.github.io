@@ -588,7 +588,14 @@ const WINTER_SET = new Set(WINTER_LIST);
 const wRank = (p) => { const i = WINTER_LIST.indexOf(p.asin); return i < 0 ? 9999 : i; };
 const featured = products.filter((p) => p.featured).concat(products.filter((p) => !p.featured))
   .sort((a, b) => wRank(a) - wRank(b) || shelfRank(a) - shelfRank(b) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-const picks = featured.filter((p) => imgOf(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin)).slice(0, 8);
+// Owner rule, 26 Dec 2026: the featured rail is our safest shelf, never our weakest. A card
+// there must carry a rating of 4.0 or more. A product with no rating is never presented as
+// featured - we cannot vouch for what we have not read.
+const RAIL_FLOOR = 4.0;
+const railRating = (p) => (typeof p.rating === 'number' ? p.rating : -1);
+const railOk = (p) => railRating(p) >= RAIL_FLOOR;
+const picks = featured.filter((p) => imgOf(p) && railOk(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin))
+  .sort((a, b) => railRating(b) - railRating(a)).slice(0, 8);
 const rest = products.filter((p) => !picks.some((x) => x.asin === p.asin))
   .sort((a, b) => shelfRank(a) - shelfRank(b) || (imgOf(b) ? 1 : 0) - (imgOf(a) ? 1 : 0));
 // hero: the moving render tiles, one per product, each opening its own page
@@ -620,13 +627,18 @@ const EXT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke=
 const FEATURED_ROTATION = (() => { try { return (read('data/featured.json').asins) || []; } catch (e) { return []; } })();
 const asinMap = new Map(products.map((p) => [p.asin, p]));
 const pickCards = (() => {
-  const usable = (p) => p && imgOf(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin);
+  const usable = (p) => p && imgOf(p) && railOk(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin);
   // winter first, then whatever the daily rotation put in featured.json
   const winter = WINTER_LIST.map((a) => asinMap.get(a)).filter(usable);
   const listed = FEATURED_ROTATION.map((a) => asinMap.get(a)).filter((p) => usable(p) && !WINTER_SET.has(p.asin));
   const unknown = FEATURED_ROTATION.filter((a) => !asinMap.has(a));
   if (unknown.length) console.warn('featured.json: unknown ASINs dropped:', unknown.join(', '));
-  return (winter.length ? winter.concat(listed) : (listed.length ? listed : featured.filter((p) => imgOf(p) && !PICKS_EXCLUDED.has(p.asin)))).slice(0, 24);
+  const chosen = winter.length ? winter.concat(listed) : listed;
+  // fill the rest of the rail from the best-rated catalogue products, so it is always full
+  // and always 4+
+  const fill = products.filter((p) => usable(p) && !chosen.some((c) => c.asin === p.asin))
+    .sort((a, b) => railRating(b) - railRating(a));
+  return chosen.concat(fill).slice(0, 24);
 })();
 
 // ---- daily picks: the three lists he asked for, plus the CTA that opens them.
