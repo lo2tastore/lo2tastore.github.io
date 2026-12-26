@@ -1412,5 +1412,29 @@
   "review": "colourway matches the Arabic title; no other colourway used",
   "checked": "made and inspected 2026-12-25",
   "status": "ready"
+ },
+ "B0GD6DLNZ1": {
+  "fp": "assets/scenes/B0GD6DLNZ1_45.jpg",
+  "kind": "crop",
+  "source": "owner-supplied photo 26 Dec 2026 (11), trimmed and placed on white; light blue denim",
+  "review": "colourway and shape match the Arabic title",
+  "checked": "made and inspected 2026-12-26",
+  "status": "ready"
+ },
+ "B0HBNLP293": {
+  "fp": "assets/scenes/B0HBNLP293_45.jpg",
+  "kind": "crop",
+  "source": "owner-supplied photo 26 Dec 2026 (11), cropped to fill; the watch in hand",
+  "review": "colourway and shape match the Arabic title",
+  "checked": "made and inspected 2026-12-26",
+  "status": "ready"
+ },
+ "B0FKNNY9S9": {
+  "fp": "assets/scenes/B0FKNNY9S9_45.jpg",
+  "kind": "crop",
+  "source": "owner-supplied photo 26 Dec 2026 (11), trimmed and placed on white; fuchsia colourway only, the olive gallery photo is not used",
+  "review": "colourway and shape match the Arabic title",
+  "checked": "made and inspected 2026-12-26",
+  "status": "ready"
  }
 }
