@@ -7,13 +7,13 @@
       "line": "قطع من ماركات معروفة بأساسيات بتتلبس وتتعاشر كتير. قارن السعر على أمازون قبل ما تشتري.",
       "asins": [
         "B0DCW4Y99V",
-        "B0HQ446K18",
-        "B0FHJ4Q7PW",
-        "B0C48DH2DJ",
         "B0G4X4JSGR",
-        "B0FZCNBVXP",
-        "B0D9FQFV3P",
-        "B0HKT7V8R2"
+        "B0FHJ4Q7PW",
+        "B0HKTCGMTB",
+        "B0GMR3J9JH",
+        "B0C48DH2DJ",
+        "B0D2DTR7WK",
+        "B0HQ446K18"
       ]
     },
     {
@@ -21,14 +21,14 @@
       "title": "الأفضل للاستخدام اليومي المكثف",
       "line": "قطع معمولة للاستخدام المتكرر كل يوم، مش للمناسبات.",
       "asins": [
-        "B0HNH7T7NX",
+        "B0D9FQFV3P",
+        "B0GZQ3BJW5",
+        "B0GZQZW6Z3",
         "B0G1ZKLRGB",
-        "B0CW6HQ5RT",
+        "B0HV84QGTQ",
         "B0FT3P6WJR",
-        "B0D45ZBMQW",
-        "B0GZPTWVKB",
-        "B0H9HJQJCG",
-        "B0D43KFKBJ"
+        "B0CTHZDKRH",
+        "B0GYJK476J"
       ]
     },
     {
@@ -37,13 +37,13 @@
       "line": "اختيارات بسيطة، والشروط واضحة قبل الشراء: المقاس والخامة والتوفر على صفحة أمازون.",
       "asins": [
         "B091BS8QB8",
-        "B0BSTMBPJ7",
         "B0BKZMN6BX",
         "B0CMXSTPZ4",
-        "B0DLVBT5PD",
-        "B091C8MGV1",
-        "B0C85BBCYG",
-        "B0F1DNLRMS"
+        "B0G4WJVHKB",
+        "B0B3S5CSLC",
+        "B0BSTMBPJ7",
+        "B0HVY3TYWT",
+        "B001GNBVRQ"
       ]
     }
   ],
@@ -52,42 +52,42 @@
       "slug": "row-women",
       "title": "مختارات من النساء",
       "asins": [
-        "B0GZ4BSGZF",
-        "B0HM5CB4Z3",
-        "B0CGTQ1XBK",
-        "B0HCP787DD",
-        "B0HJ8YZFNT",
-        "B0DZ2V4S3W",
-        "B0C1WC4QQR",
+        "B0HJ8SQ3X1",
+        "B0B853W4GM",
+        "B0FVVPBF2C",
+        "B0CQGH2X5B",
         "B0F817P9TF",
-        "B0F5P42RD1",
-        "B0HBN7FCVN",
-        "B0B9XS12WH",
-        "B0GHKYCMB3",
-        "B0F9X3KWYS",
+        "B0DQPZRNJP",
+        "B0GV1N3HSB",
+        "B0H5KQ6SJ7",
+        "B0DRG9NF3P",
+        "B0B9S882CP",
+        "B0HCPFVGY7",
+        "B0DDKY9H8M",
         "B0DSWMXBTH",
-        "B0BWND6741"
+        "B09MV1FL9C",
+        "B0GVBVCFXH"
       ]
     },
     {
       "slug": "row-men",
       "title": "مختارات من الرجال",
       "asins": [
-        "B0BFFVF2YW",
-        "B0H67183B9",
-        "B0BYJTXWJD",
-        "B0CZ7MRX53",
-        "B0FJ7QJBSZ",
-        "B0G4K7SLQX",
-        "B0F5NBLN21",
-        "B0G2T21CLX",
-        "B0BD5H5CJK",
         "B09FVXXQ5T",
-        "B0F4P99G7R",
+        "B0H66W8VS1",
+        "B0HD1D48X5",
+        "B0H66P7NNR",
+        "B0BFFVF2YW",
         "B0HTFVR3PH",
-        "B0GNTGFHDP",
+        "B0H9HJQJCG",
+        "B0HV82QFRX",
+        "B0HKDK8WXK",
+        "B0F5NBLN21",
+        "B0F4P99G7R",
+        "B0BYJTXWJD",
         "B0FKNNY9S9",
-        "B0HV82QFRX"
+        "B0CZ7MRX53",
+        "B0BD5H5CJK"
       ]
     }
   ]
