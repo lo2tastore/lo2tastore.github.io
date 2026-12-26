@@ -41,9 +41,19 @@ const PRICE_OUT = new Set((() => {
   } catch (e) { return []; }
 })());
 if (PRICE_OUT.size) console.log('price rule: ' + PRICE_OUT.size + ' ASINs excluded (1000 EGP or more, or no usable price)');
+// Owner rule, 26 Dec 2026: 3.5 is the publishing floor for every product, old and new - a
+// product rated below it leaves the site. The 10-review minimum is a selection rule for new
+// products and lives with the production agent, not here: applying it to the whole catalogue
+// would empty it. A product with no rating is unaffected - most of the catalogue has none.
+const RATING_FLOOR = 3.5;
+const BELOW_FLOOR = new Set();
 const products = allRows
   .map((p) => (RATINGS[p.asin] ? { ...p, rating: RATINGS[p.asin].rating, reviewCount: RATINGS[p.asin].reviewCount } : p))
-  .filter((p) => !p.hold && !OOS.has(p.asin) && !PRICE_OUT.has(p.asin));
+  .filter((p) => {
+    if (typeof p.rating === 'number' && p.rating > 0 && p.rating < RATING_FLOOR) { BELOW_FLOOR.add(p.asin); return false; }
+    return !p.hold && !OOS.has(p.asin) && !PRICE_OUT.has(p.asin);
+  });
+if (BELOW_FLOOR.size) console.log('rating floor: ' + BELOW_FLOOR.size + ' product(s) below ' + RATING_FLOOR + ' excluded (' + [...BELOW_FLOOR].join(', ') + ')');
 const PRICES = (() => { try { return read('data/prices.json'); } catch (e) { return {}; } })();
 const edits = read('data/edits.json');
 const articles = read('data/articles.json');
@@ -1355,7 +1365,7 @@ function pageScope(html) {
 {
   let n = 0, cards = 0, pagesTouched = 0, fillers = 0, shortPages = 0;
   const TARGET = 8;
-  const gone = new Set([...OOS, ...BLOCKED, ...PRICE_OUT]);
+  const gone = new Set([...OOS, ...BLOCKED, ...PRICE_OUT, ...BELOW_FLOOR]);
   const CARD = /<article class="pc" data-card="([A-Z0-9]{10})"[^>]*>.*?<\/article>/gs;
   for (const e of FOUNDER) {
     const src = path.join(ROOT, 'founder/pages', e.asin + '.html');
