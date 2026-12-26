@@ -4,11 +4,14 @@
 Owner instruction, 26 Dec: the readings are done by the production agent on the live
 page and reach us as JSON (asin / rating / reviews / readAt). This script merges one
 batch into data/ratings.json with the source and the read date, then re-runs the
-coverage count. It never invents a value: a row without a numeric rating is refused
-and reported.
+coverage count. It never invents a value. A row with rating null is a real reading too - the
+product page had no rating - so it is recorded as such (rating null, reviews 0) and
+counted as read-but-unrated, not left looking unread. A row with no rating key at all,
+or a rating outside 0-5, is refused and reported.
 
 Input: a JSON file, either a list of rows or {"rows": [...]}, each row:
   {"asin": "B0...", "rating": 4.3, "reviews": 120, "readAt": "2026-12-26"}
+  (read_at is accepted too; a row with a null rating is refused, not recorded)
 
 Usage: python3 tools/record_ratings.py <file.json> [--source "..."] [--dry-run]
 """
@@ -35,28 +38,35 @@ def main():
     ratings = json.loads(RATINGS.read_text(encoding='utf-8'))
     today = datetime.date.today().isoformat()
 
-    accepted, refused = [], []
+    accepted, unrated, refused = [], [], []
     for r in rows:
         asin = str(r.get('asin', '')).strip()
+        if not asin or 'rating' not in r:
+            refused.append(r)
+            continue
         rating = r.get('rating')
         reviews = r.get('reviews', r.get('reviewCount'))
-        if not asin or not isinstance(rating, (int, float)) or not 0 < float(rating) <= 5:
+        read_at = str(r.get('readAt') or r.get('read_at') or today)
+        if rating is None:
+            # read, and the page had no rating: record the reading, never a number
+            ratings[asin] = {'rating': None, 'reviewCount': 0, 'readAt': read_at,
+                             'source': source, 'noRating': True}
+            unrated.append(asin)
+            continue
+        if not isinstance(rating, (int, float)) or not 0 < float(rating) <= 5:
             refused.append(r)
             continue
         if not isinstance(reviews, int) or reviews < 0:
             refused.append(r)
             continue
-        ratings[asin] = {
-            'rating': float(rating),
-            'reviewCount': int(reviews),
-            'readAt': str(r.get('readAt') or today),
-            'source': source,
-        }
+        ratings[asin] = {'rating': float(rating), 'reviewCount': int(reviews),
+                         'readAt': read_at, 'source': source}
         accepted.append((asin, float(rating), int(reviews)))
 
     if not dry:
         RATINGS.write_text(json.dumps(ratings, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print('%s%d row(s) recorded, %d refused' % ('[dry-run] ' if dry else '', len(accepted), len(refused)))
+    print('%s%d rated row(s) recorded, %d read with no rating, %d refused'
+          % ('[dry-run] ' if dry else '', len(accepted), len(unrated), len(refused)))
     for a in accepted:
         print('  + %s %s (%d)' % a)
     for r in refused:
