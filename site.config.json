@@ -164,5 +164,10 @@
   "B0GQTPR4VS"
  ],
  "amazonStoreUrl": "https://www.amazon.eg/shop/lo2tastore11?linkCode=sl2&tag=lo2tastore11-21",
- "priceMaxAgeHours": 24
+ "priceMaxAgeHours": 24,
+ "redirects": {
+  "B000J34HN4": "t/watches.html",
+  "B00HFPIIOI": "t/watches.html",
+  "B0DSJTCLDD": "c/women.html"
+ }
 }

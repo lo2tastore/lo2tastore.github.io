@@ -1514,6 +1514,38 @@ function pageSource(f) {
   return 'build.mjs';
 }
 
+// ---- redirects for pages that used to exist ---------------------------------
+// Owner instruction, 26 Dec 2026: a product page that has left the site but still gets
+// visits gets a redirect to the right shelf instead of a 404. The stub carries no product
+// content, no rating, no price and no JSON-LD, it is noindex and it is never listed in the
+// sitemap: it only sends the visitor and the crawler to a real page.
+const REDIRECTS = cfg.redirects || {};
+let redirects = 0;
+for (const [asin, target] of Object.entries(REDIRECTS)) {
+  const dest = String(target).replace(/^\/+/, '');
+  if (!fs.existsSync(path.join(ROOT, 'dist', dest))) {
+    console.warn('redirect: ' + asin + ' -> ' + dest + ' does not exist, skipped');
+    continue;
+  }
+  const stub = `<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>الصفحة اتنقلت — لقطة ستور</title>
+<script data-goatcounter="https://lo2ta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="canonical" href="${ORIGIN}/${dest}">
+<meta http-equiv="refresh" content="0; url=/${dest}">
+<script>location.replace('/${dest}');</script>
+</head><body style="font-family:system-ui,-apple-system,Segoe UI,Arial;padding:48px 20px;text-align:center;color:#2b2b2b">
+<p>المنتج ده مش على الموقع دلوقتي.</p>
+<p><a href="/${dest}" style="color:#8a6d3b">شوف القسم</a></p>
+</body></html>\n`;
+  fs.mkdirSync(path.join(ROOT, 'dist/p'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'dist/p/' + asin + '.html'), stub);
+  redirects += 1;
+}
+if (redirects) console.log('redirects: ' + redirects + ' page(s) that left the site now point at a shelf');
+
 // ---- sitemap + robots (written after staging so every page is listed) ----
 const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html$');
 const urls = out.filter((f) => f.endsWith('.html') && f !== '404.html' && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
