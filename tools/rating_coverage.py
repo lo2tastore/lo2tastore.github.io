@@ -5,12 +5,18 @@ Owner instruction, 26 Dec 2026: every product on the site must have a rating rea
 so the publishing floor is a real filter, not a filter that passes by absence. The
 readings come from the owner (or the production agent) reading the live page - no
 automated tool in this repo opens an Amazon page. This script only measures the gap
-and splits it into batches of 40 so the readings can be done in order.
+and splits it into batches of 20 so the readings can be done in order.
+
+Owner instruction, 26 Dec: the batches are ordered by exposure, not by catalogue
+order. A product already posted to a channel (Facebook, Instagram, Telegram) or in
+the rotation comes first, because that is what people are already looking at; a bad
+rating there costs trust immediately. Then the products featured on the home page,
+then the rest.
 
 Writes data/rating-unknown.json:
   total_products, with_rating, unknown, batch_size, batches[], unknown_asins[]
 
-Usage: python3 tools/rating_coverage.py [--batch-size 40]
+Usage: python3 tools/rating_coverage.py [--batch-size 20]
 """
 import json, sys, pathlib
 
@@ -57,7 +63,7 @@ def lines(name):
 
 
 def main():
-    batch_size = 40
+    batch_size = 20
     if '--batch-size' in sys.argv:
         batch_size = int(sys.argv[sys.argv.index('--batch-size') + 1])
 
@@ -86,10 +92,34 @@ def main():
 
     with_rating = [p['asin'] for p in live if p['asin'] in rated]
     unknown = [p for p in live if p['asin'] not in rated]
+
+    # Exposure order. Tier 1 is a product already seen on a channel, tier 2 is one
+    # featured on the home page, tier 3 is everything else, each in catalogue order.
+    try:
+        channel = json.loads((ROOT / 'data/channel-published.json').read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        channel = {}
+    on_channel = {k for k in channel if not k.startswith('_')}
+    try:
+        rotation = json.loads((ROOT / 'data/rotation-state.json').read_text(encoding='utf-8'))
+        on_channel |= set(rotation.get('recent') or [])
+    except FileNotFoundError:
+        pass
+
+    def tier(p):
+        if p['asin'] in on_channel:
+            return 1
+        if p['featured'].strip() == '1':
+            return 2
+        return 3
+
+    unknown.sort(key=lambda p: tier(p))
+    tiers = {t: sum(1 for p in unknown if tier(p) == t) for t in (1, 2, 3)}
     batches = []
     for n, start in enumerate(range(0, len(unknown), batch_size), 1):
         chunk = unknown[start:start + batch_size]
         batches.append({'batch': n, 'count': len(chunk),
+                        'tiers': sorted({tier(p) for p in chunk}),
                         'asins': [p['asin'] for p in chunk],
                         'names': [p['title_ar'] for p in chunk]})
 
@@ -105,6 +135,7 @@ def main():
         'with_rating': len(with_rating),
         'unknown': len(unknown),
         'batches_remaining': len(batches),
+        'priority': {'on_channel': tiers[1], 'featured': tiers[2], 'rest': tiers[3]},
         'with_rating_asins': with_rating,
         'unknown_asins': [p['asin'] for p in unknown],
         'batches': batches,
@@ -113,6 +144,8 @@ def main():
         json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('rating coverage: %d live products, %d with a rating, %d unknown, %d batch(es) of %d'
           % (len(live), len(with_rating), len(unknown), len(batches), batch_size))
+    print('unknown by exposure: %d already on a channel, %d featured, %d rest'
+          % (tiers[1], tiers[2], tiers[3]))
     if batches:
         print('next batch: %s' % ', '.join(batches[0]['asins']))
     below = [a for a, v in rated.items() if v['rating'] < 3.5 or (v.get('reviewCount') or 0) < 3]
