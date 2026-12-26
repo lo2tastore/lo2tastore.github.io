@@ -47,6 +47,10 @@ if (PRICE_OUT.size) console.log('price rule: ' + PRICE_OUT.size + ' ASINs exclud
 // would empty it. A product with no rating is unaffected - most of the catalogue has none.
 const RATING_FLOOR = 3.5;
 const REVIEWS_FLOOR = 3;
+// A product with no reading yet carries rating:null, reviews:0 in catalog.json so an unknown
+// product is visibly unknown and not silently blank. The floor only judges a product that has a
+// rating: an unread product is tracked in data/rating-unknown.json, not blocked, or the whole
+// catalogue would vanish the day the reviews floor went in.
 const BELOW_FLOOR = new Map();
 const products = allRows
   .map((p) => (RATINGS[p.asin] ? { ...p, rating: RATINGS[p.asin].rating, reviewCount: RATINGS[p.asin].reviewCount } : p))
@@ -1188,11 +1192,11 @@ for (const asin of BLOCKED) {
     .replace('</head>', NOINDEX));
 }
 
-const catalog = products.map((p) => ({ asin: p.asin, t: p.titleAr, te: p.titleEn || '', img: (SCENE_CATALOG.has(p.asin) ? sceneFp(p.asin) : imgOf(p)), dept: p.dept, type: p.type, tags: (p.titleEn || '') + ' ' + ((typeOf(p.dept, p.type) || {}).titleEn || ''), url: u('p/' + p.asin + '.html'), amz: amazon(p.asin), rating: (typeof p.rating === 'number' ? p.rating : null), reviews: (typeof p.reviewCount === 'number' ? p.reviewCount : null) }));
+const catalog = products.map((p) => ({ asin: p.asin, t: p.titleAr, te: p.titleEn || '', img: (SCENE_CATALOG.has(p.asin) ? sceneFp(p.asin) : imgOf(p)), dept: p.dept, type: p.type, tags: (p.titleEn || '') + ' ' + ((typeOf(p.dept, p.type) || {}).titleEn || ''), url: u('p/' + p.asin + '.html'), amz: amazon(p.asin), rating: (typeof p.rating === 'number' ? p.rating : null), reviews: (typeof p.reviewCount === 'number' ? p.reviewCount : 0) }));
 fs.mkdirSync(path.join(ROOT, 'dist/data'), { recursive: true });
 // the 46 recovered founder products are real catalogue entries too, not only pages:
 // they go into the same JSON so anything reading it sees the full 149
-const founderCatalog = FOUNDER.map((e) => ({ asin: e.asin, t: e.t, img: e.img, dept: e.dept || 'founder', type: e.type || 'picks', tags: e.tags || e.t, url: e.url, amz: e.amz }));
+const founderCatalog = FOUNDER.map((e) => ({ asin: e.asin, t: e.t, img: e.img, dept: e.dept || 'founder', type: e.type || 'picks', tags: e.tags || e.t, url: e.url, amz: e.amz, rating: null, reviews: 0 }));
 fs.writeFileSync(path.join(ROOT, 'dist/data/catalog.json'), JSON.stringify(catalog.concat(founderCatalog)));
 
 // No price file is published: the SEO job reads data/prices.json to build JSON-LD offers,
