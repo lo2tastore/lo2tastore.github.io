@@ -1,0 +1,7 @@
+# never commit a local Amazon API client, build output, or scratch state
+tools/creatorsapi-python-sdk/
+data-layer/
+dist/
+tools/__pycache__/
+PUBLISH_BLOCKED.txt
+deleted-files.log

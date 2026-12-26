@@ -1,6 +1,8 @@
 // CDP probe: report how the home page builds its product cards.
 import { spawn } from 'node:child_process';
 const url = process.argv[2];
+// Owner rule (26 Dec 2026): a headless tab on an Amazon page is an automated request.
+if (/amazon\.|amzn\./i.test(String(url))) { console.error('domprobe: refusing an Amazon URL - the tag is for people only'); process.exit(3); }
 const port = 9600 + Math.floor(Math.random() * 150);
 const chrome = spawn('/usr/bin/google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--disable-dev-shm-usage', `--remote-debugging-port=${port}`, `--user-data-dir=/tmp/cdp-${port}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
