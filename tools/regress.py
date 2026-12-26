@@ -169,7 +169,20 @@ _out = {l.strip() for l in open(_oos_p, encoding='utf-8') if l.strip() and not l
 _blocked = set(json.load(open(os.path.join(ROOT, 'site.config.json'), encoding='utf-8')).get('blockedAsins') or [])
 _price_p = os.path.join(ROOT, 'data/price-excluded.txt')
 _price_out = {l.strip() for l in open(_price_p, encoding='utf-8') if l.strip() and not l.strip().startswith('#')} if os.path.exists(_price_p) else set()
-_live = [r for r in _rows if not r.get('hold') and r['asin'] not in _out and r['asin'] not in _blocked and r['asin'] not in _price_out]
+# A product under the rating floor is out of the build by the owner's rule (3.5, and fewer
+# than 3 reviews), so the expectation has to leave it out too: the floor is data, not a
+# one-off edit, and the count follows it as readings arrive.
+_rat = {}
+try:
+    _rat = {k: v for k, v in json.load(open(os.path.join(ROOT, 'data/ratings.json'), encoding='utf-8')).items()
+            if not k.startswith('_')}
+except (OSError, ValueError):
+    pass
+_below = {a for a, v in _rat.items()
+          if isinstance(v.get('rating'), (int, float))
+          and (v['rating'] < 3.5 or (v.get('reviewCount') if isinstance(v.get('reviewCount'), int) else 0) < 3)}
+_live = [r for r in _rows if not r.get('hold') and r['asin'] not in _out and r['asin'] not in _blocked
+         and r['asin'] not in _price_out and r['asin'] not in _below]
 EXPECT = len(_live) + 46
 if len(cat) != EXPECT: fails.append('catalog.json has %d entries, expected %d' % (len(cat), EXPECT))
 if len(fnd) != 46: fails.append('catalog.json has %d founder entries, expected 46' % len(fnd))
