@@ -474,6 +474,11 @@
     requestAnimationFrame(frame);
   }
   m.addEventListener('pointerdown', function (e) {
+    // Same rule as the drift rows (owner report, 26 Dec 2026): a mouse click is a click,
+    // not a drag. Capturing the pointer on mousedown hands the click to the container,
+    // so the link inside never opens. Drag stays for touch; the mouse keeps hover, arrows
+    // and scroll.
+    if (e.pointerType === 'mouse') return;
     if (e.button != null && e.button !== 0) return;
     dragging = true; moved = 0; vel = 0;
     startX = lastX = e.clientX; startAng = ang; lastT = performance.now();
@@ -554,6 +559,11 @@
     requestAnimationFrame(frame);
   }
   rail.addEventListener('pointerdown', function (e) {
+    // Same rule as the drift rows (owner report, 26 Dec 2026): a mouse click is a click,
+    // not a drag. Capturing the pointer on mousedown hands the click to the container,
+    // so the link inside never opens. Drag stays for touch; the mouse keeps hover, arrows
+    // and scroll.
+    if (e.pointerType === 'mouse') return;
     if (e.button != null && e.button !== 0) return;
     dragging = true; moved = 0; vel = 0;
     downX = lastX = e.clientX; lastT = performance.now();
