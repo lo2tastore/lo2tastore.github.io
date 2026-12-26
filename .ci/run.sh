@@ -26,6 +26,12 @@ python3 tools/restore_rotation_state.py /tmp/rotation-state
 echo "== rotate =="
 python3 tools/rotate.py || echo "rotate step failed; building without rotation"
 
+echo "== amazon guard =="
+# Owner rule (26 Dec 2026): the affiliate tag is for people only. No CI step or script may
+# request an Amazon page - every automated request counts as a click on the affiliate account.
+# This fails the run before anything is built if that pattern comes back.
+python3 tools/amazon_guard.py
+
 echo "== build =="
 node build.mjs
 
