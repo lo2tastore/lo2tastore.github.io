@@ -39,6 +39,27 @@ def parse_ts(text):
     return None
 
 
+def as_price(value):
+    """A price cell as a number, or None when it holds words.
+
+    The sheet's price column does not always hold a number: it carries «غير متاح»,
+    «مش مقروء» and «تحقق» too, and a raw string reaching the comparison below crashes the
+    filter with TypeError. Words mean "no price reading", which the rule already treats as
+    unknown, so they normalise to None. Anything that parses is rounded to two decimals.
+    """
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return round(float(value), 2)
+    text = str(value).strip().replace(',', '').replace('٬', '')
+    if not text:
+        return None
+    try:
+        return round(float(text), 2)
+    except ValueError:
+        return None
+
+
 def main():
     snap = json.loads(SNAP.read_text(encoding='utf-8'))
     rows = snap.get('rows') or {}
@@ -49,8 +70,13 @@ def main():
     if HIST.exists():
         hist = (json.loads(HIST.read_text(encoding='utf-8')) or {}).get('rows') or {}
     over, unread_kept, unread_out, stale = [], [], [], []
+    normalised = []
     for asin, v in rows.items():
-        price, when = v.get('price'), parse_ts(v.get('readAt'))
+        raw_price = v.get('price')
+        price = as_price(raw_price)
+        if raw_price not in (None, '') and price is None:
+            normalised.append((asin, str(raw_price).strip()[:20]))
+        when = parse_ts(v.get('readAt'))
         if price is None:
             last = (hist.get(asin) or {}).get('price')
             if last is not None and last >= LIMIT:
@@ -77,6 +103,10 @@ def main():
     print('price filter: %d rows, %d over %d EGP, %d unreadable but last price over the limit, '
           '%d unreadable kept, %d stale -> %d ASINs excluded'
           % (len(rows), len(over), LIMIT, len(unread_out), len(unread_kept), len(stale), len(excluded)))
+    if normalised:
+        print('price filter: %d price cell(s) held words instead of a number and were treated as unreadable (%s%s)'
+              % (len(normalised), ', '.join('%s=%s' % n for n in normalised[:5]),
+                 '…' if len(normalised) > 5 else ''))
     if over:
         print('price filter: highest excluded %.0f EGP, lowest %.0f EGP' % (max(p for _, p in over), min(p for _, p in over)))
     if DRY:
