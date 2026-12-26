@@ -31,6 +31,7 @@ echo "== amazon guard =="
 # request an Amazon page - every automated request counts as a click on the affiliate account.
 # This fails the run before anything is built if that pattern comes back.
 python3 tools/amazon_guard.py
+python3 tools/rating_coverage.py || true  # coverage report only, never blocks
 
 echo "== build =="
 node build.mjs
