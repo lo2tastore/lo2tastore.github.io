@@ -12,7 +12,12 @@ shows 27 links answered 503 and 7 answered Amazon's generic error page, and the 
 dashboard counted 841 clicks that day from GitHub Actions. The checker was rewritten the same
 morning to read the repo only, and the workflow is now disabled. This guard keeps it that way.
 
-What it flags: a line that names an Amazon host and also contains a network verb
+What it flags:
+  * a line that names an Amazon host and also contains a network verb
+  * a file that imports an Amazon API SDK (the Creators/PA-API client path) - that is an
+    Amazon request whatever verbs it uses, and it was how live prices used to be pulled
+  * a file that launches a browser and names an Amazon host - a headless tab is a request
+  * a line that names an Amazon host and also contains a network verb
 (requests.get/post, urllib, http.client, httpx, aiohttp, fetch(, curl, wget, urlopen).
 Exit 1 with file:line for every hit, so a PR that reintroduces the pattern cannot merge green.
 
@@ -82,6 +87,29 @@ def main():
                 where = [n for n, l in enumerate(text.splitlines(), 1) if TAG.search(l)]
                 hits.append((path.relative_to(ROOT).as_posix(), where[0] if where else 1,
                              'carries the affiliate tag and can make a request'))
+    # An Amazon API SDK is an Amazon request path even without a verb on the same line: the
+    # Creators client did exactly that, and it is how live prices were pulled before the
+    # owner stopped automated reads on 26 Dec.
+    # domprobe.mjs opens a URL it is given and counts Amazon links in our own page's DOM; it
+    # refuses an Amazon URL outright at startup, so it is exempt from the browser rule only.
+    BROWSER_OK = {'tools/domprobe.mjs'}
+    SDK = re.compile(r'creatorsapi_python_sdk|productadvertisingapi|webservices\.amazon|paapi5|amazon-ads', re.I)
+    BROWSER = re.compile(r"spawn\s*\(\s*'[^']*chrome|puppeteer|playwright", re.I)
+    for path in sorted(list(ROOT.glob('tools/*.py')) + list(ROOT.glob('tools/*.mjs')) + [ROOT / 'build.mjs']):
+        if path.name == 'amazon_guard.py' or not path.exists():
+            continue
+        text = path.read_text(encoding='utf-8', errors='replace')
+        if SDK.search(text):
+            n = next(i for i, l in enumerate(text.splitlines(), 1) if SDK.search(l))
+            hits.append((path.relative_to(ROOT).as_posix(), n, 'loads an Amazon API SDK'))
+        if BROWSER.search(text) and AMAZON.search(text) and path.relative_to(ROOT).as_posix() not in BROWSER_OK:
+            # A line that names an Amazon host in order to refuse it is the fix, not the fault.
+            live = [l for l in text.splitlines()
+                    if AMAZON.search(l) and not re.search(r'refus|reject|process\.exit|forbidden', l, re.I)]
+            if live:
+                n = next(i for i, l in enumerate(text.splitlines(), 1) if BROWSER.search(l))
+                hits.append((path.relative_to(ROOT).as_posix(), n, 'launches a browser and names an Amazon host'))
+
     if hits:
         print('amazon_guard: FAILED — automated code that opens Amazon:')
         for f, n, line in hits:
