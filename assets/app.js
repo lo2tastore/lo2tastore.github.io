@@ -746,6 +746,11 @@ window.__sweepWatch();
     }
 
     row.addEventListener('pointerdown', function (e) {
+      // Owner bug report, 26 Dec 2026: on a desktop mouse this row captured the pointer and
+      // the release killed the click for 400ms, so «عرض المنتج» never opened a product page.
+      // A mouse click is a click, not a drag: the drag path is for touch only, and the pause
+      // button is what stops the row for a mouse user.
+      if (e.pointerType === 'mouse') return;
       if (e.button && e.button !== 0) return;
       holding = true;
       dragging = false;
