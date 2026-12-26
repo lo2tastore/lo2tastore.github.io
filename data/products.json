@@ -2894,16 +2894,6 @@
   "amazonTitle": "حذاء من أديداس"
  },
  {
-  "asin": "B0HBNLP293",
-  "dept": "women",
-  "type": "watches",
-  "titleAr": "ساعة Oraimo OSW-825N ذكية — أسود",
-  "titleEn": "Oraimo OSW-825N Watch 6RN Smartwatch, 1.39\" TFT, Bluetooth Calling -",
-  "copyAr": "ساعة Oraimo OSW-825N الذكية بلون أسود. المواصفات والمقاس على صفحة أمازون.",
-  "image": "assets/scenes/B0HBNLP293_11.jpg",
-  "amazonTitle": "ساعة Oraimo OSW-825N ذكية — أسود"
- },
- {
   "asin": "B0G543542S",
   "dept": "kids",
   "type": "baby",
@@ -3032,16 +3022,6 @@
   "copyAr": "بيجاما أطفال من القطن. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FYFQK8N6_11.jpg",
   "amazonTitle": "بيجاما قطن"
- },
- {
-  "asin": "B0FKNNY9S9",
-  "dept": "men",
-  "type": "tees",
-  "titleAr": "تيشيرت رجالي نبيتي بأكمام قصيرة — رقبة دائرية",
-  "titleEn": "Men's burgundy short-sleeve crew-neck T-shirt",
-  "copyAr": "تيشيرت نبيتي بقصة عادية ورقبة دائرية. الاسم في الشيت كان بيقول قميص أبيض والصور بتوضح إنه تيشيرت نبيتي.",
-  "image": "assets/scenes/B0FKNNY9S9_11.jpg",
-  "amazonTitle": "قميص كم قصير كلاسيكي أبيض للرجال، تي شيرت واسع"
  },
  {
   "asin": "B0H9HJQJCG",
@@ -3517,15 +3497,6 @@
   "image": "assets/scenes/B0G4SF18JQ_11.jpg"
  },
  {
-  "asin": "B0GD6DLNZ1",
-  "dept": "women",
-  "type": "dresses",
-  "titleAr": "فستان جينز بأكمام طويلة وإغلاق بأزرار للنساء من اندورا (عبوة من قطعة واحدة)",
-  "titleEn": "",
-  "copyAr": "فستان جينز بأكمام طويلة وإغلاق بأزرار للنساء من اندورا (عبوة من قطعة واحدة). المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
-  "image": "assets/scenes/B0GD6DLNZ1_11.jpg"
- },
- {
   "asin": "B0GVBVCFXH",
   "dept": "women",
   "type": "dresses",
@@ -3742,5 +3713,35 @@
   "copyAr": "بنطلون واسع بأستك LC WAIKIKI حريمي — كحلي تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FGFDRBQC_11.jpg",
   "amazonTitle": "LC WAIKIKI Women's Wide-Leg Elastic-Waist Trousers, Navy"
+ },
+ {
+  "asin": "B0GD6DLNZ1",
+  "dept": "women",
+  "type": "dresses",
+  "titleAr": "فستان جينز بأكمام طويلة وأزرار للإغلاق — أزرق فاتح، مقاس 5XL",
+  "titleEn": "Women's Long-Sleeve Button-Front Denim Dress, Light Blue, 5XL",
+  "copyAr": "فستان جينز بأكمام طويلة وأزرار للإغلاق — أزرق فاتح، مقاس 5XL تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
+  "image": "assets/scenes/B0GD6DLNZ1_11.jpg",
+  "amazonTitle": "Women's Long-Sleeve Button-Front Denim Dress, Light Blue, 5XL"
+ },
+ {
+  "asin": "B0HBNLP293",
+  "dept": "women",
+  "type": "watches",
+  "titleAr": "ساعة Oraimo OSW-825N Watch 6RN ذكية — شاشة ١٫٣٩ بوصة، حماية زجاج Panda",
+  "titleEn": "Oraimo OSW-825N Watch 6RN Smartwatch, 1.39-inch Display, Panda Glass",
+  "copyAr": "ساعة Oraimo OSW-825N Watch 6RN ذكية — شاشة ١٫٣٩ بوصة، حماية زجاج Panda تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
+  "image": "assets/scenes/B0HBNLP293_11.jpg",
+  "amazonTitle": "Oraimo OSW-825N Watch 6RN Smartwatch, 1.39-inch Display, Panda Glass"
+ },
+ {
+  "asin": "B0FKNNY9S9",
+  "dept": "men",
+  "type": "tees",
+  "titleAr": "تي شيرت رجالي قطن ١٠٠٪ مقاس مريح — فوشيا، XXL",
+  "titleEn": "Men's 100% Cotton Relaxed-Fit T-Shirt, Fuchsia, XXL",
+  "copyAr": "تي شيرت رجالي قطن ١٠٠٪ مقاس مريح — فوشيا، XXL تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
+  "image": "assets/scenes/B0FKNNY9S9_11.jpg",
+  "amazonTitle": "Men's 100% Cotton Relaxed-Fit T-Shirt, Fuchsia, XXL"
  }
 ]
