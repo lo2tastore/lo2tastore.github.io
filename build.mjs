@@ -1431,6 +1431,11 @@ function productLd(p) {
     brand: { '@type': 'Brand', name: (p.brand || cfg.brand.nameAr) },
   };
   if (img) obj.image = [img.startsWith('http') ? img : ORIGIN + '/' + img.replace(/^\/+/, '')];
+  // The rating is shown on the page next to its review count, so it may be marked up too.
+  // It is never marked up on its own: a rating with no count is not evidence of anything.
+  if (typeof p.rating === 'number' && p.rating > 0 && p.reviewCount > 0) {
+    obj.aggregateRating = { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.reviewCount, bestRating: 5, worstRating: 1 };
+  }
   return '<script type="application/ld+json">' + JSON.stringify(obj) + '</script>';
 }
 function siteLd() {
