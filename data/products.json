@@ -95,8 +95,8 @@
   "asin": "B0HCP787DD",
   "dept": "women",
   "type": "bags",
-  "titleAr": "شنطة يد بمقابض علوية وتفاصيل ذهبية",
-  "titleEn": "Top-handle bag with gold hardware",
+  "titleAr": "شنطة يد أزرق فاتح بمقابض علوية وتفاصيل ذهبية",
+  "titleEn": "Light blue top-handle bag with gold hardware",
   "copyAr": "شنطة يد سوداء بمقابض علوية وتفاصيل ذهبية، مساحة داخلية للاستخدام اليومي.",
   "image": "assets/scenes/B0HCP787DD_11.jpg",
   "status": "جاهز — الصفحة على الموقع"
@@ -1198,11 +1198,11 @@
   "asin": "B0HKT7V8R2",
   "dept": "women",
   "type": "blouses",
-  "titleAr": "بلوزة — أحمر من إل سي وايكيكي",
-  "titleEn": "LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red",
-  "copyAr": "بلوزة حمراء من إل سي وايكيكي. مقاسها وخامتها على صفحة أمازون.",
+  "titleAr": "بلوزة — طوبي من إل سي وايكيكي",
+  "titleEn": "LC WAIKIKI Peter Pan Collar Textured Blouse, Rust",
+  "copyAr": "بلوزة طوبي من إل سي وايكيكي. مقاسها وخامتها على صفحة أمازون.",
   "image": "assets/scenes/B0HKT7V8R2_11.jpg",
-  "amazonTitle": "LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red",
+  "amazonTitle": "LC WAIKIKI Peter Pan Collar Textured Blouse, Rust",
   "status": "جاهز — الصفحة على الموقع"
  },
  {
@@ -1368,6 +1368,7 @@
   "copyAr": "شنطة يد نسائية بمقابض علوية زرقاء فاتحة وتفاصيل ذهبية. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HCPFVGY7_11.jpg",
   "amazonTitle": "شنطة يد للنساء بمقابض علوية سوداء بتفاصيل ذهبية",
+  "hold": "1",
   "status": "جاهز — الصفحة على الموقع"
  },
  {
@@ -4163,6 +4164,46 @@
   "titleEn": "Women's Round-Neck BROOKLYN Print Sweatshirt, Burgundy, One Size",
   "copyAr": "سويت شيرت نسائي برقبة دائرية بطبعة BROOKLYN، مقاس موحد. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HTFYD69W_11.jpg",
+  "status": "جاهز — الصفحة على الموقع"
+ },
+ {
+  "asin": "B076VZZJV9",
+  "dept": "jewelry",
+  "type": "necklaces",
+  "titleAr": "سلسلة روبي ستانلس مطلية ذهب 18k",
+  "titleEn": "18k Gold Plated Stainless Steel Rope Chain",
+  "copyAr": "سلسلة ستانلس ستيل مطلية ذهب عيار ١٨. المقاسات والخامة على صفحة أمازون.",
+  "image": "assets/scenes/B076VZZJV9_11.jpg",
+  "status": "جاهز — الصفحة على الموقع"
+ },
+ {
+  "asin": "B0B6H7R1QY",
+  "dept": "jewelry",
+  "type": "necklaces",
+  "titleAr": "سلسلة هيرنجبون مطلية ذهب — CHESKY",
+  "titleEn": "CHESKY Gold Plated Herringbone Chain",
+  "copyAr": "سلسلة هيرنجبون مطلية ذهب من تشيسكي. المقاسات والخامة على صفحة أمازون.",
+  "image": "assets/scenes/B0B6H7R1QY_11.jpg",
+  "status": "جاهز — الصفحة على الموقع"
+ },
+ {
+  "asin": "B0B27PVJFY",
+  "dept": "jewelry",
+  "type": "necklaces",
+  "titleAr": "سلسلة سنيك هيرنجبون — CHESKY",
+  "titleEn": "CHESKY Snake Herringbone Chain",
+  "copyAr": "سلسلة سنيك هيرنجبون من تشيسكي. المقاسات والخامة على صفحة أمازون.",
+  "image": "assets/scenes/B0B27PVJFY_11.jpg",
+  "status": "جاهز — الصفحة على الموقع"
+ },
+ {
+  "asin": "B07DD8JCNY",
+  "dept": "jewelry",
+  "type": "bracelets",
+  "titleAr": "إسورة فيجارو ستانلس 316L — PROSTEEL",
+  "titleEn": "PROSTEEL 316L Stainless Steel Figaro Bracelet",
+  "copyAr": "إسورة فيجارو من ستانلس ستيل 316L. المقاسات والخامة على صفحة أمازون.",
+  "image": "assets/scenes/B07DD8JCNY_11.jpg",
   "status": "جاهز — الصفحة على الموقع"
  }
 ]

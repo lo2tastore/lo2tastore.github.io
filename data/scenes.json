@@ -1466,5 +1466,45 @@
   "review": "render made from the listing photo; garment shape, print and colour match the source",
   "checked": "compared side by side 2026-12-27",
   "status": "ready"
+ },
+ "B076VZZJV9": {
+  "card": "assets/scenes/card/B076VZZJV9_45.jpg",
+  "fp": "assets/scenes/B076VZZJV9_45.jpg",
+  "sq": "assets/scenes/thumb/B076VZZJV9_11.jpg",
+  "kind": "render",
+  "source": "production agent gallery photo, relayed by main 27 Dec 2026",
+  "review": "render made from the listing photo; the piece and its metal colour match the title",
+  "checked": "compared side by side 2026-12-27",
+  "status": "ready"
+ },
+ "B0B6H7R1QY": {
+  "card": "assets/scenes/card/B0B6H7R1QY_45.jpg",
+  "fp": "assets/scenes/B0B6H7R1QY_45.jpg",
+  "sq": "assets/scenes/thumb/B0B6H7R1QY_11.jpg",
+  "kind": "photo-on-paper",
+  "source": "production agent gallery photo, relayed by main 27 Dec 2026",
+  "review": "worn photo framed on the card paper: the matte cannot separate a neck from skin, and the chain fills the frame",
+  "checked": "compared side by side 2026-12-27",
+  "status": "ready"
+ },
+ "B0B27PVJFY": {
+  "card": "assets/scenes/card/B0B27PVJFY_45.jpg",
+  "fp": "assets/scenes/B0B27PVJFY_45.jpg",
+  "sq": "assets/scenes/thumb/B0B27PVJFY_11.jpg",
+  "kind": "render",
+  "source": "production agent gallery photo, relayed by main 27 Dec 2026",
+  "review": "render made from the listing photo; the piece and its metal colour match the title",
+  "checked": "compared side by side 2026-12-27",
+  "status": "ready"
+ },
+ "B07DD8JCNY": {
+  "card": "assets/scenes/card/B07DD8JCNY_45.jpg",
+  "fp": "assets/scenes/B07DD8JCNY_45.jpg",
+  "sq": "assets/scenes/thumb/B07DD8JCNY_11.jpg",
+  "kind": "render",
+  "source": "production agent gallery photo, relayed by main 27 Dec 2026",
+  "review": "render made from the listing photo; the piece and its metal colour match the title",
+  "checked": "compared side by side 2026-12-27",
+  "status": "ready"
  }
 }
