@@ -2348,14 +2348,16 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 }
 
 /* social traffic: a visitor from a post must be able to buy without scrolling on a phone.
-   The price itself stays off the page; the button opens Amazon where the price lives. */
+   The price itself stays off the page; the button opens Amazon, where the price lives. */
+.buybar{display:none}
 @media(max-width:640px){
-  body.inner .pdp{padding-bottom:92px}
   body.inner .pdp .shot{aspect-ratio:4/3}
-  body.inner .pdp .cta{
-    position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0;width:100%;
-    min-height:58px;font-size:14.5px;border-radius:16px 16px 0 0;
-    padding-bottom:calc(10px + env(safe-area-inset-bottom));
-    box-shadow:0 -10px 26px rgba(0,0,0,.4);
-  }
+  body.inner .pdp{padding-bottom:84px}
+  .buybar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:2147483000}
+  .buybar-a{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:58px;
+    padding-bottom:env(safe-area-inset-bottom);
+    background:linear-gradient(135deg,var(--orange),var(--orange2));color:#1A1206;
+    font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:15px;
+    border-radius:16px 16px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.45)}
+  .buybar-a .ico{width:16px;height:16px}
 }
