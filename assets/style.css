@@ -1939,7 +1939,8 @@ html,body{overflow-x:clip}
 }
 
 /* scene renders sit full-bleed in the product card: their backdrop is the card paper, so any inset would show a seam */
-.pdp .shot img[src*="/assets/scenes/"]{padding:0;object-fit:cover;border-radius:15px}
+.pdp .shot img[src*="/assets/scenes/"]{padding:0;object-fit:contain;border-radius:15px}
+/* the card is 4:5 and the shot box is square (4:3 on phones): cover would cut the item, so the card always fits whole */
 
 /* founder cards carry the longer "similar products" label; let it wrap inside the
    pill instead of running past the card edge. Words unchanged, layout only. */
