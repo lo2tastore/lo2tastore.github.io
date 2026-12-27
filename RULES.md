@@ -92,6 +92,9 @@ lost 20% top and bottom - and the fix is mechanical too.
   the product before framing. Nothing else from the listing appears inside the card.
 - The card is judged by eye on the final file, not by a check that passed: a test cannot see a
   crop.
+- The same rule covers the share card (`tools/sharecards.py`): it fits the whole photo inside the
+  600x600 frame on white with a 5% margin, never centre-crops. A tall bottle lost its cap and
+  base to a square crop on 27 Dec 2026, which is why this is written down.
 
 ## The card shows the whole item (27 Dec 2026)
 
@@ -107,3 +110,6 @@ lost 20% top and bottom - and the fix is mechanical too.
   the product before framing. Nothing else from the listing appears inside the card.
 - The card is judged by eye on the final file, not by a check that passed: a test cannot see a
   crop.
+- The same rule covers the share card (`tools/sharecards.py`): it fits the whole photo inside the
+  600x600 frame on white with a 5% margin, never centre-crops. A tall bottle lost its cap and
+  base to a square crop on 27 Dec 2026, which is why this is written down.
