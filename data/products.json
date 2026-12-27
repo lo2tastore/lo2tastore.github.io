@@ -7,6 +7,7 @@
   "titleEn": "Lancôme La Vie Est Belle Eau de Parfum for Women",
   "copyAr": "عطر نسائي شرقي زهري بحجم كبير، من أشهر عطور لانكوم. الحجم والتركيز معروضين على أمازون.",
   "image": "assets/scenes/B00I7PK3GQ_11.jpg",
+  "status": "جاهز",
   "featured": true
  },
  {
@@ -17,6 +18,7 @@
   "titleEn": "ONLY Adaline 3/4 Woven Midi Dress — Printed Leopard",
   "copyAr": "فستان ميدي مطبوع بالليوبارد بقصة Adaline وأكمام ٣/٤ من قماش منسوج. ينفع للشغل والخروج المسائي، والمقاسات والألوان معروضة على أمازون.",
   "image": "assets/scenes/B0C48DH2DJ_11.jpg",
+  "status": "جاهز",
   "featured": true
  },
  {
@@ -26,7 +28,8 @@
   "titleAr": "فستان طويل بأكمام طويلة وتطريز",
   "titleEn": "Long-Sleeve Embroidered Maxi Dress",
   "copyAr": "فستان طويل بأكمام طويلة وتطريز على القماش، بقصة واسعة وملمس حريري. إطلالة مناسبات هادئة.",
-  "image": "assets/scenes/B0CYNBTSWS_11.jpg"
+  "image": "assets/scenes/B0CYNBTSWS_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0GMR3J9JH",
@@ -35,7 +38,8 @@
   "titleAr": "فستان LC WAIKIKI برقبة مفتوحة وأكمام قصيرة",
   "titleEn": "LC WAIKIKI Slash Neck Short Sleeve Dress",
   "copyAr": "فستان سادة برقبة Slash Neck وأكمام قصيرة من LC WAIKIKI، قصة مريحة للبس اليومي.",
-  "image": "assets/scenes/B0GMR3J9JH_11.jpg"
+  "image": "assets/scenes/B0GMR3J9JH_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0C65FWJD9",
@@ -44,7 +48,8 @@
   "titleAr": "سنيكرز سكيتشرز بوبس سكواد النسائي",
   "titleEn": "Skechers BOBS Squad Women's Sneakers",
   "copyAr": "سنيكرز سكيتشرز بوبس سكواد النسائي، سهل الارتداء وخفيف للاستخدام اليومي.",
-  "image": "assets/scenes/B0C65FWJD9_11.jpg"
+  "image": "assets/scenes/B0C65FWJD9_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0DF7YWKL3",
@@ -53,7 +58,8 @@
   "titleAr": "سنيكرز بوما النسائي بستايل تنس",
   "titleEn": "Puma Women's Tennis-Style Sneakers",
   "copyAr": "سنيكرز بوما النسائي بستايل التنس، مناسب للمشي والحركة اليومية.",
-  "image": "assets/scenes/B0DF7YWKL3_11.jpg"
+  "image": "assets/scenes/B0DF7YWKL3_11.jpg",
+  "status": "صور 1:1 و4:5 عند وكيل النشر، مش على الموقع"
  },
  {
   "asin": "B0FT42WXZV",
@@ -62,7 +68,8 @@
   "titleAr": "أديداس بريكنت بتصميم منخفض للنساء",
   "titleEn": "adidas Breaknet Low Women's Trainers",
   "copyAr": "أديداس بريكنت بتصميم منخفض للنساء، حذاء رياضي خفيف للاستخدام اليومي.",
-  "image": "assets/scenes/B0FT42WXZV_11.jpg"
+  "image": "assets/scenes/B0FT42WXZV_11.jpg",
+  "status": "صور 1:1 و4:5 عند وكيل النشر، مش على الموقع"
  },
  {
   "asin": "B0H5KQ6SJ7",
@@ -71,7 +78,8 @@
   "titleAr": "سنيكرز سليب-أون بتصميم بسيط",
   "titleEn": "Minimal slip-on sneakers",
   "copyAr": "سنيكرز سليب-أون بدون رباط بتصميم بسيط، للبس السريع اليومي.",
-  "image": "assets/scenes/B0H5KQ6SJ7_11.jpg"
+  "image": "assets/scenes/B0H5KQ6SJ7_11.jpg",
+  "status": "صور 1:1 و4:5 عند وكيل النشر، مش على الموقع"
  },
  {
   "asin": "B0CF2423V7",
@@ -80,7 +88,8 @@
   "titleAr": "شنطة كروس متعددة الجيوب",
   "titleEn": "Multi-pocket crossbody bag",
   "copyAr": "شنطة كروس صغيرة بجلد صناعي، بجيب للموبايل وفتحات للكروت وحزام كتف.",
-  "image": "assets/scenes/B0CF2423V7_11.jpg"
+  "image": "assets/scenes/B0CF2423V7_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0HCP787DD",
@@ -89,7 +98,8 @@
   "titleAr": "شنطة يد بمقابض علوية وتفاصيل ذهبية",
   "titleEn": "Top-handle bag with gold hardware",
   "copyAr": "شنطة يد سوداء بمقابض علوية وتفاصيل ذهبية، مساحة داخلية للاستخدام اليومي.",
-  "image": "assets/scenes/B0HCP787DD_11.jpg"
+  "image": "assets/scenes/B0HCP787DD_11.jpg",
+  "status": "صور 1:1 و4:5 عند وكيل النشر، مش على الموقع"
  },
  {
   "asin": "B0BR5F4K6W",
@@ -98,7 +108,8 @@
   "titleAr": "ساعة مايكل كورس لينوكس MK7339",
   "titleEn": "Michael Kors Lennox MK7339",
   "copyAr": "ساعة مايكل كورس لينوكس بثلاثة عقارب وسوار ستانلس، موديل MK7339.",
-  "image": "assets/scenes/B0BR5F4K6W_11.jpg"
+  "image": "assets/scenes/B0BR5F4K6W_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0CR7H8BPG",
@@ -107,7 +118,8 @@
   "titleAr": "ساعة لي كوبر بمينا أزرق",
   "titleEn": "Lee Cooper watch with blue dial",
   "copyAr": "ساعة لي كوبر بمينا أزرق وعقارب تحليلية، موديل LC07827.370.",
-  "image": "assets/scenes/B0CR7H8BPG_11.jpg"
+  "image": "assets/scenes/B0CR7H8BPG_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0CSCTQTK6",
@@ -116,7 +128,8 @@
   "titleAr": "ساعة سيتيزن كوارتز بسوار ستانلس",
   "titleEn": "Citizen Quartz watch with stainless bracelet",
   "copyAr": "ساعة سيتيزن كوارتز بسوار ستانلس ستيل، موديل FE1241-71Z.",
-  "image": "assets/scenes/B0CSCTQTK6_11.jpg"
+  "image": "assets/scenes/B0CSCTQTK6_11.jpg",
+  "status": "غير متاح"
  },
  {
   "asin": "B0FJMGFZ79",
@@ -126,6 +139,7 @@
   "titleEn": "Levi's Oxford Shirt with Chest Pocket, Standard Fit",
   "copyAr": "قميص ليفايز من قماش أوكسفورد بلون بني محمر، بجيبه صدر وقصة ستاندرد. قطعة تنفع للعمل والخروج.",
   "image": "assets/scenes/B0FJMGFZ79_11.jpg",
+  "status": "جاهز",
   "featured": true
  },
  {
@@ -135,7 +149,8 @@
   "titleAr": "تيشيرت أديداس إسنشالز بشعار صغير",
   "titleEn": "adidas Essentials T-Shirt with Small Logo",
   "copyAr": "تيشيرت أديداس إسنشالز من قماش جيرسي بشعار صغير على الصدر، قصة عادية.",
-  "image": "assets/scenes/B0F53PHHWL_11.jpg"
+  "image": "assets/scenes/B0F53PHHWL_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0F5NBLN21",
@@ -144,7 +159,8 @@
   "titleAr": "تيشيرت برقبة V من إسطنبول موديل",
   "titleEn": "Istanbul Model V-Neck T-Shirt",
   "copyAr": "تيشيرت برقبة V من إسطنبول موديل، ٩٥٪ قطن و٥٪ إيلاستين بقصة كلاسيكية.",
-  "image": "assets/scenes/B0F5NBLN21_11.jpg"
+  "image": "assets/scenes/B0F5NBLN21_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0DT5DRMGX",
@@ -154,6 +170,7 @@
   "titleEn": "Boys' Essential Cotton T-Shirt",
   "copyAr": "تيشيرت كوتون ولادي أساسي بقطن مريح، للاستخدام اليومي والمدرسة.",
   "image": "assets/scenes/B0DT5DRMGX_11.jpg",
+  "status": "صور جاهزة — مستنية بناء الصفحة",
   "featured": true
  },
  {
@@ -163,7 +180,8 @@
   "titleAr": "مجموعة SOME BY MI للعناية بالبشرة ٤ قطع",
   "titleEn": "SOME BY MI 4-Piece Skincare Set",
   "copyAr": "مجموعة من ٤ قطع للعناية بالبشرة من SOME BY MI، والمكونات وطريقة الاستخدام موضحة على صفحة أمازون.",
-  "image": "assets/scenes/B085TLLZRN_11.jpg"
+  "image": "assets/scenes/B085TLLZRN_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0BRVRJQJM",
@@ -172,7 +190,8 @@
   "titleAr": "أمبولة سنتيلا من سكين ١٠٠٤، ٤ قطع",
   "titleEn": "SKIN1004 Centella Ampoule, 4 Pieces",
   "copyAr": "أمبولة سنتيلا مدغشقر من سكين ١٠٠٤، ٤ قطع بحجم ٣٠ ملليلتر.",
-  "image": "assets/scenes/B0BRVRJQJM_11.jpg"
+  "image": "assets/scenes/B0BRVRJQJM_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0C6NNH2MY",
@@ -181,7 +200,8 @@
   "titleAr": "عطر MAUBOUSSIN STAR للنساء ٩٠ مل",
   "titleEn": "MAUBOUSSIN STAR Eau de Parfum for Women, 90 ml",
   "copyAr": "عطر MAUBOUSSIN STAR للنساء، ٩٠ مل أو دو بارفان.",
-  "image": "assets/scenes/B0C6NNH2MY_11.jpg"
+  "image": "assets/scenes/B0C6NNH2MY_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0FH1YSFC8",
@@ -190,7 +210,8 @@
   "titleAr": "بلوزة بيبو طويلة بأكمام طويلة وتطريز — أسود، مقاس M",
   "titleEn": "BEBO Women's Long-Sleeve Embroidered Blouse, M, Black",
   "copyAr": "بلوزة طويلة الأكمام مع تطريز، مقاس M، باللون الأسود.",
-  "image": "assets/scenes/B0FH1YSFC8_11.jpg"
+  "image": "assets/scenes/B0FH1YSFC8_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0HJ8SQ3X1",
@@ -199,7 +220,8 @@
   "titleAr": "تونيك قطني طويل شتوي مقاسات كبيرة — بيج",
   "titleEn": "Women's Plus Size Long Tunic, Cotton Winter Tunic, Beige",
   "copyAr": "المقاسات والألوان والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0HJ8SQ3X1_11.jpg"
+  "image": "assets/scenes/B0HJ8SQ3X1_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0HNH7T7NX",
@@ -208,7 +230,8 @@
   "titleAr": "بنطلون شتوي واسع مبطن بالفرو للنساء",
   "titleEn": "Miza Women's Winter Pants, Padded Fur, Wide Leg",
   "copyAr": "المقاسات والألوان والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0HNH7T7NX_11.jpg"
+  "image": "assets/scenes/B0HNH7T7NX_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0HJ8YZFNT",
@@ -217,7 +240,8 @@
   "titleAr": "تونيك قطني طويل شتوي مقاسات كبيرة — نبيتي",
   "titleEn": "Women's Plus Size Long Tunic, Maroon Cotton Winter",
   "copyAr": "المقاسات والألوان والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0HJ8YZFNT_11.jpg"
+  "image": "assets/scenes/B0HJ8YZFNT_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0HKMZRX54",
@@ -226,7 +250,8 @@
   "titleAr": "سويت شيرت بيبو مطبوع بأكمام طويلة",
   "titleEn": "BEBO Women's Long Sleeve Printed Sweatshirt",
   "copyAr": "المقاسات والألوان والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0HKMZRX54_11.jpg"
+  "image": "assets/scenes/B0HKMZRX54_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0CM622NDL",
@@ -235,7 +260,8 @@
   "titleAr": "طقم قبعات محبوكة للشتاء — قطعتين، رمادي وأسود",
   "titleEn": "Knit Beanie Hat Set, 2 Pieces, Grey and Black, One Size, Men and Women",
   "copyAr": "طقم من قطعتين: قبعات محبوكة دافئة للرجال والنساء، رمادي وأسود. المقاسات والألوان والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0CM622NDL_11.jpg"
+  "image": "assets/scenes/B0CM622NDL_11.jpg",
+  "status": "غير متاح"
  },
  {
   "asin": "B0HMP5RL5R",
@@ -244,7 +270,8 @@
   "titleAr": "بيجاما شتوي قطعتين — تونيك وبنطلون مطبوع",
   "titleEn": "Winter Pyjamas, 2 Piece Tunic Top and Floral Pants, Home Wear",
   "copyAr": "المقاسات والألوان والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0HMP5RL5R_11.jpg"
+  "image": "assets/scenes/B0HMP5RL5R_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0BD5H5CJK",
@@ -253,7 +280,8 @@
   "titleAr": "طقم قبعة ووشاح وقفازات للرجال من جارسيلا",
   "titleEn": "Jarseila Men's Hat, Scarf and Touchscreen Gloves Set, Fleece Lined",
   "copyAr": "طقم من تلات قطع للرجال من جارسيلا: قبعة ووشاح وقفازات شاشة تاتش، ببطانة صوف دافئة. المقاسات والألوان والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0BD5H5CJK_11.jpg"
+  "image": "assets/scenes/B0BD5H5CJK_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0HV84QGTQ",
@@ -262,7 +290,8 @@
   "titleAr": "هودي عربي للجنسين",
   "titleEn": "Arabic Hoodie",
   "copyAr": "هودي للجنسين بتصميم عربي مطبوع. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0HV84QGTQ_11.jpg"
+  "image": "assets/scenes/B0HV84QGTQ_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0HV82QFRX",
@@ -271,7 +300,8 @@
   "titleAr": "هودي بطبعة خط عربي للجنسين",
   "titleEn": "Arabic Calligraphy Printed Hoodie for Unisex",
   "copyAr": "هودي للجنسين بطبعة خط عربي. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0HV82QFRX_11.jpg"
+  "image": "assets/scenes/B0HV82QFRX_11.jpg",
+  "status": "جاهز"
  },
  {
   "asin": "B0GK22ZFMM",
@@ -281,7 +311,8 @@
   "titleEn": "LC WAIKIKI Pink Linen Dress with Square Collar",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0GK22ZFMM.jpg",
-  "amazonTitle": "LC WAIKIKI -QX9-1 Classic Linen Square Collar Slim Dresses - Women"
+  "amazonTitle": "LC WAIKIKI -QX9-1 Classic Linen Square Collar Slim Dresses - Women",
+  "status": "جاهز"
  },
  {
   "asin": "B0D9D7ZPDN",
@@ -291,7 +322,8 @@
   "titleEn": "MARK RYDEN Water-Resistant Crossbody Bag with Magnetic Buckle",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0D9D7ZPDN.jpg",
-  "amazonTitle": "MARK RYDEN 490 Crossbody Bag - Water-Resistant, Magnetic Buckle,"
+  "amazonTitle": "MARK RYDEN 490 Crossbody Bag - Water-Resistant, Magnetic Buckle,",
+  "status": "غير متاح"
  },
  {
   "asin": "B08YYGD2P2",
@@ -301,7 +333,8 @@
   "titleEn": "Casio Women's Watch with Blue Dial and Gold-Tone Bracelet",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B08YYGD2P2.jpg",
-  "amazonTitle": "Casio watch for women ltp-vt01g-2budf analog stainless steel band"
+  "amazonTitle": "Casio watch for women ltp-vt01g-2budf analog stainless steel band",
+  "status": "جاهز"
  },
  {
   "asin": "B0G2T21CLX",
@@ -311,7 +344,8 @@
   "titleEn": "ASTK Men's Checkered Shirt in Light Blue",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0G2T21CLX.jpg",
-  "amazonTitle": "ASTK Men Checkered Shirt,LIGHT BLUE,M"
+  "amazonTitle": "ASTK Men Checkered Shirt,LIGHT BLUE,M",
+  "status": "جاهز"
  },
  {
   "asin": "B0G4K7SLQX",
@@ -321,7 +355,8 @@
   "titleEn": "Men's Yellow Cotton Polo Shirt",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0G4K7SLQX.jpg",
-  "amazonTitle": "Men’s Polo T-Shirt – Classic Short Sleeve Casual Top, Soft Cotton"
+  "amazonTitle": "Men’s Polo T-Shirt – Classic Short Sleeve Casual Top, Soft Cotton",
+  "status": "جاهز"
  },
  {
   "asin": "B09BB3CKGV",
@@ -331,7 +366,8 @@
   "titleEn": "Casio Men's Watch with Silver Steel Bracelet",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B09BB3CKGV.jpg",
-  "amazonTitle": "Casio Watch for Men MTP-V005D-7B4UDF Analog Stainless Steel Band"
+  "amazonTitle": "Casio Watch for Men MTP-V005D-7B4UDF Analog Stainless Steel Band",
+  "status": "جاهز"
  },
  {
   "asin": "B0GX6VLKTM",
@@ -341,7 +377,8 @@
   "titleEn": "LC WAIKIKI Girls' Pink Patterned Dress with Crew Neck",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0GX6VLKTM.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Patterned Girls' Dress, 8-9 Years - Pink,"
+  "amazonTitle": "LC WAIKIKI Crew Neck Patterned Girls' Dress, 8-9 Years - Pink,",
+  "status": "جاهز"
  },
  {
   "asin": "B0FR9QSWB8",
@@ -351,7 +388,8 @@
   "titleEn": "LC WAIKIKI Boys' T-Shirt Set, Navy and Striped, 2 Pieces",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FR9QSWB8.jpg",
-  "amazonTitle": "LC WAIKIKI Boys Crew Neck T-Shirt 2 Pack, 5-6 Years, Navy"
+  "amazonTitle": "LC WAIKIKI Boys Crew Neck T-Shirt 2 Pack, 5-6 Years, Navy",
+  "status": "غير متاح"
  },
  {
   "asin": "B0DTF8177N",
@@ -361,7 +399,8 @@
   "titleEn": "Koton Boys' Short-Sleeve T-Shirt with Graphic Print",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0DTF8177N.jpg",
-  "amazonTitle": "Koton Boys Short Sleeve T-Shirt (928) size 5/6 Years"
+  "amazonTitle": "Koton Boys Short Sleeve T-Shirt (928) size 5/6 Years",
+  "status": "جاهز"
  },
  {
   "asin": "B0DBF65JYY",
@@ -371,7 +410,8 @@
   "titleEn": "Medicube Pink Peptide Serum, 30 ml",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0DBF65JYY.jpg",
-  "amazonTitle": "Medicube PDRN pink peptide serum 30ml"
+  "amazonTitle": "Medicube PDRN pink peptide serum 30ml",
+  "status": "جاهز"
  },
  {
   "asin": "B0FT3P6WJR",
@@ -381,7 +421,8 @@
   "titleEn": "Drakon Tinted Sunscreen Gel-Cream, Medium, SPF 50",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FT3P6WJR.jpg",
-  "amazonTitle": "Drakon Sunscreen Gel-Cream Dry touch Tinted Medium SPF 50 60 gm -UVA"
+  "amazonTitle": "Drakon Sunscreen Gel-Cream Dry touch Tinted Medium SPF 50 60 gm -UVA",
+  "status": "جاهز"
  },
  {
   "asin": "B0BTNXPW6J",
@@ -391,7 +432,8 @@
   "titleEn": "Colour Me Dark Red Eau de Parfum, Unisex, 100 ml",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0BTNXPW6J.jpg",
-  "amazonTitle": "Colour Me dark red perfume for men 100ml | Unisex Eau de Parfum,"
+  "amazonTitle": "Colour Me dark red perfume for men 100ml | Unisex Eau de Parfum,",
+  "status": "جاهز"
  },
  {
   "asin": "B0FCJS2KLB",
@@ -401,7 +443,8 @@
   "titleEn": "adidas Advantage 2.0 Women's Shoes in Black",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FCJS2KLB.jpg",
-  "amazonTitle": "Adidas Advantage 2.0 Shoes For Women Black 40 2/3"
+  "amazonTitle": "Adidas Advantage 2.0 Shoes For Women Black 40 2/3",
+  "status": "جاهز"
  },
  {
   "asin": "B0DV4J7GCB",
@@ -411,7 +454,8 @@
   "titleEn": "Desert Sportive Women's White Lace-Up Sneakers",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0DV4J7GCB.jpg",
-  "amazonTitle": "Desert Sportive Lace-Up Sneakers For Women White S509/1-WPNK, 37 EU"
+  "amazonTitle": "Desert Sportive Lace-Up Sneakers For Women White S509/1-WPNK, 37 EU",
+  "status": "جاهز"
  },
  {
   "asin": "B09W2PZRBY",
@@ -421,7 +465,8 @@
   "titleEn": "Xo Style Gold Heeled Pumps",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B09W2PZRBY.jpg",
-  "amazonTitle": "Xo Style Materials 1117 Gold Pump Shoes, 37 EU for Female Adults,"
+  "amazonTitle": "Xo Style Materials 1117 Gold Pump Shoes, 37 EU for Female Adults,",
+  "status": "جاهز"
  },
  {
   "asin": "B0DY82N34S",
@@ -431,7 +476,8 @@
   "titleEn": "Lemon Women's Faux Leather Handbag, Ivory, 120012034-P",
   "copyAr": "شنطة يد من الجلد الصناعي للنساء من ليمون، عاجي 120012034-P المقاس والخامة على صفحة أمازون.",
   "image": "assets/products/B0DY82N34S.jpg",
-  "amazonTitle": "Lemon Women's Faux Leather Handbag, Ivory, 120012034-P"
+  "amazonTitle": "Lemon Women's Faux Leather Handbag, Ivory, 120012034-P",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0F2GF4Z21",
@@ -441,7 +487,8 @@
   "titleEn": "adidas Women's Breaknet 3.0 Shoes, Ftwr White Iron Met Ftwr White, 38",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0F2GF4Z21.jpg",
-  "amazonTitle": "adidas Women's Breaknet 3.0 Shoes, Ftwr White Iron Met Ftwr White, 38"
+  "amazonTitle": "adidas Women's Breaknet 3.0 Shoes, Ftwr White Iron Met Ftwr White, 38",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B09MQS74JV",
@@ -451,7 +498,8 @@
   "titleEn": "Palladium womens Pallabase Ankle Boot, Brown, 37 EU",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B09MQS74JV.jpg",
-  "amazonTitle": "Palladium womens Pallabase Ankle Boot, Brown, 37 EU"
+  "amazonTitle": "Palladium womens Pallabase Ankle Boot, Brown, 37 EU",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0CQRVN5K3",
@@ -461,7 +509,8 @@
   "titleEn": "Calvin Klein Women's LANDESA Sandal, Almond 120, 5",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0CQRVN5K3.jpg",
-  "amazonTitle": "Calvin Klein Women's LANDESA Sandal, Almond 120, 5"
+  "amazonTitle": "Calvin Klein Women's LANDESA Sandal, Almond 120, 5",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0CZXWJZR1",
@@ -471,7 +520,8 @@
   "titleEn": "adidas m 3s sj t black,black,white gym & training t-shirt (short",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0CZXWJZR1.jpg",
-  "amazonTitle": "adidas m 3s sj t black,black,white gym & training t-shirt (short"
+  "amazonTitle": "adidas m 3s sj t black,black,white gym & training t-shirt (short",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B09WD9PJ8Z",
@@ -481,7 +531,8 @@
   "titleEn": "Under Armour Men's Sportstyle Left Chest Short Sleeve T-shirt",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B09WD9PJ8Z.jpg",
-  "amazonTitle": "Under Armour Men's Sportstyle Left Chest Short Sleeve T-shirt"
+  "amazonTitle": "Under Armour Men's Sportstyle Left Chest Short Sleeve T-shirt",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0CBXXTCNW",
@@ -491,7 +542,8 @@
   "titleEn": "Jack & Jones Men's Caaron Tencel Resort Short-Sleeves Shirt, M -",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0CBXXTCNW.jpg",
-  "amazonTitle": "Jack & Jones Men's Caaron Tencel Resort Short-Sleeves Shirt, M -"
+  "amazonTitle": "Jack & Jones Men's Caaron Tencel Resort Short-Sleeves Shirt, M -",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0FG1LN98T",
@@ -501,7 +553,8 @@
   "titleEn": "LC WAIKIKI Dress XS Fuchsia",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FG1LN98T.jpg",
-  "amazonTitle": "LC WAIKIKI Dress XS Fuchsia"
+  "amazonTitle": "LC WAIKIKI Dress XS Fuchsia",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0FHP6TDRS",
@@ -511,7 +564,8 @@
   "titleEn": "DeFacto Woman Tricot B7865AX Pullover CAMEL, XL (Pack of 2)",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FHP6TDRS.jpg",
-  "amazonTitle": "DeFacto Woman Tricot B7865AX Pullover CAMEL, XL (Pack of 2)"
+  "amazonTitle": "DeFacto Woman Tricot B7865AX Pullover CAMEL, XL (Pack of 2)",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B09WF4X4V2",
@@ -521,7 +575,8 @@
   "titleEn": "Trendyol Emerald Green Shift/Straight Cut Stand Collar Midi Woven",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B09WF4X4V2.jpg",
-  "amazonTitle": "Trendyol Emerald Green Shift/Straight Cut Stand Collar Midi Woven"
+  "amazonTitle": "Trendyol Emerald Green Shift/Straight Cut Stand Collar Midi Woven",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0G4WJM2QY",
@@ -531,7 +586,8 @@
   "titleEn": "LC WAIKIKI Square Collar Girls' Poplin Dress - 6-7 Years - Blue",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0G4WJM2QY.jpg",
-  "amazonTitle": "LC WAIKIKI Square Collar Girls' Poplin Dress - 6-7 Years - Blue"
+  "amazonTitle": "LC WAIKIKI Square Collar Girls' Poplin Dress - 6-7 Years - Blue",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B07CHPWFXK",
@@ -541,7 +597,8 @@
   "titleEn": "CeraVe Moisturizing Cream 454 g",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B07CHPWFXK.jpg",
-  "amazonTitle": "CeraVe CeraVe, Moisturizing Cream, 16 ounce - 454 g | Rich"
+  "amazonTitle": "CeraVe CeraVe, Moisturizing Cream, 16 ounce - 454 g | Rich",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0CBSQZ714",
@@ -551,7 +608,8 @@
   "titleEn": "Eucerin Hydro Protect Face Sun Fluid SPF 50+ 50 ml",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0CBSQZ714.jpg",
-  "amazonTitle": "Eucerin Hydro Protect Ultra-Light Face Sun Fluid SPF 50+, 50 ml Cream"
+  "amazonTitle": "Eucerin Hydro Protect Ultra-Light Face Sun Fluid SPF 50+, 50 ml Cream",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0BCR189Q9",
@@ -561,7 +619,8 @@
   "titleEn": "L’Oréal Paris L'Oreal Telescopic Lift Washable Mascara, Lengthening",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0BCR189Q9.jpg",
-  "amazonTitle": "L’Oréal Paris L'Oreal Telescopic Lift Washable Mascara, Lengthening"
+  "amazonTitle": "L’Oréal Paris L'Oreal Telescopic Lift Washable Mascara, Lengthening",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0FVVRMBVH",
@@ -571,7 +630,8 @@
   "titleEn": "U-Richi Body Mist Gold Kiss - 250ML",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FVVRMBVH.jpg",
-  "amazonTitle": "U-Richi Body Mist Gold Kiss - 250ML"
+  "amazonTitle": "U-Richi Body Mist Gold Kiss - 250ML",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B00HRB8AX4",
@@ -581,7 +641,8 @@
   "titleEn": "DIESEL Mega Chief Round Chronograph Analog Men's Watch DZ4318",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B00HRB8AX4.jpg",
-  "amazonTitle": "DIESEL Mega Chief Round Chronograph Analog Men's Watch DZ4318"
+  "amazonTitle": "DIESEL Mega Chief Round Chronograph Analog Men's Watch DZ4318",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0FPG9P54B",
@@ -591,7 +652,8 @@
   "titleEn": "Huawei Watch GT 6 Pro Atum-B29W Smart Watch, 46mm, Brown - 1 Year",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FPG9P54B.jpg",
-  "amazonTitle": "Huawei Watch GT 6 Pro Atum-B29W Smart Watch, 46mm, Brown - 1 Year"
+  "amazonTitle": "Huawei Watch GT 6 Pro Atum-B29W Smart Watch, 46mm, Brown - 1 Year",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0CW2X5B82",
@@ -601,7 +663,8 @@
   "titleEn": "Citizen EQ3003-50W Quartz Wrist Watch for Women, 26 mm Diameter, Gold",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0CW2X5B82.jpg",
-  "amazonTitle": "Citizen EQ3003-50W Quartz Wrist Watch for Women, 26 mm Diameter, Gold"
+  "amazonTitle": "Citizen EQ3003-50W Quartz Wrist Watch for Women, 26 mm Diameter, Gold",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0D9D8J8VP",
@@ -611,7 +674,8 @@
   "titleEn": "MARK RYDEN 422 Crossbody Bag - Waterproof, Lightweight, and",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0D9D8J8VP.jpg",
-  "amazonTitle": "MARK RYDEN 422 Crossbody Bag - Waterproof, Lightweight, and"
+  "amazonTitle": "MARK RYDEN 422 Crossbody Bag - Waterproof, Lightweight, and",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0GK1W639F",
@@ -621,7 +685,8 @@
   "titleEn": "Kids Green Dress with Puff Sleeves",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0GK1W639F.jpg",
-  "amazonTitle": "Kids Green Dress with Puff Sleeves"
+  "amazonTitle": "Kids Green Dress with Puff Sleeves",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0GX6WNWKM",
@@ -631,7 +696,8 @@
   "titleEn": "Kids Pink Dress with Straps and Buttons",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0GX6WNWKM.jpg",
-  "amazonTitle": "Kids Pink Dress with Straps and Buttons"
+  "amazonTitle": "Kids Pink Dress with Straps and Buttons",
+  "status": "جاهز"
  },
  {
   "asin": "B0HFQC9CYQ",
@@ -641,7 +707,8 @@
   "titleEn": "Kids Mickey Sweatshirt and Trousers Set",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0HFQC9CYQ.jpg",
-  "amazonTitle": "Kids Mickey Sweatshirt and Trousers Set"
+  "amazonTitle": "Kids Mickey Sweatshirt and Trousers Set",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0GQTPR4VS",
@@ -651,7 +718,8 @@
   "titleEn": "Girls Black Top and Trousers Set with Pink Bows",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0GQTPR4VS.jpg",
-  "amazonTitle": "Girls Black Top and Trousers Set with Pink Bows"
+  "amazonTitle": "Girls Black Top and Trousers Set with Pink Bows",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0DHQRKWVW",
@@ -661,7 +729,8 @@
   "titleEn": "Kids Grey Hoodie with Pocket",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0DHQRKWVW.jpg",
-  "amazonTitle": "Kids Grey Hoodie with Pocket"
+  "amazonTitle": "Kids Grey Hoodie with Pocket",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0DHGWVQ8G",
@@ -671,7 +740,8 @@
   "titleEn": "adidas Kids White Trainer with Strap",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0DHGWVQ8G.jpg",
-  "amazonTitle": "adidas Kids White Trainer with Strap"
+  "amazonTitle": "adidas Kids White Trainer with Strap",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0HKTS28KR",
@@ -681,7 +751,8 @@
   "titleEn": "LC WAIKIKI Square Neck Girls Dress 7-8 Years Orange",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0HKTS28KR.jpg",
-  "amazonTitle": "LC WAIKIKI Square Neck Girls Dress 7-8 Years Orange"
+  "amazonTitle": "LC WAIKIKI Square Neck Girls Dress 7-8 Years Orange",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0HKTFXLKL",
@@ -691,7 +762,8 @@
   "titleEn": "LC WAIKIKI Kids Denim Jacket",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0HKTFXLKL.jpg",
-  "amazonTitle": "LC WAIKIKI Kids Denim Jacket"
+  "amazonTitle": "LC WAIKIKI Kids Denim Jacket",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0HKT3XS89",
@@ -701,7 +773,8 @@
   "titleEn": "Kids Black PlayStation Sweatshirt",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0HKT3XS89.jpg",
-  "amazonTitle": "Kids Black PlayStation Sweatshirt"
+  "amazonTitle": "Kids Black PlayStation Sweatshirt",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0HKTLFVXK",
@@ -711,7 +784,8 @@
   "titleEn": "LC WAIKIKI Girls Light Blue Hello Kitty T-shirt",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0HKTLFVXK.jpg",
-  "amazonTitle": "LC WAIKIKI Girls Light Blue Hello Kitty T-shirt"
+  "amazonTitle": "LC WAIKIKI Girls Light Blue Hello Kitty T-shirt",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0FXMNMTL2",
@@ -721,7 +795,8 @@
   "titleEn": "Calvin Klein euphoria bold elixir Parfum Intense for Women 100ml",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FXMNMTL2.jpg",
-  "amazonTitle": "Calvin Klein euphoria bold elixir Parfum Intense for Women 100ml"
+  "amazonTitle": "Calvin Klein euphoria bold elixir Parfum Intense for Women 100ml",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0FF55XJMW",
@@ -731,7 +806,8 @@
   "titleEn": "Eucerin Dermopure Clinical Hydra Repair Fluid 40ml",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FF55XJMW.jpg",
-  "amazonTitle": "Eucerin Dermopure Clinical Hydra Repair Fluid 40ml"
+  "amazonTitle": "Eucerin Dermopure Clinical Hydra Repair Fluid 40ml",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0D5W9SBMG",
@@ -741,7 +817,8 @@
   "titleEn": "Acti-White Brightening Serum 30 ml",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0D5W9SBMG.jpg",
-  "amazonTitle": "Acti-White Brightening Serum 30 ml"
+  "amazonTitle": "Acti-White Brightening Serum 30 ml",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0FPX87BRC",
@@ -751,7 +828,8 @@
   "titleEn": "L'Oréal Paris Telescopic Extensionist Lengthening & Curling Mascara",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FPX87BRC.jpg",
-  "amazonTitle": "L'Oréal Paris Telescopic Extensionist Lengthening & Curling Mascara"
+  "amazonTitle": "L'Oréal Paris Telescopic Extensionist Lengthening & Curling Mascara",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B001GNBVRQ",
@@ -761,7 +839,8 @@
   "titleEn": "MAX FACTOR Pan Stik Foundation — Rich Creamy Foundation",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B001GNBVRQ.jpg",
-  "amazonTitle": "MAX FACTOR Pan Stik Foundation — Rich Creamy Foundation"
+  "amazonTitle": "MAX FACTOR Pan Stik Foundation — Rich Creamy Foundation",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0CN2N33SX",
@@ -771,7 +850,8 @@
   "titleEn": "Maybelline New York Black Mascara For Extremely Long Eyelashes",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0CN2N33SX.jpg",
-  "amazonTitle": "Maybelline New York Black Mascara For Extremely Long Eyelashes"
+  "amazonTitle": "Maybelline New York Black Mascara For Extremely Long Eyelashes",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0B3S5CSLC",
@@ -781,7 +861,8 @@
   "titleEn": "L'Oréal Paris Infallible Grip 24H Vinyl Liquid Liner, Black",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0B3S5CSLC.jpg",
-  "amazonTitle": "L'Oréal Paris Infallible Grip 24H Vinyl Liquid Liner, Black"
+  "amazonTitle": "L'Oréal Paris Infallible Grip 24H Vinyl Liquid Liner, Black",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B07CY4K6VT",
@@ -791,7 +872,8 @@
   "titleEn": "Kinetics Solar Gel Nail Polish Silver Fairy Dust #101",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B07CY4K6VT.jpg",
-  "amazonTitle": "Kinetics Solar Gel Nail Polish Silver Fairy Dust #101"
+  "amazonTitle": "Kinetics Solar Gel Nail Polish Silver Fairy Dust #101",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0976FWQDX",
@@ -801,7 +883,8 @@
   "titleEn": "Moist-1 Moisturizing Cream 100 ml",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0976FWQDX.jpg",
-  "amazonTitle": "Moist-1 Moisturizing Cream 100 ml"
+  "amazonTitle": "Moist-1 Moisturizing Cream 100 ml",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0HRSCNMF7",
@@ -811,7 +894,8 @@
   "titleEn": "My Way - Perfume, Soul, Eau De Parfum For Men, 50ML",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0HRSCNMF7.jpg",
-  "amazonTitle": "My Way - Perfume, Soul, Eau De Parfum For Men, 50ML"
+  "amazonTitle": "My Way - Perfume, Soul, Eau De Parfum For Men, 50ML",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B08ND2N34F",
@@ -821,7 +905,8 @@
   "titleEn": "Horus Artesanía de Egipto Ancient Egypt Replica Cleopatra Crown and",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B08ND2N34F.jpg",
-  "amazonTitle": "Horus Artesanía de Egipto Ancient Egypt Replica Cleopatra Crown and"
+  "amazonTitle": "Horus Artesanía de Egipto Ancient Egypt Replica Cleopatra Crown and",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0C3463TQ3",
@@ -831,7 +916,8 @@
   "titleEn": "Silver Town JEWELRY Pharaonic Bracelet • egyptian handmade. • inlaid",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0C3463TQ3.jpg",
-  "amazonTitle": "Silver Town JEWELRY Pharaonic Bracelet • egyptian handmade. • inlaid"
+  "amazonTitle": "Silver Town JEWELRY Pharaonic Bracelet • egyptian handmade. • inlaid",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0BH932DWB",
@@ -841,7 +927,8 @@
   "titleEn": "Jawhara Golden Circles Necklace Necklace of yellow gold \"18K\" from",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0BH932DWB.jpg",
-  "amazonTitle": "Jawhara Golden Circles Necklace Necklace of yellow gold \"18K\" from"
+  "amazonTitle": "Jawhara Golden Circles Necklace Necklace of yellow gold \"18K\" from",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0C85BBCYG",
@@ -851,7 +938,8 @@
   "titleEn": "LEXODY Gold Necklaces for Women Dainty Necklace Cuban Link Diamond",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0C85BBCYG.jpg",
-  "amazonTitle": "LEXODY Gold Necklaces for Women Dainty Necklace Cuban Link Diamond"
+  "amazonTitle": "LEXODY Gold Necklaces for Women Dainty Necklace Cuban Link Diamond",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B003WVJNNY",
@@ -861,7 +949,8 @@
   "titleEn": "Fossil Men's FS4542 Stainless Steel Bracelet Black Analog Dial",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B003WVJNNY.jpg",
-  "amazonTitle": "Fossil Men's FS4542 Stainless Steel Bracelet Black Analog Dial"
+  "amazonTitle": "Fossil Men's FS4542 Stainless Steel Bracelet Black Analog Dial",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0BGV8RP84",
@@ -871,7 +960,8 @@
   "titleEn": "Under Armour Men’s Rival Fleece Fitted Hoodie",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0BGV8RP84.jpg",
-  "amazonTitle": "Under Armour Men’s Rival Fleece Fitted Hoodie"
+  "amazonTitle": "Under Armour Men’s Rival Fleece Fitted Hoodie",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0FHJ4Q7PW",
@@ -881,7 +971,8 @@
   "titleEn": "SOTEX Men's Fashion Design Polo Shirt, S/S With Embroidery,With Left",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FHJ4Q7PW.jpg",
-  "amazonTitle": "SOTEX Men's Fashion Design Polo Shirt, S/S With Embroidery,With Left"
+  "amazonTitle": "SOTEX Men's Fashion Design Polo Shirt, S/S With Embroidery,With Left",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0BYJTXWJD",
@@ -891,7 +982,8 @@
   "titleEn": "Mintra Men's CAI Slip On Shoes Red x White Size 40 EU",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0BYJTXWJD.jpg",
-  "amazonTitle": "Mintra Men's CAI Slip On Shoes Red x White Size 40 EU"
+  "amazonTitle": "Mintra Men's CAI Slip On Shoes Red x White Size 40 EU",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0DMLWBZXB",
@@ -901,7 +993,8 @@
   "titleEn": "Ravin Casual Regular Fit Zipped Jacket - Beige, For Men, Beige, XXL",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0DMLWBZXB.jpg",
-  "amazonTitle": "Ravin Casual Regular Fit Zipped Jacket - Beige, For Men, Beige, XXL"
+  "amazonTitle": "Ravin Casual Regular Fit Zipped Jacket - Beige, For Men, Beige, XXL",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0F49PF232",
@@ -911,7 +1004,8 @@
   "titleEn": "Puma ForeverRun NITRO 2 W Low Boot for WOMEN BLACK 38.5",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0F49PF232.jpg",
-  "amazonTitle": "Puma ForeverRun NITRO 2 W Low Boot for WOMEN BLACK 38.5"
+  "amazonTitle": "Puma ForeverRun NITRO 2 W Low Boot for WOMEN BLACK 38.5",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FCJPBP8M",
@@ -921,7 +1015,8 @@
   "titleEn": "Adidas Run 70S 2.0 Shoes For Women White 39 1/3",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0FCJPBP8M.jpg",
-  "amazonTitle": "Adidas Run 70S 2.0 Shoes For Women White 39 1/3"
+  "amazonTitle": "Adidas Run 70S 2.0 Shoes For Women White 39 1/3",
+  "status": "غير متاح"
  },
  {
   "asin": "B0CKXWSN1L",
@@ -931,7 +1026,8 @@
   "titleEn": "Puma Evostripe FZ Hoodie DK B, PUMA Black, Unisex Kids",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0CKXWSN1L.jpg",
-  "amazonTitle": "Puma FZ Hoodie DK B PUMA Black for KIDS Black size 0."
+  "amazonTitle": "Puma FZ Hoodie DK B PUMA Black for KIDS Black size 0.",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0F5BDRM7C",
@@ -941,7 +1037,8 @@
   "titleEn": "adidas T ESS ANK 3P Ankle Socks, black, 8.5-10 (3 pairs)",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0F5BDRM7C.jpg",
-  "amazonTitle": "adidas Unisex T ESS ANK 3P Ankle Socks, black, 8.5-10"
+  "amazonTitle": "adidas Unisex T ESS ANK 3P Ankle Socks, black, 8.5-10",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B07JPH531T",
@@ -951,7 +1048,8 @@
   "titleEn": "Pandora Open Silver Ring with White Freshwater Cultured Pearl (197573P)",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B07JPH531T.jpg",
-  "amazonTitle": "Pandora Open silver ring with white freshwater cultured pearl ,"
+  "amazonTitle": "Pandora Open silver ring with white freshwater cultured pearl ,",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0DMVHXGYT",
@@ -961,7 +1059,8 @@
   "titleEn": "adidas Barreda Decode Shoes, Kids, Black (JR0767)",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0DMVHXGYT.jpg",
-  "amazonTitle": "adidas Barreda Decode Shoes Kids unisex-child Shoes, Black, 34 EU"
+  "amazonTitle": "adidas Barreda Decode Shoes Kids unisex-child Shoes, Black, 34 EU",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B000J34HN4",
@@ -971,7 +1070,8 @@
   "titleEn": "Casio F-91W-1DG Vintage Digital Watch, Black Resin Strap",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B000J34HN4.jpg",
-  "amazonTitle": "Casio Watch Model No. F-91W-1DG"
+  "amazonTitle": "Casio Watch Model No. F-91W-1DG",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0039YOHI0",
@@ -981,7 +1081,8 @@
   "titleEn": "Casio AE-1000W-1A Digital Watch, Black Resin Strap",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0039YOHI0.jpg",
-  "amazonTitle": "Casio AE-1000W-1A Digital Quartz Resin Sport Watch for Men - Black"
+  "amazonTitle": "Casio AE-1000W-1A Digital Quartz Resin Sport Watch for Men - Black",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B097T6JR5C",
@@ -991,7 +1092,8 @@
   "titleEn": "Pandora Rose Wildflower Meadow Ring, 14k Rose Gold-Plated (187083NPRMX)",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B097T6JR5C.jpg",
-  "amazonTitle": "Pandora 187083NPRMX-58 Sterling Silver Filigree Flowers Shape Ring for Women - Rose Gold"
+  "amazonTitle": "Pandora 187083NPRMX-58 Sterling Silver Filigree Flowers Shape Ring for Women - Rose Gold",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0DHZGRZ22",
@@ -1001,7 +1103,8 @@
   "titleEn": "adidas Breaknet 3.0 Shoes Kids, Ftwr White / Core Black (JR3547)",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B0DHZGRZ22.jpg",
-  "amazonTitle": "adidas Unisex Kids Breaknet 3.0 Shoes JuniorSHOES, Ftwr White Core"
+  "amazonTitle": "adidas Unisex Kids Breaknet 3.0 Shoes JuniorSHOES, Ftwr White Core",
+  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
  },
  {
   "asin": "B0DY6TMLLB",
@@ -1011,7 +1114,8 @@
   "titleEn": "Women's floral dress with long sleeves M",
   "copyAr": "الطبع أزرق تركواز وأسود، مش وردي. فستان طويل بقصة قميص وأزرار أمامية ورقبة واقفة.",
   "image": "assets/scenes/B0DY6TMLLB_11.jpg",
-  "amazonTitle": "Women's floral dress with long sleeves M"
+  "amazonTitle": "Women's floral dress with long sleeves M",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DWLJ49QY",
@@ -1021,7 +1125,8 @@
   "titleEn": "Trendyol Blue Floral Pattern Belted Midi Woven Viscose Shirt Dress",
   "copyAr": "فستان قميص من ترينديول بلون أزرق، بطبعة ورد على القماش. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DWLJ49QY_11.jpg",
-  "amazonTitle": "Trendyol Blue Floral Pattern Belted Midi Woven Viscose Shirt Dress"
+  "amazonTitle": "Trendyol Blue Floral Pattern Belted Midi Woven Viscose Shirt Dress",
+  "status": "غير متاح"
  },
  {
   "asin": "B0CJCNJ9D5",
@@ -1031,7 +1136,8 @@
   "titleEn": "TALIA long women's dress with waist belt and sleeves (S, Navy)",
   "copyAr": "فستان طويل من خط TALIA، بحزام في الوسط وأكمام. المقاسات والخامة معروضة على صفحة أمازون.",
   "image": "assets/scenes/B0CJCNJ9D5_11.jpg",
-  "amazonTitle": "TALIA#فستان حريمي طويل في حزم في منتصف # استك علي اكمام (S, كحلي)"
+  "amazonTitle": "TALIA#فستان حريمي طويل في حزم في منتصف # استك علي اكمام (S, كحلي)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0H8ZCV982",
@@ -1041,7 +1147,8 @@
   "titleEn": "Sabrina Printed Dress",
   "copyAr": "فستان من بي سي بي جي بطبعة على القماش. مقاسه وخامته والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0H8ZCV982_11.jpg",
-  "amazonTitle": "Sabrina Printed Dress"
+  "amazonTitle": "Sabrina Printed Dress",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BB7TFTPF",
@@ -1051,7 +1158,8 @@
   "titleEn": "Trendyol Indigo Floral Pattern Belted Midi Woven Viscose Shirt Dress",
   "copyAr": "فستان قميص من ترينديول بطبعة ورد. تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0BB7TFTPF_11.jpg",
-  "amazonTitle": "Trendyol Indigo Floral Pattern Belted Midi Woven Viscose Shirt Dress"
+  "amazonTitle": "Trendyol Indigo Floral Pattern Belted Midi Woven Viscose Shirt Dress",
+  "status": "غير متاح"
  },
  {
   "asin": "B0G4X4JSGR",
@@ -1061,7 +1169,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Bodycon Mini Dress - S - Brown",
   "copyAr": "فستان قصير من إل سي وايكيكي بلون بني، برقبة دائرية وقصة ملتصقة. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0G4X4JSGR_11.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Bodycon Mini Dress - S - Brown"
+  "amazonTitle": "LC WAIKIKI Crew Neck Bodycon Mini Dress - S - Brown",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CQGH2X5B",
@@ -1071,7 +1180,8 @@
   "titleEn": "Women's dress with a fitted cut (M, Red)",
   "copyAr": "فستان نسائي بقصة النسيسة. المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0CQGH2X5B_11.jpg",
-  "amazonTitle": "فستان نسائية قصة النسيسة (M, Red)"
+  "amazonTitle": "فستان نسائية قصة النسيسة (M, Red)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DWJ163H7",
@@ -1081,7 +1191,8 @@
   "titleEn": "Koton Slim BLOUSE SS for WOMEN BLACK Size M",
   "copyAr": "الصورة بتعرض طقم كامل (توب + جيبة)، والمنتج المعروض للبيع هو التوب بس.",
   "image": "assets/scenes/B0DWJ163H7_11.jpg",
-  "amazonTitle": "Koton Slim BLOUSE SS for WOMEN BLACK Size M"
+  "amazonTitle": "Koton Slim BLOUSE SS for WOMEN BLACK Size M",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKT7V8R2",
@@ -1091,7 +1202,8 @@
   "titleEn": "LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red",
   "copyAr": "بلوزة حمراء من إل سي وايكيكي. مقاسها وخامتها على صفحة أمازون.",
   "image": "assets/scenes/B0HKT7V8R2_11.jpg",
-  "amazonTitle": "LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red"
+  "amazonTitle": "LC WAIKIKI Peter Pan Collar Textured Blouse 36 Red",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HBMWNKHG",
@@ -1101,7 +1213,8 @@
   "titleEn": "Billion Blouse, Size 16, Beige SG26-442-Beige-16",
   "copyAr": "بلوزة بيج من بيليون، لون هادي وسهل التنسيق. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HBMWNKHG_11.jpg",
-  "amazonTitle": "Billion Blouse, Size 16, Beige SG26-442-Beige-16"
+  "amazonTitle": "Billion Blouse, Size 16, Beige SG26-442-Beige-16",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GZ4BSGZF",
@@ -1111,7 +1224,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Floral Blouse, Xl",
   "copyAr": "بلوزة من إل سي وايكيكي برقبة دائرية وطبعة ورد. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GZ4BSGZF_11.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Floral Blouse, Xl - Pink"
+  "amazonTitle": "LC WAIKIKI Crew Neck Floral Blouse, Xl - Pink",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CYCJFSPY",
@@ -1121,7 +1235,8 @@
   "titleEn": "BEBO BLOUSE 1/2MULTI COLOR MOVE 23093_Mauve_L_24",
   "copyAr": "بلوزة من بيبو. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CYCJFSPY_11.jpg",
-  "amazonTitle": "BEBO BLOUSE 1/2MULTI COLOR MOVE 23093_Mauve_L_24"
+  "amazonTitle": "BEBO BLOUSE 1/2MULTI COLOR MOVE 23093_Mauve_L_24",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HBN3N6C1",
@@ -1131,7 +1246,8 @@
   "titleEn": "Billion Blouse, Size 11, Yellow SG26-340-Yellow-11",
   "copyAr": "بلوزة صفراء من بيليون. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HBN3N6C1_11.jpg",
-  "amazonTitle": "Billion Blouse, Size 11, Yellow SG26-340-Yellow-11"
+  "amazonTitle": "Billion Blouse, Size 11, Yellow SG26-340-Yellow-11",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0C1WC4QQR",
@@ -1141,7 +1257,8 @@
   "titleEn": "Sunset SHMZ Women's Button Down Long Sleeve Button Down Blouse with",
   "copyAr": "بلوزة بأكمام طويلة من سان سيت. المقاسات والخامة معروضة على صفحة أمازون.",
   "image": "assets/scenes/B0C1WC4QQR_11.jpg",
-  "amazonTitle": "Sunset SHMZ Women's Button Down Long Sleeve Button Down Blouse with"
+  "amazonTitle": "Sunset SHMZ Women's Button Down Long Sleeve Button Down Blouse with",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DSWMXBTH",
@@ -1151,7 +1268,8 @@
   "titleEn": "BE NESHTY Women's viscose blouse",
   "copyAr": "بلوزة من بي نيشتي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DSWMXBTH_11.jpg",
-  "amazonTitle": "BE NESHTY Women's viscose blouse"
+  "amazonTitle": "BE NESHTY Women's viscose blouse",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTLNPXG",
@@ -1161,7 +1279,8 @@
   "titleEn": "LC WAIKIKI Grandad Collar Women'S Shirt Tunic 38 Petrol",
   "copyAr": "تونيك من إل سي وايكيكي، أطول من البلوزة العادية. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTLNPXG_11.jpg",
-  "amazonTitle": "LC WAIKIKI Grandad Collar Women'S Shirt Tunic 38 Petrol"
+  "amazonTitle": "LC WAIKIKI Grandad Collar Women'S Shirt Tunic 38 Petrol",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FV9X7J4T",
@@ -1171,7 +1290,8 @@
   "titleEn": "Women's Twill Cotton Half Sleeve Square T-Shirt (Yellow, One Size Fit",
   "copyAr": "تيشيرت نسائي أصفر من القطن، بقصة مربعة ونص كم. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FV9X7J4T_11.jpg",
-  "amazonTitle": "Women's Twill Cotton Half Sleeve Square T-Shirt (Yellow, One Size Fit"
+  "amazonTitle": "Women's Twill Cotton Half Sleeve Square T-Shirt (Yellow, One Size Fit",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DCW4Y99V",
@@ -1181,7 +1301,8 @@
   "titleEn": "Levi's 17369-2777 The Perfect Graphic T-Shirt for Women, X-Large,",
   "copyAr": "تيشيرت من ليفايز. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DCW4Y99V_11.jpg",
-  "amazonTitle": "Levi's 17369-2777 The Perfect Graphic T-Shirt for Women, X-Large,"
+  "amazonTitle": "Levi's 17369-2777 The Perfect Graphic T-Shirt for Women, X-Large,",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CYHJDLP2",
@@ -1191,7 +1312,8 @@
   "titleEn": "adidas WOMEN WE MIN TEE Classic",
   "copyAr": "تيشيرت من أديداس. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CYHJDLP2_11.jpg",
-  "amazonTitle": "adidas WOMEN WE MIN TEE Classic"
+  "amazonTitle": "adidas WOMEN WE MIN TEE Classic",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0C5MW3BKV",
@@ -1201,7 +1323,8 @@
   "titleEn": "Nileton Ribbed knit top Crew Neck - Rib knit - cotton - for women, S",
   "copyAr": "توب من نايلتون بخامة مضلعة محبوكة. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0C5MW3BKV_11.jpg",
-  "amazonTitle": "Nileton Ribbed knit top Crew Neck - Rib knit - cotton - for women, S"
+  "amazonTitle": "Nileton Ribbed knit top Crew Neck - Rib knit - cotton - for women, S",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTPXT1V",
@@ -1211,7 +1334,8 @@
   "titleEn": "LC WAIKIKI Grandad Collar Patterned Women'S Shirt Tunic 48 Grey",
   "copyAr": "اللون بيج كريمي فاتح مش رمادي زي ما مكتوب في عنوان أمازون. قصّة واسعة بأكمام طويلة وفتحة أزرار أمامية.",
   "image": "assets/scenes/B0HKTPXT1V_11.jpg",
-  "amazonTitle": "LC WAIKIKI Grandad Collar Patterned Women'S Shirt Tunic 48 Grey"
+  "amazonTitle": "LC WAIKIKI Grandad Collar Patterned Women'S Shirt Tunic 48 Grey",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HBN7FCVN",
@@ -1221,7 +1345,8 @@
   "titleEn": "Billion Blouse, Size 15, Blue SG26-442-Blue-15",
   "copyAr": "بلوزة زرقاء من بيليون. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HBN7FCVN_11.jpg",
-  "amazonTitle": "Billion Blouse, Size 15, Blue SG26-442-Blue-15"
+  "amazonTitle": "Billion Blouse, Size 15, Blue SG26-442-Blue-15",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0G2YK65LM",
@@ -1231,7 +1356,8 @@
   "titleEn": "Striped casual crew-neck sweater with long sleeves, 17453",
   "copyAr": "بلوفر كاجوال مخطط بخطوط، برقبة دائرية ضيقة وأكمام طويلة. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0G2YK65LM_11.jpg",
-  "amazonTitle": "بلوفر كاجوال مخطط برقبة دائرية ضيقة مع خطوط واكمام طويلة - 17453"
+  "amazonTitle": "بلوفر كاجوال مخطط برقبة دائرية ضيقة مع خطوط واكمام طويلة - 17453",
+  "status": "غير متاح"
  },
  {
   "asin": "B0HCPFVGY7",
@@ -1241,7 +1367,8 @@
   "titleEn": "Women's handbag with light blue top handles and gold details",
   "copyAr": "شنطة يد نسائية بمقابض علوية زرقاء فاتحة وتفاصيل ذهبية. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HCPFVGY7_11.jpg",
-  "amazonTitle": "شنطة يد للنساء بمقابض علوية سوداء بتفاصيل ذهبية"
+  "amazonTitle": "شنطة يد للنساء بمقابض علوية سوداء بتفاصيل ذهبية",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DBJG5JF7",
@@ -1251,7 +1378,8 @@
   "titleEn": "Elegant Handbag - Triple Inlay - PU Leather Anti Scratch and Water -",
   "copyAr": "شنطة يد من جلد PU بثلاث طبقات. الحجم والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DBJG5JF7_11.jpg",
-  "amazonTitle": "Elegant Handbag - Triple Inlay - PU Leather Anti Scratch and Water -"
+  "amazonTitle": "Elegant Handbag - Triple Inlay - PU Leather Anti Scratch and Water -",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B00WM0OTWQ",
@@ -1261,7 +1389,8 @@
   "titleEn": "Fossil Analog Silver Dial Women's Watch-ES3840",
   "copyAr": "ساعة فضية من فوسيل. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B00WM0OTWQ_11.jpg",
-  "amazonTitle": "Fossil Analog Silver Dial Women's Watch-ES3840"
+  "amazonTitle": "Fossil Analog Silver Dial Women's Watch-ES3840",
+  "status": "غير متاح"
  },
  {
   "asin": "B083F47RZJ",
@@ -1271,7 +1400,8 @@
   "titleEn": "Casio LRW-200H-9EVDF Resin Round Analog Water Resistant Watch for",
   "copyAr": "ساعة سوداء من كاسيو. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B083F47RZJ_11.jpg",
-  "amazonTitle": "Casio LRW-200H-9EVDF Resin Round Analog Water Resistant Watch for"
+  "amazonTitle": "Casio LRW-200H-9EVDF Resin Round Analog Water Resistant Watch for",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FX2X1WVY",
@@ -1281,7 +1411,8 @@
   "titleEn": "Citizen Eco-Drive Solar Women's Watch Two-Tone EM0996-84Y",
   "copyAr": "ساعة من سيتيزن. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FX2X1WVY_11.jpg",
-  "amazonTitle": "Citizen Eco-Drive Solar Women's Watch Two-Tone EM0996-84Y"
+  "amazonTitle": "Citizen Eco-Drive Solar Women's Watch Two-Tone EM0996-84Y",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CQXMV4WM",
@@ -1291,7 +1422,8 @@
   "titleEn": "Citizen Quartz Crystal Silver Dial Ladies Watch EL3100-55A",
   "copyAr": "ساعة فضية من سيتيزن. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CQXMV4WM_11.jpg",
-  "amazonTitle": "Citizen Quartz Crystal Silver Dial Ladies Watch EL3100-55A"
+  "amazonTitle": "Citizen Quartz Crystal Silver Dial Ladies Watch EL3100-55A",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B07WPB6QBF",
@@ -1301,7 +1433,8 @@
   "titleEn": "Citizen analog black dial men's watch-an3614-54e",
   "copyAr": "ساعة سوداء من سيتيزن. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B07WPB6QBF_11.jpg",
-  "amazonTitle": "Citizen analog black dial men's watch-an3614-54e"
+  "amazonTitle": "Citizen analog black dial men's watch-an3614-54e",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B01J7NDY1W",
@@ -1311,7 +1444,8 @@
   "titleEn": "GUESS - W0668G5 - WATCH FOR MENS BLACK WITH PLAIN STEEL",
   "copyAr": "ساعة سوداء من جيس. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B01J7NDY1W_11.jpg",
-  "amazonTitle": "GUESS - W0668G5 - WATCH FOR MENS BLACK WITH PLAIN STEEL"
+  "amazonTitle": "GUESS - W0668G5 - WATCH FOR MENS BLACK WITH PLAIN STEEL",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B00VQIH20G",
@@ -1321,7 +1455,8 @@
   "titleEn": "HUGO BOSS 1513174 Mens's Ikon Brown Leather Band Chronograph Watch,",
   "copyAr": "ساعة من هوجو بوس بسوار جلد بني. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B00VQIH20G_11.jpg",
-  "amazonTitle": "HUGO BOSS 1513174 Mens's Ikon Brown Leather Band Chronograph Watch,"
+  "amazonTitle": "HUGO BOSS 1513174 Mens's Ikon Brown Leather Band Chronograph Watch,",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0845MVL9M",
@@ -1331,7 +1466,8 @@
   "titleEn": "Fossil FS5693 Stainless Steel Blue-Dial Round Analog Watch for Men -",
   "copyAr": "من فوسيل: ساعة سوداء. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0845MVL9M_11.jpg",
-  "amazonTitle": "Fossil FS5693 Stainless Steel Blue-Dial Round Analog Watch for Men -"
+  "amazonTitle": "Fossil FS5693 Stainless Steel Blue-Dial Round Analog Watch for Men -",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CTQYR7ZK",
@@ -1341,7 +1477,8 @@
   "titleEn": "Naviforce Watch For Men 9204S B-R-B SET",
   "copyAr": "ساعة من نافيفورس. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CTQYR7ZK_11.jpg",
-  "amazonTitle": "Naviforce Watch For Men 9204S B-R-B SET"
+  "amazonTitle": "Naviforce Watch For Men 9204S B-R-B SET",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B083F4RVVF",
@@ -1351,7 +1488,8 @@
   "titleEn": "Round stainless-steel analogue watch with black dial and coloured markers",
   "copyAr": "ساعة ستانلس ستيل دائرية انالوج بعقارب، بمينا أسود ومؤشرات. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B083F4RVVF_11.jpg",
-  "amazonTitle": "ساعة ستانلس ستيل دائرية انالوج بعقارب ومينا اسود بمؤشرات مختلفة اللون"
+  "amazonTitle": "ساعة ستانلس ستيل دائرية انالوج بعقارب ومينا اسود بمؤشرات مختلفة اللون",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B08C2DZ4FR",
@@ -1361,7 +1499,8 @@
   "titleEn": "Lcherry Dainty Paperclip Choker Necklace 14K Gold Plated Paper Clip",
   "copyAr": "سلسلة ذهبية من لشيري. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B08C2DZ4FR_11.jpg",
-  "amazonTitle": "Lcherry Dainty Paperclip Choker Necklace 14K Gold Plated Paper Clip"
+  "amazonTitle": "Lcherry Dainty Paperclip Choker Necklace 14K Gold Plated Paper Clip",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DP5FVCHR",
@@ -1371,7 +1510,8 @@
   "titleEn": "PAVOI 14K Gold Plated Women's Letter Initial Pendant Necklace with",
   "copyAr": "سلسلة ذهبية من بافوي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DP5FVCHR_11.jpg",
-  "amazonTitle": "PAVOI 14K Gold Plated Women's Letter Initial Pendant Necklace with"
+  "amazonTitle": "PAVOI 14K Gold Plated Women's Letter Initial Pendant Necklace with",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DLVBT5PD",
@@ -1381,7 +1521,8 @@
   "titleEn": "Fayrouz Jewellery 18K Gold Plated Stainless Steel Clover Pendant",
   "copyAr": "سلسلة بيضاء من فيروز. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DLVBT5PD_11.jpg",
-  "amazonTitle": "Fayrouz Jewellery 18K Gold Plated Stainless Steel Clover Pendant"
+  "amazonTitle": "Fayrouz Jewellery 18K Gold Plated Stainless Steel Clover Pendant",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B091CZ3762",
@@ -1391,7 +1532,8 @@
   "titleEn": "Jewel Ora Sterling Silver 925 Pendant Necklace Model MSF-0239A",
   "copyAr": "سلسلة فضية من جوهر أورا. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B091CZ3762_11.jpg",
-  "amazonTitle": "Jewel Ora Sterling Silver 925 Pendant Necklace Model MSF-0239A"
+  "amazonTitle": "Jewel Ora Sterling Silver 925 Pendant Necklace Model MSF-0239A",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F2RZMJXH",
@@ -1401,7 +1543,8 @@
   "titleEn": "Julia Store 21K Gold Plated Metal Trendy Celebrity Chic Oval Shiny",
   "copyAr": "سلسلة ذهبية من جوليا ستور. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F2RZMJXH_11.jpg",
-  "amazonTitle": "Julia Store 21K Gold Plated Metal Trendy Celebrity Chic Oval Shiny"
+  "amazonTitle": "Julia Store 21K Gold Plated Metal Trendy Celebrity Chic Oval Shiny",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B078BMWXN4",
@@ -1411,7 +1554,8 @@
   "titleEn": "Claire's Silver Titanium 16G Assorted Cartilage Earrings for Girls,",
   "copyAr": "حلق فضي من كليرز. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B078BMWXN4_11.jpg",
-  "amazonTitle": "Claire's Silver Titanium 16G Assorted Cartilage Earrings for Girls,"
+  "amazonTitle": "Claire's Silver Titanium 16G Assorted Cartilage Earrings for Girls,",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BWND6741",
@@ -1421,7 +1565,8 @@
   "titleEn": "Xo Style Women Heels 6Cm White 1239, 40 EU",
   "copyAr": "كعب عالي أبيض من Xo Style بارتفاع ٦ سم. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BWND6741_11.jpg",
-  "amazonTitle": "Xo Style Women Heels 6Cm White 1239, 40 EU"
+  "amazonTitle": "Xo Style Women Heels 6Cm White 1239, 40 EU",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B09W2SSPY1",
@@ -1431,7 +1576,8 @@
   "titleEn": "Xo Style Materials 1117, Black 3CM Heels - Women's Shoes, Size 40 EU",
   "copyAr": "كعب عالي أسود من Xo Style بارتفاع ٣ سم. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B09W2SSPY1_11.jpg",
-  "amazonTitle": "Xo Style Materials 1117, Black 3CM Heels - Women's Shoes, Size 40 EU"
+  "amazonTitle": "Xo Style Materials 1117, Black 3CM Heels - Women's Shoes, Size 40 EU",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FHM18FCL",
@@ -1441,7 +1587,8 @@
   "titleEn": "Oxidia 2 cm heel sandal for formal and evening wear, 39 EU",
   "copyAr": "صندل بكعب ٢ سم، مناسب للزي الرسمي والمناسبات والسهرات. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FHM18FCL_11.jpg",
-  "amazonTitle": "صندل كعب 2 سم مناسب للزي الرسمية لجميع المناسبات والسهرة Oxidia, 39 EU"
+  "amazonTitle": "صندل كعب 2 سم مناسب للزي الرسمية لجميع المناسبات والسهرة Oxidia, 39 EU",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BYJXN9ZS",
@@ -1451,7 +1598,8 @@
   "titleEn": "Mintra Cai Wire Womens Sneakers unisex-adult Sneaker, Navy blue x",
   "copyAr": "سنيكرز أزرق من منترا. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0BYJXN9ZS_11.jpg",
-  "amazonTitle": "Mintra Cai Wire Womens Sneakers unisex-adult Sneaker, Navy blue x"
+  "amazonTitle": "Mintra Cai Wire Womens Sneakers unisex-adult Sneaker, Navy blue x",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0B9XS12WH",
@@ -1461,7 +1609,8 @@
   "titleEn": "Women's Casual Leather Sneaker (Navy, 37)",
   "copyAr": "سنيكرز جلد كاجوال نسائي بلون كحلي، مقاس ٣٧. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0B9XS12WH_11.jpg",
-  "amazonTitle": "Women's Casual Leather Sneaker (Navy, 37)"
+  "amazonTitle": "Women's Casual Leather Sneaker (Navy, 37)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DQPZRNJP",
@@ -1471,7 +1620,8 @@
   "titleEn": "99.99 Women's Causal Leather Sneakers - Black A-114, 38 EU",
   "copyAr": "سنيكرز جلد كاجوال نسائي بلون أسود، مقاس ٣٨. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DQPZRNJP_11.jpg",
-  "amazonTitle": "99.99 Women's Causal Leather Sneakers - Black A-114, 38 EU"
+  "amazonTitle": "99.99 Women's Causal Leather Sneakers - Black A-114, 38 EU",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FGWDYXCL",
@@ -1481,7 +1631,8 @@
   "titleEn": "Groowii basic cotton T-shirt (Dark Blue, L)",
   "copyAr": "تيشيرت قطن ساده من جرووي، موديل Groowii Basic. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FGWDYXCL_11.jpg",
-  "amazonTitle": "Groowii Basic Cotton T-Shirt تيشيرت قطن ساده من جرووي (DarkBlue, L)"
+  "amazonTitle": "Groowii Basic Cotton T-Shirt تيشيرت قطن ساده من جرووي (DarkBlue, L)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FZCNBVXP",
@@ -1491,7 +1642,8 @@
   "titleEn": "Romba Unisex Full Zip Hoodie Cotton Polyester Hooded Sweatshirt with",
   "copyAr": "هودي قطن أحمر من رومبا. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FZCNBVXP_11.jpg",
-  "amazonTitle": "Romba Unisex Full Zip Hoodie Cotton Polyester Hooded Sweatshirt with"
+  "amazonTitle": "Romba Unisex Full Zip Hoodie Cotton Polyester Hooded Sweatshirt with",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GGJ6SBWX",
@@ -1501,7 +1653,8 @@
   "titleEn": "ACTIV BASIC HOODIE ,Brown,L",
   "copyAr": "هودي بني من أكتيف. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GGJ6SBWX_11.jpg",
-  "amazonTitle": "ACTIV BASIC HOODIE ,Brown,L"
+  "amazonTitle": "ACTIV BASIC HOODIE ,Brown,L",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CJVFLZXH",
@@ -1511,7 +1664,8 @@
   "titleEn": "CAESAR Mens Closed Hoodie With Army Design,multicolour,L",
   "copyAr": "هودي من قيصر. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CJVFLZXH_11.jpg",
-  "amazonTitle": "CAESAR Mens Closed Hoodie With Army Design,multicolour,L"
+  "amazonTitle": "CAESAR Mens Closed Hoodie With Army Design,multicolour,L",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0G5LJPXQL",
@@ -1521,7 +1675,8 @@
   "titleEn": "Oversized cotton hoodie with hood",
   "copyAr": "هودي سويتشيرت شتوي أوفر سايز من القطن، بغطاء للرأس. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0G5LJPXQL_11.jpg",
-  "amazonTitle": "هودي سويتشيرت اوفر سايز شتوي خامة قطن ، مزود بغطاء للرأس (كابيتشو) مع"
+  "amazonTitle": "هودي سويتشيرت اوفر سايز شتوي خامة قطن ، مزود بغطاء للرأس (كابيتشو) مع",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CZP7RTG3",
@@ -1531,7 +1686,8 @@
   "titleEn": "adidas Male THREE STRIPES FRENCH TERRY M",
   "copyAr": "سويت شيرت من أديداس. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CZP7RTG3_11.jpg",
-  "amazonTitle": "adidas Male THREE STRIPES FRENCH TERRY M"
+  "amazonTitle": "adidas Male THREE STRIPES FRENCH TERRY M",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTB82QM",
@@ -1541,7 +1697,8 @@
   "titleEn": "LC WAIKIKI Regular Fit Poplin Men'S Shirt M Indigo",
   "copyAr": "قميص من إل سي وايكيكي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTB82QM_11.jpg",
-  "amazonTitle": "LC WAIKIKI Regular Fit Poplin Men'S Shirt M Indigo"
+  "amazonTitle": "LC WAIKIKI Regular Fit Poplin Men'S Shirt M Indigo",
+  "status": "مرفوض — تقييم غير موثوق"
  },
  {
   "asin": "B0HKT8ZTZ3",
@@ -1551,7 +1708,8 @@
   "titleEn": "LC WAIKIKI Slim Fit Men'S Shirt 2Xl Black",
   "copyAr": "قميص بقصة ضيقة وبلون أسود من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKT8ZTZ3_11.jpg",
-  "amazonTitle": "LC WAIKIKI Slim Fit Men'S Shirt 2Xl Black"
+  "amazonTitle": "LC WAIKIKI Slim Fit Men'S Shirt 2Xl Black",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B093G2JQQX",
@@ -1561,7 +1719,8 @@
   "titleEn": "Mobaco Men Regular Fit Pants SAKARA - Navy - 38 US",
   "copyAr": "بنطلون كحلي من موباكو. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B093G2JQQX_11.jpg",
-  "amazonTitle": "Mobaco Men Regular Fit Pants SAKARA - Navy - 38 US"
+  "amazonTitle": "Mobaco Men Regular Fit Pants SAKARA - Navy - 38 US",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FHN6XCHT",
@@ -1571,7 +1730,8 @@
   "titleEn": "Andora Straight Leg Gabardine Pants-Dark Gray-32 (Pack of 2)",
   "copyAr": "بنطلون رمادي من أندورا. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FHN6XCHT_11.jpg",
-  "amazonTitle": "Andora Straight Leg Gabardine Pants-Dark Gray-32 (Pack of 2)"
+  "amazonTitle": "Andora Straight Leg Gabardine Pants-Dark Gray-32 (Pack of 2)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CVQPY65T",
@@ -1581,7 +1741,8 @@
   "titleEn": "DeFacto Man Woven Bottom Relax Fit Woven Trousers B4555AX, Black 30-32",
   "copyAr": "بنطلون أسود من دي فاكتو. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CVQPY65T_11.jpg",
-  "amazonTitle": "DeFacto Man Woven Bottom Relax Fit Woven Trousers B4555AX, Black 30-32"
+  "amazonTitle": "DeFacto Man Woven Bottom Relax Fit Woven Trousers B4555AX, Black 30-32",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FWRR1JKZ",
@@ -1591,7 +1752,8 @@
   "titleEn": "DeFacto Man Classic Cut Chino Trousers D7349AX, Navy 30-30",
   "copyAr": "بنطلون كحلي من دي فاكتو. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FWRR1JKZ_11.jpg",
-  "amazonTitle": "DeFacto Man Classic Cut Chino Trousers D7349AX, Navy 30-30"
+  "amazonTitle": "DeFacto Man Classic Cut Chino Trousers D7349AX, Navy 30-30",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0D43KFKBJ",
@@ -1601,7 +1763,8 @@
   "titleEn": "White Eagle Classic Chino Pants For Man (Black,32)",
   "copyAr": "بنطلون أسود من وايت إيجل. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0D43KFKBJ_11.jpg",
-  "amazonTitle": "White Eagle Classic Chino Pants For Man (Black,32)"
+  "amazonTitle": "White Eagle Classic Chino Pants For Man (Black,32)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DTDQVJWG",
@@ -1611,7 +1774,8 @@
   "titleEn": "DeFacto Trousers Grey,32-32",
   "copyAr": "بنطلون رمادي من دي فاكتو. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DTDQVJWG_11.jpg",
-  "amazonTitle": "DeFacto Trousers Grey,32-32"
+  "amazonTitle": "DeFacto Trousers Grey,32-32",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GNTGFHDP",
@@ -1621,7 +1785,8 @@
   "titleEn": "Eijour men's black gabardine trousers GBCRM011-502",
   "copyAr": "بنطلون جبردين أسود للرجال من ايجوير، موديل GBCRM011-502. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GNTGFHDP_11.jpg",
-  "amazonTitle": "بنطلون جبردين اسود للرجال من ايجوير -502"
+  "amazonTitle": "بنطلون جبردين اسود للرجال من ايجوير -502",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CW6HQ5RT",
@@ -1631,7 +1796,8 @@
   "titleEn": "ASTK men Pants,L.GREY 38",
   "copyAr": "بنطلون رمادي من أستك. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0CW6HQ5RT_11.jpg",
-  "amazonTitle": "ASTK men Pants,L.GREY 38"
+  "amazonTitle": "ASTK men Pants,L.GREY 38",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0D45ZBMQW",
@@ -1641,7 +1807,8 @@
   "titleEn": "White Eagle Classic Chino Pants For Man (Light Grey,42)",
   "copyAr": "بنطلون أبيض من وايت إيجل. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0D45ZBMQW_11.jpg",
-  "amazonTitle": "White Eagle Classic Chino Pants For Man (Light Grey,42)"
+  "amazonTitle": "White Eagle Classic Chino Pants For Man (Light Grey,42)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FNRDRMGB",
@@ -1651,7 +1818,8 @@
   "titleEn": "SAMREEN GOLD Serpentine Snake Watch for Women with Spiral Bracelet |",
   "copyAr": "ساعة نسائية SAMREEN GOLD بسوار ملتف. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FNRDRMGB_11.jpg",
-  "amazonTitle": "SAMREEN GOLD Serpentine Snake Watch for Women with Spiral Bracelet |"
+  "amazonTitle": "SAMREEN GOLD Serpentine Snake Watch for Women with Spiral Bracelet |",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B091K23NMZ",
@@ -1661,7 +1829,8 @@
   "titleEn": "White Gold Plated Austrian Crystal 6 USA Ring Ri-HQ1018-B",
   "copyAr": "خاتم مطلي بالذهب الأبيض بحجر كريستال، بلون أبيض. المقاس على صفحة أمازون.",
   "image": "assets/scenes/B091K23NMZ_11.jpg",
-  "amazonTitle": "White Gold Plated Austrian Crystal 6 USA Ring Ri-HQ1018-B"
+  "amazonTitle": "White Gold Plated Austrian Crystal 6 USA Ring Ri-HQ1018-B",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BRWST61L",
@@ -1671,7 +1840,8 @@
   "titleEn": "Agate Stone (Honor of the Sun) Crowned on 925 Silver Ring Platinum",
   "copyAr": "خاتم فضة ٩٢٥ بحجر عقيق، بلون فضي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BRWST61L_11.jpg",
-  "amazonTitle": "Agate Stone (Honor of the Sun) Crowned on 925 Silver Ring Platinum"
+  "amazonTitle": "Agate Stone (Honor of the Sun) Crowned on 925 Silver Ring Platinum",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GQL9JZS7",
@@ -1681,7 +1851,8 @@
   "titleEn": "REDMI Watch 6 Smartwatch, 2.07\" AMOLED 2000 Nits, 24-Day Battery,",
   "copyAr": "ساعة سوداء من ريدمي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GQL9JZS7_11.jpg",
-  "amazonTitle": "REDMI Watch 6 Smartwatch, 2.07\" AMOLED 2000 Nits, 24-Day Battery,"
+  "amazonTitle": "REDMI Watch 6 Smartwatch, 2.07\" AMOLED 2000 Nits, 24-Day Battery,",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0H6WPFMTN",
@@ -1691,7 +1862,8 @@
   "titleEn": "REDMI Watch 6 Active Smartwatch with 1.85-Inch AMOLED Display,",
   "copyAr": "ساعة فضية من ريدمي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0H6WPFMTN_11.jpg",
-  "amazonTitle": "REDMI Watch 6 Active Smartwatch with 1.85-Inch AMOLED Display,"
+  "amazonTitle": "REDMI Watch 6 Active Smartwatch with 1.85-Inch AMOLED Display,",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0H1D6V1BB",
@@ -1701,7 +1873,8 @@
   "titleEn": "Samsung Galaxy Watch Ultra 2 Titanium Silver",
   "copyAr": "ساعة Samsung Galaxy Watch Ultra 2 بجسم تيتانيوم وبلون فضي. المواصفات والمقاس على صفحة أمازون.",
   "image": "assets/scenes/B0H1D6V1BB_11.jpg",
-  "amazonTitle": "Samsung Galaxy Watch Ultra 2 Titanium Silver"
+  "amazonTitle": "Samsung Galaxy Watch Ultra 2 Titanium Silver",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GH14BQB6",
@@ -1711,7 +1884,8 @@
   "titleEn": "itel O20B (2.4\") LCD Display Smart Watch, 480 Nits Brightness, 7 Days",
   "copyAr": "ساعة itel O20B الذكية بلون أسود. المواصفات والمقاس والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0GH14BQB6_11.jpg",
-  "amazonTitle": "itel O20B (2.4\") LCD Display Smart Watch, 480 Nits Brightness, 7 Days"
+  "amazonTitle": "itel O20B (2.4\") LCD Display Smart Watch, 480 Nits Brightness, 7 Days",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F32QWXHV",
@@ -1721,7 +1895,8 @@
   "titleEn": "Huawei Fit 4 Pro Smart Watch, 1.8-inch Sapphire Glass and Titanium,",
   "copyAr": "ساعة سوداء من هواوي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F32QWXHV_11.jpg",
-  "amazonTitle": "Huawei Fit 4 Pro Smart Watch, 1.8-inch Sapphire Glass and Titanium,"
+  "amazonTitle": "Huawei Fit 4 Pro Smart Watch, 1.8-inch Sapphire Glass and Titanium,",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B096L9C5JR",
@@ -1731,7 +1906,8 @@
   "titleEn": "Venice F5011-IPR-OR Crocodile Embossed Leather Stones Embellished",
   "copyAr": "ساعة من فينيس بسوار جلد برتقالي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B096L9C5JR_11.jpg",
-  "amazonTitle": "Venice F5011-IPR-OR Crocodile Embossed Leather Stones Embellished"
+  "amazonTitle": "Venice F5011-IPR-OR Crocodile Embossed Leather Stones Embellished",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B096L7YWTS",
@@ -1741,7 +1917,8 @@
   "titleEn": "Venice f5011-ips-pu crocodile embossed leather stones embellished",
   "copyAr": "ساعة من فينيس بسوار جلد. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B096L7YWTS_11.jpg",
-  "amazonTitle": "Venice f5011-ips-pu crocodile embossed leather stones embellished"
+  "amazonTitle": "Venice f5011-ips-pu crocodile embossed leather stones embellished",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0923155WC",
@@ -1751,7 +1928,8 @@
   "titleEn": "Forever Young Leather Wallet For Women Large Capacity - Card & ID",
   "copyAr": "محفظة جلد نسائية من Forever Young بلون وردي. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0923155WC_11.jpg",
-  "amazonTitle": "Forever Young Leather Wallet For Women Large Capacity - Card & ID"
+  "amazonTitle": "Forever Young Leather Wallet For Women Large Capacity - Card & ID",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GHKYCMB3",
@@ -1761,7 +1939,8 @@
   "titleEn": "Tote Bag - Best Mom Ever Canvas Zipper Bag with Flowers - Canvas Tote",
   "copyAr": "شنطة كتف بطبعة ورد على القماش. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GHKYCMB3_11.jpg",
-  "amazonTitle": "Tote Bag - Best Mom Ever Canvas Zipper Bag with Flowers - Canvas Tote"
+  "amazonTitle": "Tote Bag - Best Mom Ever Canvas Zipper Bag with Flowers - Canvas Tote",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CS2R1S1B",
@@ -1771,7 +1950,8 @@
   "titleEn": "bagsmart Women Bm0305067an tote bag, Beige, L, Puffy | 20L for 15.6\"",
   "copyAr": "شنطة كتف مبطنة بيج من باجسمارت. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CS2R1S1B_11.jpg",
-  "amazonTitle": "bagsmart Women Bm0305067an tote bag, Beige, L, Puffy | 20L for 15.6\""
+  "amazonTitle": "bagsmart Women Bm0305067an tote bag, Beige, L, Puffy | 20L for 15.6\"",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BCKYXHJY",
@@ -1781,7 +1961,8 @@
   "titleEn": "Canvas Shopping Tote Bag - Printed Words (Positive Vibes)",
   "copyAr": "شنطة توت بطبعة على القماش. الحجم والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0BCKYXHJY_11.jpg",
-  "amazonTitle": "Canvas Shopping Tote Bag - Printed Words (Positive Vibes)"
+  "amazonTitle": "Canvas Shopping Tote Bag - Printed Words (Positive Vibes)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GZF1YLV8",
@@ -1791,7 +1972,8 @@
   "titleEn": "CAIRO WAY Unisex Adults Laptop Backpack, Waterproof with USB Charging",
   "copyAr": "شنطة ظهر للابتوب من CAIRO WAY، سوداء ومقاومة للماء. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GZF1YLV8_11.jpg",
-  "amazonTitle": "CAIRO WAY Unisex Adults Laptop Backpack, Waterproof with USB Charging"
+  "amazonTitle": "CAIRO WAY Unisex Adults Laptop Backpack, Waterproof with USB Charging",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CGTQ1XBK",
@@ -1801,7 +1983,8 @@
   "titleEn": "Etrain BG91A | Laptop Backpack | Fits up to 15.6\" Laptops, Durable",
   "copyAr": "شنطة ظهر رمادية من إيترين. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CGTQ1XBK_11.jpg",
-  "amazonTitle": "Etrain BG91A | Laptop Backpack | Fits up to 15.6\" Laptops, Durable"
+  "amazonTitle": "Etrain BG91A | Laptop Backpack | Fits up to 15.6\" Laptops, Durable",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0C1WCQQ9B",
@@ -1811,7 +1994,8 @@
   "titleEn": "Sunset Ramadan Chiffon Abaya Kaftan Kimono Bisht With Gold Gabeir",
   "copyAr": "عباية شيفون من مجموعة رمضان، بلون أزرق وبقبة ذهبية. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0C1WCQQ9B_11.jpg",
-  "amazonTitle": "Sunset Ramadan Chiffon Abaya Kaftan Kimono Bisht With Gold Gabeir"
+  "amazonTitle": "Sunset Ramadan Chiffon Abaya Kaftan Kimono Bisht With Gold Gabeir",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0G2YD7M48",
@@ -1821,7 +2005,8 @@
   "titleEn": "Coats Material Gogh One Piece Size From XL Lee 4XL To 110K, Grey",
   "copyAr": "عباية من قماش جوج بلون رمادي، بمقاسات كبيرة. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0G2YD7M48_11.jpg",
-  "amazonTitle": "Coats Material Gogh One Piece Size From XL Lee 4XL To 110K, Grey"
+  "amazonTitle": "Coats Material Gogh One Piece Size From XL Lee 4XL To 110K, Grey",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GX6RT48L",
@@ -1831,7 +2016,8 @@
   "titleEn": "LC WAIKIKI Square Collar Floral Girl'S Dress, 8-9 Years - Ecru",
   "copyAr": "فستان أطفال من إل سي وايكيكي بطبعة ورد. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GX6RT48L_11.jpg",
-  "amazonTitle": "LC WAIKIKI Square Collar Floral Girl'S Dress, 8-9 Years - Ecru"
+  "amazonTitle": "LC WAIKIKI Square Collar Floral Girl'S Dress, 8-9 Years - Ecru",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKV3DPKM",
@@ -1841,7 +2027,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Striped Girls' Dress 6-7 Years Blue",
   "copyAr": "فستان أطفال مخطط أزرق برقبة دائرية من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKV3DPKM_11.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Striped Girls' Dress 6-7 Years Blue"
+  "amazonTitle": "LC WAIKIKI Crew Neck Striped Girls' Dress 6-7 Years Blue",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTWC4VX",
@@ -1851,7 +2038,8 @@
   "titleEn": "LC WAIKIKI Eyelet Detailed Girls' Dress 8-9 Years Green",
   "copyAr": "فستان أطفال أخضر من إل سي وايكيكي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTWC4VX_11.jpg",
-  "amazonTitle": "LC WAIKIKI Eyelet Detailed Girls' Dress 8-9 Years Green"
+  "amazonTitle": "LC WAIKIKI Eyelet Detailed Girls' Dress 8-9 Years Green",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTVTP11",
@@ -1861,7 +2049,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Floral Girls' Muslin Dress 5-6 Years Pink",
   "copyAr": "فستان أطفال وردي برقبة دائرية وطبعة ورد من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTVTP11_11.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Floral Girls' Muslin Dress 5-6 Years Pink"
+  "amazonTitle": "LC WAIKIKI Crew Neck Floral Girls' Muslin Dress 5-6 Years Pink",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKV2DC65",
@@ -1871,7 +2060,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Embroidered Girls' Corduroy Dress 5-6 Years",
   "copyAr": "فستان أطفال من إل سي وايكيكي بتطريز ورقبة دائرية. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKV2DC65_11.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Embroidered Girls' Corduroy Dress 5-6 Years"
+  "amazonTitle": "LC WAIKIKI Crew Neck Embroidered Girls' Corduroy Dress 5-6 Years",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HJSPHXYV",
@@ -1881,7 +2071,8 @@
   "titleEn": "LC WAIKIKI Peter Pan Collar Printed Girls' Dress 6-7 Years Pink",
   "copyAr": "فستان أطفال مطبوع بلون وردي من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HJSPHXYV_11.jpg",
-  "amazonTitle": "LC WAIKIKI Peter Pan Collar Printed Girls' Dress 6-7 Years Pink"
+  "amazonTitle": "LC WAIKIKI Peter Pan Collar Printed Girls' Dress 6-7 Years Pink",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKSSB5NX",
@@ -1891,7 +2082,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Boys' T-Shirt 8-9 Years White",
   "copyAr": "تيشيرت أطفال أبيض برقبة دائرية من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKSSB5NX_11.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Boys' T-Shirt 8-9 Years White"
+  "amazonTitle": "LC WAIKIKI Crew Neck Boys' T-Shirt 8-9 Years White",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKT4MS3W",
@@ -1901,7 +2093,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo",
   "copyAr": "تيشيرت أطفال برقبة دائرية من إل سي وايكيكي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HKT4MS3W_11.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo"
+  "amazonTitle": "LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DWX8B9FD",
@@ -1911,7 +2104,8 @@
   "titleEn": "ASTK boy Basketball Print T-Shirt,WHITE,11-12",
   "copyAr": "تيشيرت أطفال أبيض من أستك. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DWX8B9FD_11.jpg",
-  "amazonTitle": "ASTK boy Basketball Print T-Shirt,WHITE,11-12"
+  "amazonTitle": "ASTK boy Basketball Print T-Shirt,WHITE,11-12",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0H4FX9MQT",
@@ -1921,7 +2115,8 @@
   "titleEn": "AIRLIFE F.COVER R.NECK T-SHIRT,Orange,6",
   "copyAr": "تيشيرت AIRLIFE برقبة دائرية وبلون برتقالي، مقاس ٦. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0H4FX9MQT_11.jpg",
-  "amazonTitle": "AIRLIFE F.COVER R.NECK T-SHIRT,Orange,6"
+  "amazonTitle": "AIRLIFE F.COVER R.NECK T-SHIRT,Orange,6",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0D2DTR7WK",
@@ -1931,7 +2126,8 @@
   "titleEn": "Puma Tee B New Navy blue Tees for Male Youth size n/a",
   "copyAr": "تيشيرت أزرق من بوما. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0D2DTR7WK_11.jpg",
-  "amazonTitle": "Puma Tee B New Navy blue Tees for Male Youth size n/a"
+  "amazonTitle": "Puma Tee B New Navy blue Tees for Male Youth size n/a",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0G1ZKLRGB",
@@ -1941,7 +2137,8 @@
   "titleEn": "High Waist Athletic Leggings for Women, Microfibre Polyester Sports",
   "copyAr": "ليجن رياضي وردي بعالي الوسط. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0G1ZKLRGB_11.jpg",
-  "amazonTitle": "High Waist Athletic Leggings for Women, Microfibre Polyester Sports"
+  "amazonTitle": "High Waist Athletic Leggings for Women, Microfibre Polyester Sports",
+  "status": "جاهز — صفحة + فيلم"
  },
  {
   "asin": "B0D9FQFV3P",
@@ -1951,7 +2148,8 @@
   "titleEn": "MEZA Women's High-Waisted Wide-Leg Flare Yoga Pants with Star Print",
   "copyAr": "بنطلون يوغا واسع من MEZA بطبعة نجوم، بلون رمادي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0D9FQFV3P_11.jpg",
-  "amazonTitle": "MEZA Women's High-Waisted Wide-Leg Flare Yoga Pants with Star Print"
+  "amazonTitle": "MEZA Women's High-Waisted Wide-Leg Flare Yoga Pants with Star Print",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GZQ3BJW5",
@@ -1961,7 +2159,8 @@
   "titleEn": "ACTIV F.COVER SPORTS ,Mixcolors,M",
   "copyAr": "ليجن من أكتيف. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GZQ3BJW5_11.jpg",
-  "amazonTitle": "ACTIV F.COVER SPORTS ,Mixcolors,M"
+  "amazonTitle": "ACTIV F.COVER SPORTS ,Mixcolors,M",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CJW8LQZC",
@@ -1971,7 +2170,8 @@
   "titleEn": "Under Armour womens Tech Pant Pants (pack of 1)",
   "copyAr": "بنطلون من أندر أرمور. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CJW8LQZC_11.jpg",
-  "amazonTitle": "Under Armour womens Tech Pant Pants (pack of 1)"
+  "amazonTitle": "Under Armour womens Tech Pant Pants (pack of 1)",
+  "status": "غير متاح"
  },
  {
   "asin": "B0GZQZW6Z3",
@@ -1981,7 +2181,8 @@
   "titleEn": "ACTIV F.COVER SPORTS ,Olive*Black,M",
   "copyAr": "ليجن أسود من أكتيف. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GZQZW6Z3_11.jpg",
-  "amazonTitle": "ACTIV F.COVER SPORTS ,Olive*Black,M"
+  "amazonTitle": "ACTIV F.COVER SPORTS ,Olive*Black,M",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GZPTWVKB",
@@ -1991,7 +2192,8 @@
   "titleEn": "ACTIV F.COVER SPORTS ,Grey*Black,M",
   "copyAr": "من أكتيف، ليجن أسود. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0GZPTWVKB_11.jpg",
-  "amazonTitle": "ACTIV F.COVER SPORTS ,Grey*Black,M"
+  "amazonTitle": "ACTIV F.COVER SPORTS ,Grey*Black,M",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B09QZTSCBR",
@@ -2001,7 +2203,8 @@
   "titleEn": "Yoga Pants - 2 Line White, Black (L)",
   "copyAr": "بنطلون يوغا أسود بخطين على الجانب. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B09QZTSCBR_11.jpg",
-  "amazonTitle": "Yoga Pants - 2 Line White, Black (L)"
+  "amazonTitle": "Yoga Pants - 2 Line White, Black (L)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0B9S882CP",
@@ -2011,7 +2214,8 @@
   "titleEn": "Trendyol Ecru Wide Fit Soft Textured Basic Knitwear Sweater ,Ecru S",
   "copyAr": "سويتر محبوك من ترينديول. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0B9S882CP_11.jpg",
-  "amazonTitle": "Trendyol Ecru Wide Fit Soft Textured Basic Knitwear Sweater ,Ecru S"
+  "amazonTitle": "Trendyol Ecru Wide Fit Soft Textured Basic Knitwear Sweater ,Ecru S",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKT52H16",
@@ -2021,7 +2225,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Girls' Knitwear Cardigan 9-10 Years Black",
   "copyAr": "كارديجان أطفال محبوك أسود برقبة دائرية من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKT52H16_11.jpg",
-  "amazonTitle": "LC WAIKIKI Crew Neck Girls' Knitwear Cardigan 9-10 Years Black"
+  "amazonTitle": "LC WAIKIKI Crew Neck Girls' Knitwear Cardigan 9-10 Years Black",
+  "status": "غير متاح"
  },
  {
   "asin": "B0CJ5GBZPC",
@@ -2031,7 +2236,8 @@
   "titleEn": "Maybelline New York, Sky High Lash Sensational Mascara, Limitless",
   "copyAr": "ماسكارا ميبيلين سكاي هاي. التفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0CJ5GBZPC_11.jpg",
-  "amazonTitle": "Maybelline New York, Sky High Lash Sensational Mascara, Limitless"
+  "amazonTitle": "Maybelline New York, Sky High Lash Sensational Mascara, Limitless",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F5P42RD1",
@@ -2041,7 +2247,8 @@
   "titleEn": "MANIKAN Women's Black Mesh Halter Neck Mini Dress with Knit Hem",
   "copyAr": "فستان قصير MANIKAN أسود، بحمالة رقبة شبك. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F5P42RD1_11.jpg",
-  "amazonTitle": "MANIKAN Women's Black Mesh Halter Neck Mini Dress with Knit Hem"
+  "amazonTitle": "MANIKAN Women's Black Mesh Halter Neck Mini Dress with Knit Hem",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FHHSN3J7",
@@ -2051,7 +2258,8 @@
   "titleEn": "Zee Z-Nooba Matte - Sandal-Unisex OLIVE EU 37",
   "copyAr": "صندل بلون زيتي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FHHSN3J7_11.jpg",
-  "amazonTitle": "Zee Z-Nooba Matte - Sandal-Unisex OLIVE EU 37"
+  "amazonTitle": "Zee Z-Nooba Matte - Sandal-Unisex OLIVE EU 37",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DGLP7TTT",
@@ -2061,7 +2269,8 @@
   "titleEn": "Zee SOLIDA - Sandal-Unisex NAVY SUEDE EU 38",
   "copyAr": "صندل Zee SOLIDA من الشامواه بلون كحلي، مقاس ٣٨. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DGLP7TTT_11.jpg",
-  "amazonTitle": "Zee SOLIDA - Sandal-Unisex NAVY SUEDE EU 38"
+  "amazonTitle": "Zee SOLIDA - Sandal-Unisex NAVY SUEDE EU 38",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DZ2V4S3W",
@@ -2071,7 +2280,8 @@
   "titleEn": "Sandal Flat Leather With Stripes SF-54 (Beige, 39)",
   "copyAr": "صندل جلد مسطح بخطوط، بلون بيج ومقاس ٣٩. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DZ2V4S3W_11.jpg",
-  "amazonTitle": "Sandal Flat Leather With Stripes SF-54 (Beige, 39)"
+  "amazonTitle": "Sandal Flat Leather With Stripes SF-54 (Beige, 39)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DVD2VR2P",
@@ -2081,7 +2291,8 @@
   "titleEn": "Calvin Klein women's slim crew-neck T-shirt with monogram logo",
   "copyAr": "تيشيرت نسائي من كالفن بقبة دائرية ضيقة وشعار مونو جرام مزين. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DVD2VR2P_11.jpg",
-  "amazonTitle": "تيشرت بقبة دائرية ضيقة وشعار مونو جرام مزين للنساء من كالفن كلاين"
+  "amazonTitle": "تيشرت بقبة دائرية ضيقة وشعار مونو جرام مزين للنساء من كالفن كلاين",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HM5CB4Z3",
@@ -2091,7 +2302,8 @@
   "titleEn": "AISEL women's glossy leather crossbody bag with top handle, 1739, clasp closure",
   "copyAr": "شنطة كروس نسائية من الجلد اللامع بمقبض علوي، موديل ايسل 1739. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HM5CB4Z3_11.jpg",
-  "amazonTitle": "شنطة كروس بمقبض علوي من الجلد اللامع للنساء من ايسل 1739 | اغلاق قلاب"
+  "amazonTitle": "شنطة كروس بمقبض علوي من الجلد اللامع للنساء من ايسل 1739 | اغلاق قلاب",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CSDR3TJ5",
@@ -2101,7 +2313,8 @@
   "titleEn": "Citizen Modern Dress Women's Eco-Drive Watch 29 mm",
   "copyAr": "ساعة من سيتيزن. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CSDR3TJ5_11.jpg",
-  "amazonTitle": "Citizen Modern Dress Women's Eco-Drive Watch 29 mm"
+  "amazonTitle": "Citizen Modern Dress Women's Eco-Drive Watch 29 mm",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CQRLLD1H",
@@ -2111,7 +2324,8 @@
   "titleEn": "Citizen Chronograph Quartz Black Dial Mens Watch AN3690-56E",
   "copyAr": "ساعة سوداء من سيتيزن. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CQRLLD1H_11.jpg",
-  "amazonTitle": "Citizen Chronograph Quartz Black Dial Mens Watch AN3690-56E"
+  "amazonTitle": "Citizen Chronograph Quartz Black Dial Mens Watch AN3690-56E",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B07QHGWTWG",
@@ -2121,7 +2335,8 @@
   "titleEn": "Casio ws-2000h-1av men's step tracker exercise accelerometer timer",
   "copyAr": "ساعة سوداء من كاسيو. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B07QHGWTWG_11.jpg",
-  "amazonTitle": "Casio ws-2000h-1av men's step tracker exercise accelerometer timer"
+  "amazonTitle": "Casio ws-2000h-1av men's step tracker exercise accelerometer timer",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0D4MP7M7B",
@@ -2131,7 +2346,8 @@
   "titleEn": "Zekiri square classic women's watch with Roman numerals",
   "copyAr": "ساعة نسائية كلاسيكية مربعة بأرقام رومانية، من زيكيري. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0D4MP7M7B_11.jpg",
-  "amazonTitle": "ساعة رسمية كاجوال كلاسيكية مربعة للنساء بأرقام رومانية من زيكيري"
+  "amazonTitle": "ساعة رسمية كاجوال كلاسيكية مربعة للنساء بأرقام رومانية من زيكيري",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F3SH34PT",
@@ -2141,7 +2357,8 @@
   "titleEn": "Dainty Gold Chain Necklace, Delicate Choker Style, 40 cm Length",
   "copyAr": "سلسلة ذهبية رفيعة بطول ٤٠ سم. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F3SH34PT_11.jpg",
-  "amazonTitle": "Dainty Gold Chain Necklace, Delicate Choker Style, 40 cm Length"
+  "amazonTitle": "Dainty Gold Chain Necklace, Delicate Choker Style, 40 cm Length",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F44C6QFD",
@@ -2151,7 +2368,8 @@
   "titleEn": "Leather block-heel sandal with buckle, W-13",
   "copyAr": "صندل من الجلد بكعب عريض وإبزيم، موديل W-13. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F44C6QFD_11.jpg",
-  "amazonTitle": "صندل بكعب عريض من الجلد مع إبزيم W-13"
+  "amazonTitle": "صندل بكعب عريض من الجلد مع إبزيم W-13",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DZHQT6HD",
@@ -2161,7 +2379,8 @@
   "titleEn": "Starter Women Liora Sneaker White, 36 EU",
   "copyAr": "سنيكرز نسائي من خط Starter Liora بلون أبيض، مقاس ٣٦. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DZHQT6HD_11.jpg",
-  "amazonTitle": "Starter Women Liora Sneaker White, 36 EU"
+  "amazonTitle": "Starter Women Liora Sneaker White, 36 EU",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DQKNJ58N",
@@ -2171,7 +2390,8 @@
   "titleEn": "MADYOS Women BOOT Black Stylish and modern and Hiking shoes, 40 EU",
   "copyAr": "بوت نسائي MADYOS أسود، مقاس ٤٠. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DQKNJ58N_11.jpg",
-  "amazonTitle": "MADYOS Women BOOT Black Stylish and modern and Hiking shoes, 40 EU"
+  "amazonTitle": "MADYOS Women BOOT Black Stylish and modern and Hiking shoes, 40 EU",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B091C8MGV1",
@@ -2181,7 +2401,8 @@
   "titleEn": "Jewel Ora Sterling Silver 925 Adjustable Ring Model PF2026",
   "copyAr": "خاتم فضي من جوهر أورا. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B091C8MGV1_11.jpg",
-  "amazonTitle": "Jewel Ora Sterling Silver 925 Adjustable Ring Model PF2026"
+  "amazonTitle": "Jewel Ora Sterling Silver 925 Adjustable Ring Model PF2026",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B091C26X7Y",
@@ -2191,7 +2412,8 @@
   "titleEn": "JewelOra Sterling Silver 925 Cubic Zirconia 8 USA Ring Model YO-40055D",
   "copyAr": "خاتم فضة ٩٢٥ من JewelOra بحجر كريستال، بلون فضي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B091C26X7Y_11.jpg",
-  "amazonTitle": "JewelOra Sterling Silver 925 Cubic Zirconia 8 USA Ring Model YO-40055D"
+  "amazonTitle": "JewelOra Sterling Silver 925 Cubic Zirconia 8 USA Ring Model YO-40055D",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HBNZDPM3",
@@ -2201,7 +2423,8 @@
   "titleEn": "Oraimo OSW-8004N Smart Watch, 2.01\" Display, BT Calling, IP68 - Black",
   "copyAr": "ساعة Oraimo OSW-8004N الذكية بلون أسود. المواصفات والمقاس على صفحة أمازون.",
   "image": "assets/scenes/B0HBNZDPM3_11.jpg",
-  "amazonTitle": "Oraimo OSW-8004N Smart Watch, 2.01\" Display, BT Calling, IP68 - Black"
+  "amazonTitle": "Oraimo OSW-8004N Smart Watch, 2.01\" Display, BT Calling, IP68 - Black",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F817P9TF",
@@ -2211,7 +2434,8 @@
   "titleEn": "A luxurious multifunctional fold Wallet for Women,1 Zipper Large",
   "copyAr": "محفظة نسائية سوداء قابلة للطي بعدة جيوب. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F817P9TF_11.jpg",
-  "amazonTitle": "A luxurious multifunctional fold Wallet for Women,1 Zipper Large"
+  "amazonTitle": "A luxurious multifunctional fold Wallet for Women,1 Zipper Large",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DPX3C81Q",
@@ -2221,7 +2445,8 @@
   "titleEn": "The PACK | amazingEGP | Compact and stylish wallet made of premium PU",
   "copyAr": "محفظة جلد مدمجة من The PACK بلون وردي. الحجم والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DPX3C81Q_11.jpg",
-  "amazonTitle": "The PACK | amazingEGP | Compact and stylish wallet made of premium PU"
+  "amazonTitle": "The PACK | amazingEGP | Compact and stylish wallet made of premium PU",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FK7ZGYSK",
@@ -2231,7 +2456,8 @@
   "titleEn": "Perfect TM-102-73 Cotton Half Sleeve T-Shirt L Yellow",
   "copyAr": "تيشيرت قطن نص كم من خط Perfect بلون أصفر، مقاس L. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FK7ZGYSK_11.jpg",
-  "amazonTitle": "Perfect TM-102-73 Cotton Half Sleeve T-Shirt L Yellow"
+  "amazonTitle": "Perfect TM-102-73 Cotton Half Sleeve T-Shirt L Yellow",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FR3XH3JM",
@@ -2241,7 +2467,8 @@
   "titleEn": "Trendyol women's sweater (pack of 1)",
   "copyAr": "بلوفر نسائي من ترينديول. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FR3XH3JM_11.jpg",
-  "amazonTitle": "بلوفر للنساء من ترينديول (عبوة من قطعة واحدة)"
+  "amazonTitle": "بلوفر للنساء من ترينديول (عبوة من قطعة واحدة)",
+  "status": "غير متاح"
  },
  {
   "asin": "B0DK7TPLPK",
@@ -2251,7 +2478,8 @@
   "titleEn": "NYX Professional Makeup Lip IV Hydrating Gloss Stain, Lip Gloss, Up",
   "copyAr": "ليب جلوس NYX Lip IV بلون أحمر. التفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DK7TPLPK_11.jpg",
-  "amazonTitle": "NYX Professional Makeup Lip IV Hydrating Gloss Stain, Lip Gloss, Up"
+  "amazonTitle": "NYX Professional Makeup Lip IV Hydrating Gloss Stain, Lip Gloss, Up",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FBMDT4R1",
@@ -2261,7 +2489,8 @@
   "titleEn": "White summer dress with puff sleeves and a smocked bodice",
   "copyAr": "فستان أبيض صيفي بأكمام منفوخة وصدرية بكسرات. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FBMDT4R1_11.jpg",
-  "amazonTitle": "فستان حريمى منى درس حريمي مني دريس انيق لاطلاله صيفيه جذابه عصريه"
+  "amazonTitle": "فستان حريمى منى درس حريمي مني دريس انيق لاطلاله صيفيه جذابه عصريه",
+  "status": "جاهز"
  },
  {
   "asin": "B0DB5YGQ9N",
@@ -2271,7 +2500,8 @@
   "titleEn": "adidas women's modern mesh jersey T-shirt for everyday wear",
   "copyAr": "تيشيرت شبكي من الجيرسيه للنساء من أديداس، حديث ومخصص للارتداء العادي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DB5YGQ9N_11.jpg",
-  "amazonTitle": "تيشيرت شبكي من الجيرسيه حديث للارتداء العادي للنساء من اديداس"
+  "amazonTitle": "تيشيرت شبكي من الجيرسيه حديث للارتداء العادي للنساء من اديداس",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HC87D9P3",
@@ -2281,7 +2511,8 @@
   "titleEn": "Women's handbag with shoulder strap",
   "copyAr": "شنطة يد للنساء بحزام للكتف. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HC87D9P3_11.jpg",
-  "amazonTitle": "شنطة يد بحزام للكتف للنساء"
+  "amazonTitle": "شنطة يد بحزام للكتف للنساء",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CW1Y1W4X",
@@ -2291,7 +2522,8 @@
   "titleEn": "Casio Analog-Digital Resin Band Watch MWQ-100-2AVDF",
   "copyAr": "ساعة من كاسيو. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0CW1Y1W4X_11.jpg",
-  "amazonTitle": "Casio Analog-Digital Resin Band Watch MWQ-100-2AVDF"
+  "amazonTitle": "Casio Analog-Digital Resin Band Watch MWQ-100-2AVDF",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DHY4RK8X",
@@ -2301,7 +2533,8 @@
   "titleEn": "Citizen women's watch EL3102-50D, gold dial, bracelet strap",
   "copyAr": "ساعة سيتيزن نسائية موديل EL3102-50D، تناظري بمينا ذهبي بسوار. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DHY4RK8X_11.jpg",
-  "amazonTitle": "سيتيزين ساعة نسائية موديل: EL3102-50D تناظري بمينا ذهب بسوار"
+  "amazonTitle": "سيتيزين ساعة نسائية موديل: EL3102-50D تناظري بمينا ذهب بسوار",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B08SWNY2BZ",
@@ -2311,7 +2544,8 @@
   "titleEn": "Calvin Klein women's Gail heeled formal shoe",
   "copyAr": "حذاء رسمي بكعب للنساء من كالفن كلاين، من خط جايل. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B08SWNY2BZ_11.jpg",
-  "amazonTitle": "حذاء رسمي بكعب جايل للنساء من كالفن كلاين"
+  "amazonTitle": "حذاء رسمي بكعب جايل للنساء من كالفن كلاين",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0H6K3WZMN",
@@ -2321,7 +2555,8 @@
   "titleEn": "Oraimo Watch 6 Lite HD Calling Smart Watch OSW-809 - AETHER BLACK",
   "copyAr": "ساعة Oraimo Watch 6 Lite الذكية بلون أسود. المواصفات والمقاس على صفحة أمازون.",
   "image": "assets/scenes/B0H6K3WZMN_11.jpg",
-  "amazonTitle": "Oraimo Watch 6 Lite HD Calling Smart Watch OSW-809 - AETHER BLACK"
+  "amazonTitle": "Oraimo Watch 6 Lite HD Calling Smart Watch OSW-809 - AETHER BLACK",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HQ446K18",
@@ -2331,7 +2566,8 @@
   "titleEn": "LC WAIKIKI Woman -Lr8 Double Breasted Collared Floral Mini Dress S",
   "copyAr": "فستان قصير من إل سي وايكيكي بطبعة ورد. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HQ446K18_11.jpg",
-  "amazonTitle": "LC WAIKIKI Woman -Lr8 Double Breasted Collared Floral Mini Dress S"
+  "amazonTitle": "LC WAIKIKI Woman -Lr8 Double Breasted Collared Floral Mini Dress S",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CCP3THP9",
@@ -2341,7 +2577,8 @@
   "titleEn": "Citizen Automatic Watch NY0120-01ZE",
   "copyAr": "من سيتيزن: ساعة. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CCP3THP9_11.jpg",
-  "amazonTitle": "Citizen Automatic Watch NY0120-01ZE"
+  "amazonTitle": "Citizen Automatic Watch NY0120-01ZE",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B007BOKAH6",
@@ -2351,7 +2588,8 @@
   "titleEn": "IOION L-RED07-III Casual Watch For Unisex Digital Silicone - Red",
   "copyAr": "ساعة IOION رقمية بسوار سيليكون وبلون أحمر. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B007BOKAH6_11.jpg",
-  "amazonTitle": "IOION L-RED07-III Casual Watch For Unisex Digital Silicone - Red"
+  "amazonTitle": "IOION L-RED07-III Casual Watch For Unisex Digital Silicone - Red",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DFZPR9Z4",
@@ -2361,7 +2599,8 @@
   "titleEn": "Redmi Watch 5 Active Smartwatch, 2.0 Inch LCD Display, 18 Day",
   "copyAr": "ساعة سوداء من ريدمي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DFZPR9Z4_11.jpg",
-  "amazonTitle": "ساعة — أسود من ريدمي"
+  "amazonTitle": "ساعة — أسود من ريدمي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DHX6ZZ8L",
@@ -2371,7 +2610,8 @@
   "titleEn": "adidas Women's Duramo Sl 2 Running Shoes, EU, Wonder Quartz Zero",
   "copyAr": "حذاء من أديداس. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DHX6ZZ8L_11.jpg",
-  "amazonTitle": "حذاء من أديداس"
+  "amazonTitle": "حذاء من أديداس",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DHX9XVMH",
@@ -2381,7 +2621,8 @@
   "titleEn": "adidas Women's Duramo Rc2 Running Shoes, Core Black Cloud White Halo",
   "copyAr": "حذاء أسود من أديداس. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DHX9XVMH_11.jpg",
-  "amazonTitle": "حذاء — أسود من أديداس"
+  "amazonTitle": "حذاء — أسود من أديداس",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0B853W4GM",
@@ -2391,7 +2632,8 @@
   "titleEn": "Mesery Women's Cotton Stretch Plain Tank Top - White (4XL)",
   "copyAr": "توب قطن من Mesery بقصة ضيقة وبلون أبيض، مقاس 4XL. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0B853W4GM_11.jpg",
-  "amazonTitle": "توب قطن Mesery ضيق — أبيض (4XL)"
+  "amazonTitle": "توب قطن Mesery ضيق — أبيض (4XL)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F8QW288D",
@@ -2401,7 +2643,8 @@
   "titleEn": "LC WAIKIKI Shirt Tunic -Gd0-1 M Beige",
   "copyAr": "تونيك بيج من إل سي وايكيكي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0F8QW288D_11.jpg",
-  "amazonTitle": "تونيك — بيج من إل سي وايكيكي"
+  "amazonTitle": "تونيك — بيج من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FM8JRSZ1",
@@ -2411,7 +2654,8 @@
   "titleEn": "Women's Chiffon Hijab Scarf 175 x 75 cm Lightweight Crepe Wrap Soft",
   "copyAr": "كوفية شيفون للطرح بلون أزرق، مقاس ١٧٥×٧٥ سم. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FM8JRSZ1_11.jpg",
-  "amazonTitle": "كوفية شيفون للطرح ١٧٥×٧٥ سم — أزرق"
+  "amazonTitle": "كوفية شيفون للطرح ١٧٥×٧٥ سم — أزرق",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FM8M6812",
@@ -2421,7 +2665,8 @@
   "titleEn": "Women's Chiffon Hijab Scarf 175 x 75 cm Lightweight Crepe Wrap Soft",
   "copyAr": "كوفية شيفون للطرح بلون أحمر، مقاس ١٧٥×٧٥ سم. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FM8M6812_11.jpg",
-  "amazonTitle": "كوفية شيفون للطرح ١٧٥×٧٥ سم — أحمر"
+  "amazonTitle": "كوفية شيفون للطرح ١٧٥×٧٥ سم — أحمر",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FPBTDDWR",
@@ -2431,7 +2676,8 @@
   "titleEn": "Pure Chiffon Veil for Hijab 180cm*75cm - White (Avoit, 75 * 190)",
   "copyAr": "حجاب شيفون أبيض بمقاس ١٨٠×٧٥ سم. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FPBTDDWR_11.jpg",
-  "amazonTitle": "حجاب شيفون ١٨٠×٧٥ سم — أبيض"
+  "amazonTitle": "حجاب شيفون ١٨٠×٧٥ سم — أبيض",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DSJTCLDD",
@@ -2441,7 +2687,8 @@
   "titleEn": "Puma women's Velocity woven windproof run jacket (pack of 1)",
   "copyAr": "جاكيت رن فيلوسيتي منسوج للنساء من بوما، واقي من الرياح. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DSJTCLDD_11.jpg",
-  "amazonTitle": "جاكيت رن فيلوسيتي واقي من الرياح منسوج للنساء من بوما، (عبوة"
+  "amazonTitle": "جاكيت رن فيلوسيتي واقي من الرياح منسوج للنساء من بوما، (عبوة",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GX6W22V7",
@@ -2451,7 +2698,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Flower Pattern Girl Dress, 3-4 Years - Pink",
   "copyAr": "فستان أطفال وردي برقبة دائرية من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GX6W22V7_11.jpg",
-  "amazonTitle": "فستان رقبة دائرية — وردي من إل سي وايكيكي"
+  "amazonTitle": "فستان رقبة دائرية — وردي من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTMVHMD",
@@ -2461,7 +2709,8 @@
   "titleEn": "LC WAIKIKI Printed Boys' T-Shirt And Shorts Set 6-7 Years Yellow",
   "copyAr": "شورت أطفال مطبوع بلون أصفر من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTMVHMD_11.jpg",
-  "amazonTitle": "شورت مطبوع — أصفر من إل سي وايكيكي"
+  "amazonTitle": "شورت مطبوع — أصفر من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HLZMMCVC",
@@ -2471,7 +2720,8 @@
   "titleEn": "Junior Junior Boys Printed T-Shirt and Pants Set, Lion King Design,",
   "copyAr": "طقم ولادي من تيشيرت وشورت بطبعة Lion King، بلون أبيض. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HLZMMCVC_11.jpg",
-  "amazonTitle": "طقم تيشيرت وشورت ولادي مطبوع Lion King — أبيض"
+  "amazonTitle": "طقم تيشيرت وشورت ولادي مطبوع Lion King — أبيض",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DT5PV1QM",
@@ -2481,7 +2731,8 @@
   "titleEn": "Koton Boys Cargo Pants BEIGE (057) size 7/8 Years",
   "copyAr": "بنطلون أطفال بيج من كوتون. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DT5PV1QM_11.jpg",
-  "amazonTitle": "بنطلون — بيج من كوتون"
+  "amazonTitle": "بنطلون — بيج من كوتون",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0G1MJ2FRK",
@@ -2491,7 +2742,8 @@
   "titleEn": "Albadi Jeans Boy's Wide Leg Velvet Pants (Camel, 6 Yrs)",
   "copyAr": "بنطلون قطيفة واسع ولادي بلون جملي، مقاس ٦ سنين. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0G1MJ2FRK_11.jpg",
-  "amazonTitle": "بنطلون قطيفة واسع ولادي — جملي (٦ سنين)"
+  "amazonTitle": "بنطلون قطيفة واسع ولادي — جملي (٦ سنين)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FVG6FRYL",
@@ -2501,7 +2753,8 @@
   "titleEn": "Access Jeans Pants For Boys-Blue-10-11Years",
   "copyAr": "بنطلون جينز ولادي من خط Access بلون أزرق، مقاس ١٠–١١ سنة. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FVG6FRYL_11.jpg",
-  "amazonTitle": "بنطلون جينز ولادي Access — أزرق (١٠–١١ سنة)"
+  "amazonTitle": "بنطلون جينز ولادي Access — أزرق (١٠–١١ سنة)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FQPCQ8P9",
@@ -2511,7 +2764,8 @@
   "titleEn": "Kids Cargo Pants with Elastic Waist (Grey, 3 Years)",
   "copyAr": "بنطلون كارجو أطفال رمادي بوسط مطاطي، مقاس ٣ سنين. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FQPCQ8P9_11.jpg",
-  "amazonTitle": "بنطلون كارجو أطفال بوسط مطاطي — رمادي (٣ سنين)"
+  "amazonTitle": "بنطلون كارجو أطفال بوسط مطاطي — رمادي (٣ سنين)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTKVD6W",
@@ -2521,7 +2775,8 @@
   "titleEn": "LC WAIKIKI Hooded Girls' Jacket 4-5 Years Coral",
   "copyAr": "جاكيت أطفال من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTKVD6W_11.jpg",
-  "amazonTitle": "جاكيت من إل سي وايكيكي"
+  "amazonTitle": "جاكيت من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKSY7KWM",
@@ -2531,7 +2786,8 @@
   "titleEn": "LC WAIKIKI Girls' Shirt Jacket 11-12 Years Navy",
   "copyAr": "جاكيت أطفال كحلي من إل سي وايكيكي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HKSY7KWM_11.jpg",
-  "amazonTitle": "جاكيت — كحلي من إل سي وايكيكي"
+  "amazonTitle": "جاكيت — كحلي من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DTF8VVC3",
@@ -2541,7 +2797,8 @@
   "titleEn": "Koton Boys Oversize Hoodie (930) size 9/10 Years",
   "copyAr": "هودي أطفال من كوتون. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DTF8VVC3_11.jpg",
-  "amazonTitle": "هودي من كوتون"
+  "amazonTitle": "هودي من كوتون",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0G1Z8QZZT",
@@ -2551,7 +2808,8 @@
   "titleEn": "Peace republic Boys' sweatshirt with front and back print size 2",
   "copyAr": "سويت شيرت ولادي من Peace republic بطبعة على الأمام والخلف، بلون برتقالي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0G1Z8QZZT_11.jpg",
-  "amazonTitle": "سويت شيرت ولادي Peace republic بطبعة أمامية وخلفية — برتقالي"
+  "amazonTitle": "سويت شيرت ولادي Peace republic بطبعة أمامية وخلفية — برتقالي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0G1Z68DWZ",
@@ -2561,7 +2819,8 @@
   "titleEn": "Peace republic Boys' sweatshirt with front and back print size 12",
   "copyAr": "سويت شيرت ولادي أسود من Peace republic بطبعة أمامية وخلفية. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0G1Z68DWZ_11.jpg",
-  "amazonTitle": "سويت شيرت ولادي Peace republic بطبعة أمامية وخلفية — أسود"
+  "amazonTitle": "سويت شيرت ولادي Peace republic بطبعة أمامية وخلفية — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GRZNFG5M",
@@ -2571,7 +2830,8 @@
   "titleEn": "Children's salmon-colored hoodie, comfortable against the skin (Minty",
   "copyAr": "هودي أطفال قطني أخضر بغطاء رأس. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GRZNFG5M_11.jpg",
-  "amazonTitle": "هودي أطفال قطني بغطاء رأس — أخضر"
+  "amazonTitle": "هودي أطفال قطني بغطاء رأس — أخضر",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FTB3ZC2Q",
@@ -2581,7 +2841,8 @@
   "titleEn": "LC WAIKIKI Baby Boy Tracksuits - 1-3 Months - Indigo",
   "copyAr": "بيبي من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FTB3ZC2Q_11.jpg",
-  "amazonTitle": "بيبي من إل سي وايكيكي"
+  "amazonTitle": "بيبي من إل سي وايكيكي",
+  "status": "غير متاح"
  },
  {
   "asin": "B0GCXNK56V",
@@ -2591,7 +2852,8 @@
   "titleEn": "BABY Winter Velvet Jumbsuits - 1433 (Beige, 0-3 Months)",
   "copyAr": "أفرول بيبي قطيفة شتوي بلون بيج، مقاس ٠–٣ شهور. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GCXNK56V_11.jpg",
-  "amazonTitle": "بيبي أفرول قطيفة شتوي — بيج (٠–٣ شهور)"
+  "amazonTitle": "بيبي أفرول قطيفة شتوي — بيج (٠–٣ شهور)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GCXWB1FC",
@@ -2601,7 +2863,8 @@
   "titleEn": "BABY Winter Velvet Jumbsuits - 510 (Brown, 3-6 Months)",
   "copyAr": "أفرول بيبي قطيفة شتوي بلون بني، مقاس ٣–٦ شهور. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GCXWB1FC_11.jpg",
-  "amazonTitle": "بيبي أفرول قطيفة شتوي — بني (٣–٦ شهور)"
+  "amazonTitle": "بيبي أفرول قطيفة شتوي — بني (٣–٦ شهور)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DTGFXQW4",
@@ -2611,7 +2874,8 @@
   "titleEn": "Judy Kids Wear Pajamas Boys 2 Pieces 8 Years Red 114",
   "copyAr": "بيجامة ولادي من خط Judy من قطعتين، بلون أحمر ومقاس ٨ سنين. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DTGFXQW4_11.jpg",
-  "amazonTitle": "بيجامة ولادي Judy قطعتين — أحمر (٨ سنين)"
+  "amazonTitle": "بيجامة ولادي Judy قطعتين — أحمر (٨ سنين)",
+  "status": "غير متاح"
  },
  {
   "asin": "B0HKTD94T9",
@@ -2621,7 +2885,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Printed Boys' Pyjamas Set 2-3 Years Ecru",
   "copyAr": "بيجاما أطفال مطبوعة برقبة دائرية من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTD94T9_11.jpg",
-  "amazonTitle": "بيجاما مطبوع رقبة دائرية من إل سي وايكيكي"
+  "amazonTitle": "بيجاما مطبوع رقبة دائرية من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTQ75MX",
@@ -2631,7 +2896,8 @@
   "titleEn": "LC WAIKIKI Printed Crew Neck Boys' Pyjamas Set 8-9 Years Blue",
   "copyAr": "بيجاما أطفال مطبوعة زرقاء برقبة دائرية من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTQ75MX_11.jpg",
-  "amazonTitle": "بيجاما مطبوع رقبة دائرية — أزرق من إل سي وايكيكي"
+  "amazonTitle": "بيجاما مطبوع رقبة دائرية — أزرق من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HKTLF2QZ",
@@ -2641,7 +2907,8 @@
   "titleEn": "LC WAIKIKI Crew Neck Printed Boys' Pyjamas Set 7-8 Years Navy",
   "copyAr": "بيجاما أطفال مطبوعة كحلية برقبة دائرية من إل سي وايكيكي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTLF2QZ_11.jpg",
-  "amazonTitle": "بيجاما مطبوع رقبة دائرية — كحلي من إل سي وايكيكي"
+  "amazonTitle": "بيجاما مطبوع رقبة دائرية — كحلي من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F1DNLRMS",
@@ -2651,7 +2918,8 @@
   "titleEn": "immatgar pharaonic Egyptian Nile key and eye of Horus necklace",
   "copyAr": "سلسلة فرعونية من immatgar بدلاية مفتاح النيل وعين حورس، بلون أحمر. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F1DNLRMS_11.jpg",
-  "amazonTitle": "سلسلة فرعونية immatgar مفتاح النيل وعين حورس — أحمر"
+  "amazonTitle": "سلسلة فرعونية immatgar مفتاح النيل وعين حورس — أحمر",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BV32VGQ6",
@@ -2661,7 +2929,8 @@
   "titleEn": "Andora Self Patterned Leather Belt -135",
   "copyAr": "حزام من الجلد من أندورا. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BV32VGQ6_11.jpg",
-  "amazonTitle": "حزام جلد من أندورا"
+  "amazonTitle": "حزام جلد من أندورا",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0C5DH32FL",
@@ -2671,7 +2940,8 @@
   "titleEn": "AMAZING EGP Classic Style Sunglasses Round Black Cool Metal Spring",
   "copyAr": "نظارة شمس دائرية من AMAZING EGP بلون أسود. المقاس والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0C5DH32FL_11.jpg",
-  "amazonTitle": "نظارة شمس دائرية AMAZING EGP — أسود"
+  "amazonTitle": "نظارة شمس دائرية AMAZING EGP — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F6JZWYXP",
@@ -2681,7 +2951,8 @@
   "titleEn": "Classic Black Brown Sunglasses - Dark Lens Rectangular - UV Protection",
   "copyAr": "نظارة شمس مستطيلة بعدسات داكنة وبلون أسود. المقاس على صفحة أمازون.",
   "image": "assets/scenes/B0F6JZWYXP_11.jpg",
-  "amazonTitle": "نظارة شمس مستطيلة بعدسات داكنة — أسود"
+  "amazonTitle": "نظارة شمس مستطيلة بعدسات داكنة — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FJ4QZCFB",
@@ -2691,7 +2962,8 @@
   "titleEn": "FURTALK Winter Warm Beanie Knit Hat Touchscreen Gloves Scarf Set Soft",
   "copyAr": "طقم شتوي FURTALK من طاقية وسكارف وقفازات. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FJ4QZCFB_11.jpg",
-  "amazonTitle": "طقم شتوي FURTALK طاقية وسكارف وقفازات"
+  "amazonTitle": "طقم شتوي FURTALK طاقية وسكارف وقفازات",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0B8J17NSX",
@@ -2701,7 +2973,8 @@
   "titleEn": "Handepo 6 Pcs Winter Hat Scarf Gloves Set for Women Men, Black, Navy",
   "copyAr": "طقم شتوي Handepo من ٦ قطع: طاقية وسكارف وقفازات، بلون أسود. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0B8J17NSX_11.jpg",
-  "amazonTitle": "طقم شتوي Handepo ٦ قطع (طاقية وسكارف وقفازات) — أسود"
+  "amazonTitle": "طقم شتوي Handepo ٦ قطع (طاقية وسكارف وقفازات) — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B073W882M9",
@@ -2711,7 +2984,8 @@
   "titleEn": "Loritta 2-Pieces Winter Warm Thick Knit Hat Scarf Set, Hat Scarf",
   "copyAr": "طقم صوف دافئ من Loritta: قبعة ووشاح وقفازات شاشة تاتش. المقاسات والألوان والخامة معروضة على أمازون.",
   "image": "assets/scenes/B073W882M9_11.jpg",
-  "amazonTitle": "طقم طاقية وسكارف صوف Loritta — أسود"
+  "amazonTitle": "طقم طاقية وسكارف صوف Loritta — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BZ7K3PS7",
@@ -2721,7 +2995,8 @@
   "titleEn": "Kastwave Unisex-adult 3pcs Winter Beanie Hat Scarf Gloves Set, Black,",
   "copyAr": "طقم Kastwave من ٣ قطع (طاقية وسكارف وقفازات) بلون أسود. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BZ7K3PS7_11.jpg",
-  "amazonTitle": "طقم Kastwave ٣ قطع (طاقية وسكارف وقفازات) — أسود"
+  "amazonTitle": "طقم Kastwave ٣ قطع (طاقية وسكارف وقفازات) — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BNJCBWWR",
@@ -2731,7 +3006,8 @@
   "titleEn": "Mens 99% Cotton Maestro Socks 1 Maestro Cotton Socks 99",
   "copyAr": "شراب قطن رجالي من مايسترو. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BNJCBWWR_11.jpg",
-  "amazonTitle": "شراب قطن رجالي مايسترو"
+  "amazonTitle": "شراب قطن رجالي مايسترو",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BN4D3GM2",
@@ -2741,7 +3017,8 @@
   "titleEn": "Maestro men's socks, light blue, 205",
   "copyAr": "شراب رجالي من مايسترو بلون أزرق فاتح. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BN4D3GM2_11.jpg",
-  "amazonTitle": "شراب رجالي مايسترو — أزرق فاتح"
+  "amazonTitle": "شراب رجالي مايسترو — أزرق فاتح",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BN45N96K",
@@ -2751,7 +3028,8 @@
   "titleEn": "Maestro men's tennis socks, navy, 123",
   "copyAr": "شراب رجالي رياضي من مايسترو بلون كحلي. المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0BN45N96K_11.jpg",
-  "amazonTitle": "شراب رجالي مايسترو رياضي — كحلي"
+  "amazonTitle": "شراب رجالي مايسترو رياضي — كحلي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FVS247GT",
@@ -2761,7 +3039,8 @@
   "titleEn": "adidas Unisex-Adults CREW SOCKS 3 PAIR PACK CREW SOCKS (pack of 1)",
   "copyAr": "شراب من أديداس. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FVS247GT_11.jpg",
-  "amazonTitle": "شراب من أديداس"
+  "amazonTitle": "شراب من أديداس",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FJ7QJBSZ",
@@ -2771,7 +3050,8 @@
   "titleEn": "Men's Leather Classic Casual Slip On Lightweight Leather Shoes -",
   "copyAr": "حذاء جلد رجالي بلون بني، سهل اللبس. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FJ7QJBSZ_11.jpg",
-  "amazonTitle": "حذاء جلد رجالي سهل اللبس — بني"
+  "amazonTitle": "حذاء جلد رجالي سهل اللبس — بني",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GJ5M7DP4",
@@ -2781,7 +3061,8 @@
   "titleEn": "Mens Smart Wallet Card Holder for AirTag - Leather Secure Holder for",
   "copyAr": "محفظة كروت رجالي من الجلد بحلقة AirTag، بلون أسود. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GJ5M7DP4_11.jpg",
-  "amazonTitle": "محفظة كروت رجالي جلد بحلقة AirTag — أسود"
+  "amazonTitle": "محفظة كروت رجالي جلد بحلقة AirTag — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B09VCP3J5Q",
@@ -2791,7 +3072,8 @@
   "titleEn": "Men's Jacket (Black, M)",
   "copyAr": "جاكيت رجالي أسود، مقاس M. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B09VCP3J5Q_11.jpg",
-  "amazonTitle": "جاكيت رجالي — أسود (M)"
+  "amazonTitle": "جاكيت رجالي — أسود (M)",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BGSK91PJ",
@@ -2801,7 +3083,8 @@
   "titleEn": "CAESAR Mens Chamois Jacket With Zipper And Inner Lining, Color",
   "copyAr": "جاكيت من قيصر. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BGSK91PJ_11.jpg",
-  "amazonTitle": "جاكيت من قيصر"
+  "amazonTitle": "جاكيت من قيصر",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GCJKHK2D",
@@ -2811,7 +3094,8 @@
   "titleEn": "Andora Pump Self Patterened Long Sleeves Jacket-Beige-XL",
   "copyAr": "جاكيت بيج من أندورا بأكمام طويلة. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GCJKHK2D_11.jpg",
-  "amazonTitle": "جاكيت بأكمام طويلة — بيج من أندورا"
+  "amazonTitle": "جاكيت بأكمام طويلة — بيج من أندورا",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BJB8PDRK",
@@ -2821,7 +3105,8 @@
   "titleEn": "Women's knitted caged bodycon dress, size 6, black",
   "copyAr": "فستان بيبي محبوك بتصميم قفص سلينكي، أسود ومقاس ٦، للنساء. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BJB8PDRK_11.jpg",
-  "amazonTitle": "بيبي فستان محبوك بتصميم قفص سلينكي مقاس 6 لون اسود، للنساء"
+  "amazonTitle": "بيبي فستان محبوك بتصميم قفص سلينكي مقاس 6 لون اسود، للنساء",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DJFDP86R",
@@ -2831,7 +3116,8 @@
   "titleEn": "adidas women's basic boxy training T-shirt",
   "copyAr": "تيشيرت تدريب أساسي للنساء بقصة مربعة، مناسب للتمارين الرياضية. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DJFDP86R_11.jpg",
-  "amazonTitle": "تيشرت تدريب أساسي بقصة مربعة للنساء مناسب للتمارين الرياضية"
+  "amazonTitle": "تيشرت تدريب أساسي بقصة مربعة للنساء مناسب للتمارين الرياضية",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HT4T1X53",
@@ -2841,7 +3127,8 @@
   "titleEn": "Forteen women's handbag with gold clasp and embossed pattern",
   "copyAr": "شنطة يد فورتين منقوشة بمشبك ذهبي للنساء. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HT4T1X53_11.jpg",
-  "amazonTitle": "فورتين شنطة يد منقوشة بمشبك ذهبي للنساء"
+  "amazonTitle": "فورتين شنطة يد منقوشة بمشبك ذهبي للنساء",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B00HFPIIOI",
@@ -2851,7 +3138,8 @@
   "titleEn": "Casio F91W-1 Mens Classic Chronograph Alarm LCD Digital Watch, Black,",
   "copyAr": "ساعة سوداء من كاسيو. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B00HFPIIOI_11.jpg",
-  "amazonTitle": "ساعة — أسود من كاسيو"
+  "amazonTitle": "ساعة — أسود من كاسيو",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0BZZG29FX",
@@ -2861,7 +3149,8 @@
   "titleEn": "Casio G-Shock women's digital watch, bronze metal dial, resin strap",
   "copyAr": "ساعة كاسيو جي-شوك رقمية بمينا برونزي معدني وسوار من الراتنج. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BZZG29FX_11.jpg",
-  "amazonTitle": ". كاسيو ساعة جي-شوك رقمية بمينا برونزي معدني وسوار من الراتنج"
+  "amazonTitle": ". كاسيو ساعة جي-شوك رقمية بمينا برونزي معدني وسوار من الراتنج",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DSV5YTC6",
@@ -2871,7 +3160,8 @@
   "titleEn": "Mr. Joe women's high-heel shoe, 3965070137-P",
   "copyAr": "حذاء بكعب عالي من مستر جو، موديل 3965070137-P. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DSV5YTC6_11.jpg",
-  "amazonTitle": "حذاء بكعب عالي من مستر جو، 3965070137-P"
+  "amazonTitle": "حذاء بكعب عالي من مستر جو، 3965070137-P",
+  "status": "غير متاح"
  },
  {
   "asin": "B0H4HK13KP",
@@ -2881,7 +3171,8 @@
   "titleEn": "Fashion Instinct Sling Bag – Lightweight, Multifunctional Chest",
   "copyAr": "شنطة كروس خفيفة من Fashion Instinct بلون أسود. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0H4HK13KP_11.jpg",
-  "amazonTitle": "شنطة كروس Fashion Instinct خفيفة — أسود"
+  "amazonTitle": "شنطة كروس Fashion Instinct خفيفة — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CZ11Z9WY",
@@ -2891,7 +3182,8 @@
   "titleEn": "adidas Ultimashow 2.0 Women Shoes, FTWWHT/FTWWHT/GRETWO, 38 2/3 EU",
   "copyAr": "حذاء من أديداس. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0CZ11Z9WY_11.jpg",
-  "amazonTitle": "حذاء من أديداس"
+  "amazonTitle": "حذاء من أديداس",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0G543542S",
@@ -2901,7 +3193,8 @@
   "titleEn": "LC WAIKIKI -R9J-1 Basic Baby Girls Snap-Button Bodysuit 2 Pack 12-18",
   "copyAr": "بيبي من إل سي وايكيكي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0G543542S_11.jpg",
-  "amazonTitle": "بيبي من إل سي وايكيكي"
+  "amazonTitle": "بيبي من إل سي وايكيكي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CR8PD6H7",
@@ -2911,7 +3204,8 @@
   "titleEn": "immatgar pharaonic Egyptian Nefertiti Head with Colors necklace",
   "copyAr": "سلسلة ذهبية. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CR8PD6H7_11.jpg",
-  "amazonTitle": "سلسلة — ذهبي"
+  "amazonTitle": "سلسلة — ذهبي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DDQ1RZ55",
@@ -2921,7 +3215,8 @@
   "titleEn": "Genuine (1015) Leather Belts For Men - Mens Belt For Suits, Jeans,",
   "copyAr": "حزام من الجلد بلون بني. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0DDQ1RZ55_11.jpg",
-  "amazonTitle": "حزام جلد — بني"
+  "amazonTitle": "حزام جلد — بني",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0GQVNRNM7",
@@ -2931,7 +3226,8 @@
   "titleEn": "Sunglasses,Black,Violet Gradient Lens",
   "copyAr": "نظارة شمس سوداء. المقاس على صفحة أمازون.",
   "image": "assets/scenes/B0GQVNRNM7_11.jpg",
-  "amazonTitle": "نظارة شمس — أسود"
+  "amazonTitle": "نظارة شمس — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0DMF39Q72",
@@ -2941,7 +3237,8 @@
   "titleEn": "3 in1 Winter Hat Scarf Gloves Set, Warm Knitted Hat Touchscreen Glove",
   "copyAr": "طقم شتوي 3 في 1: قبعة ووشاح وقفازات محبوكة. المقاسات والألوان والخامة معروضة على أمازون.",
   "image": "assets/scenes/B0DMF39Q72_11.jpg",
-  "amazonTitle": "كوفية محبوك — أسود"
+  "amazonTitle": "كوفية محبوك — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0923MQHCK",
@@ -2951,7 +3248,8 @@
   "titleEn": "Cottonil Set Of 3 Half Towel Ankle Socks - For Men",
   "copyAr": "شراب قطن. المقاسات والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0923MQHCK_11.jpg",
-  "amazonTitle": "شراب قطن"
+  "amazonTitle": "شراب قطن",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F4P99G7R",
@@ -2961,7 +3259,8 @@
   "titleEn": "Men's Casual Shoes - Premium Materials - Photo Matching - Very",
   "copyAr": "حذاء أسود. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F4P99G7R_11.jpg",
-  "amazonTitle": "حذاء — أسود"
+  "amazonTitle": "حذاء — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B077SMDM9S",
@@ -2971,7 +3270,8 @@
   "titleEn": "L’Oréal Paris L'Oréal Paris Pure Clay Green Face Mask - Eucalyptus,",
   "copyAr": "ماسك وجه أخضر. التفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B077SMDM9S_11.jpg",
-  "amazonTitle": "ماسك وجه — أخضر"
+  "amazonTitle": "ماسك وجه — أخضر",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B012AIU89C",
@@ -2981,7 +3281,8 @@
   "titleEn": "NIVEA Black & White Invisible Antiperspirant Deodorant Spray for",
   "copyAr": "مزيل عرق أسود. التفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B012AIU89C_11.jpg",
-  "amazonTitle": "مزيل عرق — أسود"
+  "amazonTitle": "مزيل عرق — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F9X3KWYS",
@@ -2991,7 +3292,8 @@
   "titleEn": "AMOUN Unisex Kids Sandal Happy 26-27 Orange",
   "copyAr": "صندل برتقالي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0F9X3KWYS_11.jpg",
-  "amazonTitle": "صندل — برتقالي"
+  "amazonTitle": "صندل — برتقالي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0F7LQXNBV",
@@ -3001,7 +3303,8 @@
   "titleEn": "Express Footwear Kids Sandal Jet Double Strip - Mint Green, 23/24 EU",
   "copyAr": "صندل أخضر. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0F7LQXNBV_11.jpg",
-  "amazonTitle": "صندل — أخضر"
+  "amazonTitle": "صندل — أخضر",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0D3YRSZTP",
@@ -3011,7 +3314,8 @@
   "titleEn": "Red shoes",
   "copyAr": "حذاء أحمر. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0D3YRSZTP_11.jpg",
-  "amazonTitle": "حذاء — أحمر"
+  "amazonTitle": "حذاء — أحمر",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FYFQK8N6",
@@ -3021,7 +3325,8 @@
   "titleEn": "Cotton pyjamas",
   "copyAr": "بيجاما أطفال من القطن. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FYFQK8N6_11.jpg",
-  "amazonTitle": "بيجاما قطن"
+  "amazonTitle": "بيجاما قطن",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0H9HJQJCG",
@@ -3031,7 +3336,8 @@
   "titleEn": "Men's baggy cotton gabardine trousers, relaxed wide fit",
   "copyAr": "بنطلون باجي رجالي من جبردين القطن بخامة تيلة، بقصة واسعة. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0H9HJQJCG_11.jpg",
-  "amazonTitle": "بنطلون باجي رجالى جبردين قطن – قصة واسعة مريحة – خامة تيلة"
+  "amazonTitle": "بنطلون باجي رجالى جبردين قطن – قصة واسعة مريحة – خامة تيلة",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0CBSPCSHX",
@@ -3041,7 +3347,8 @@
   "titleEn": "Black shorts",
   "copyAr": "شورت أسود. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0CBSPCSHX_11.jpg",
-  "amazonTitle": "شورت — أسود"
+  "amazonTitle": "شورت — أسود",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FQHSJNV7",
@@ -3051,7 +3358,8 @@
   "titleEn": "DeFacto knit crew-neck shirt",
   "copyAr": "قميص محبوك برقبة دائرية من دي فاكتو. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FQHSJNV7_11.jpg",
-  "amazonTitle": "قميص محبوك رقبة دائرية من دي فاكتو"
+  "amazonTitle": "قميص محبوك رقبة دائرية من دي فاكتو",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HD1D48X5",
@@ -3061,7 +3369,8 @@
   "titleEn": "Grey jacket",
   "copyAr": "جاكيت رمادي. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HD1D48X5_11.jpg",
-  "amazonTitle": "جاكيت — رمادي"
+  "amazonTitle": "جاكيت — رمادي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B09FVXXQ5T",
@@ -3071,7 +3380,8 @@
   "titleEn": "Navy jacket",
   "copyAr": "جاكيت كحلي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B09FVXXQ5T_11.jpg",
-  "amazonTitle": "جاكيت — كحلي"
+  "amazonTitle": "جاكيت — كحلي",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0HQ3HFG4H",
@@ -3080,7 +3390,8 @@
   "titleAr": "شال رقبة شتوي بشراشيب للنساء والرجال — ناعم وواسع",
   "titleEn": "Winter tassel scarf for women and men, soft and wide",
   "copyAr": "شال رقبة شتوي بشراشيب للنساء والرجال — ناعم وواسع. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HQ3HFG4H_11.jpg"
+  "image": "assets/scenes/B0HQ3HFG4H_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0BL8DTBVZ",
@@ -3089,7 +3400,8 @@
   "titleAr": "طقم ايس كاب وسكارف شتوي مبطن بالفرو للجنسين",
   "titleEn": "Fur-lined beanie and scarf winter set, unisex",
   "copyAr": "طقم ايس كاب وسكارف شتوي مبطن بالفرو للجنسين. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0BL8DTBVZ_11.jpg"
+  "image": "assets/scenes/B0BL8DTBVZ_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HVVVHYH7",
@@ -3098,7 +3410,8 @@
   "titleAr": "كوفية شتوية طويلة بألوان وأشكال متعددة للجنسين",
   "titleEn": "Long winter scarf, multiple colours, unisex",
   "copyAr": "كوفية شتوية طويلة بألوان وأشكال متعددة للجنسين. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HVVVHYH7_11.jpg"
+  "image": "assets/scenes/B0HVVVHYH7_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0BFFVF2YW",
@@ -3107,7 +3420,8 @@
   "titleAr": "طقم قبعة ووشاح صوف مبطن للرجال — قطعتين",
   "titleEn": "Men's wool beanie and scarf set, two pieces",
   "copyAr": "طقم قبعة ووشاح صوف مبطن للرجال — قطعتين. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0BFFVF2YW_11.jpg"
+  "image": "assets/scenes/B0BFFVF2YW_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0G4KH5SJ8",
@@ -3116,7 +3430,8 @@
   "titleAr": "كوفية صوف رجالي طويلة بتصميم كلاسيكي",
   "titleEn": "Men's long wool scarf, classic design",
   "copyAr": "كوفية صوف رجالي طويلة بتصميم كلاسيكي. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0G4KH5SJ8_11.jpg"
+  "image": "assets/scenes/B0G4KH5SJ8_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HQS993FV",
@@ -3125,7 +3440,8 @@
   "titleAr": "كوفية صوف شتوية طبقتين طويلة مقاومة للبرد والرياح",
   "titleEn": "Two-layer long wool winter scarf, wind resistant",
   "copyAr": "كوفية صوف شتوية طبقتين طويلة مقاومة للبرد والرياح. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HQS993FV_11.jpg"
+  "image": "assets/scenes/B0HQS993FV_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HRFRMJPT",
@@ -3134,7 +3450,8 @@
   "titleAr": "جوانتي نسائي بدون أصابع بحواف فرو صناعي ناعم",
   "titleEn": "Women's fingerless gloves with soft faux fur trim",
   "copyAr": "جوانتي نسائي بدون أصابع بحواف فرو صناعي ناعم. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HRFRMJPT_11.jpg"
+  "image": "assets/scenes/B0HRFRMJPT_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0BKZMN6BX",
@@ -3143,7 +3460,8 @@
   "titleAr": "جوانتي شتوي محبوك للنساء بلمسة شاشة",
   "titleEn": "Knitted winter gloves for women, touchscreen",
   "copyAr": "جوانتي شتوي محبوك للنساء بلمسة شاشة. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0BKZMN6BX_11.jpg"
+  "image": "assets/scenes/B0BKZMN6BX_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0G4WJVHKB",
@@ -3152,7 +3470,8 @@
   "titleAr": "جوانتي شتوي مبطن بقبضة مانعة للانزلاق للرجال والنساء",
   "titleEn": "Padded winter gloves with non-slip grip, unisex",
   "copyAr": "جوانتي شتوي مبطن بقبضة مانعة للانزلاق للرجال والنساء. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0G4WJVHKB_11.jpg"
+  "image": "assets/scenes/B0G4WJVHKB_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HVY3TYWT",
@@ -3161,7 +3480,8 @@
   "titleAr": "جوانتي حريمي تريكو بدون أصابع مزين بالفرو",
   "titleEn": "Women's knit fingerless gloves with fur trim",
   "copyAr": "جوانتي حريمي تريكو بدون أصابع مزين بالفرو. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HVY3TYWT_11.jpg"
+  "image": "assets/scenes/B0HVY3TYWT_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0G5R8382B",
@@ -3170,7 +3490,8 @@
   "titleAr": "جوانتي صوف نصف أصابع للبنات والنساء",
   "titleEn": "Wool half-finger gloves for girls and women",
   "copyAr": "جوانتي صوف نصف أصابع للبنات والنساء. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0G5R8382B_11.jpg"
+  "image": "assets/scenes/B0G5R8382B_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0BNBY1QXF",
@@ -3179,7 +3500,8 @@
   "titleAr": "ايس كاب رجالي مبطن بالفرو — أسود، مقاس واحد",
   "titleEn": "Men's fur-lined beanie, black, one size",
   "copyAr": "ايس كاب رجالي مبطن بالفرو — أسود، مقاس واحد. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0BNBY1QXF_11.jpg"
+  "image": "assets/scenes/B0BNBY1QXF_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B091BS8QB8",
@@ -3188,7 +3510,8 @@
   "titleAr": "قبعة صوفية للجنسين",
   "titleEn": "Wool beanie for men and women",
   "copyAr": "قبعة صوفية للجنسين. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B091BS8QB8_11.jpg"
+  "image": "assets/scenes/B091BS8QB8_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0G6NVNYP6",
@@ -3197,7 +3520,8 @@
   "titleAr": "طقم قبعة شتوية مبطنة بالفرو",
   "titleEn": "Fur-lined winter beanie set",
   "copyAr": "طقم قبعة شتوية مبطنة بالفرو. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0G6NVNYP6_11.jpg"
+  "image": "assets/scenes/B0G6NVNYP6_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0BSTMBPJ7",
@@ -3206,7 +3530,8 @@
   "titleAr": "قبعة بيني أكريليك للجنسين — رمادي غامق",
   "titleEn": "Acrylic beanie, dark grey, unisex",
   "copyAr": "قبعة بيني أكريليك للجنسين — رمادي غامق. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0BSTMBPJ7_11.jpg"
+  "image": "assets/scenes/B0BSTMBPJ7_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0BJTLZWKH",
@@ -3215,7 +3540,8 @@
   "titleAr": "قبعة محبوكة مرنة للنساء بوبل",
   "titleEn": "Stretch knit beanie with pom-pom for women",
   "copyAr": "قبعة محبوكة مرنة للنساء بوبل. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0BJTLZWKH_11.jpg"
+  "image": "assets/scenes/B0BJTLZWKH_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0CMXSTPZ4",
@@ -3224,7 +3550,8 @@
   "titleAr": "قبعة صوف مخططة للنساء — شتوية",
   "titleEn": "Striped wool winter beanie for women",
   "copyAr": "قبعة صوف مخططة للنساء — شتوية. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0CMXSTPZ4_11.jpg"
+  "image": "assets/scenes/B0CMXSTPZ4_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HVVFTBYL",
@@ -3233,7 +3560,8 @@
   "titleAr": "دفاية أذن فرو للأطفال والبنات",
   "titleEn": "Faux fur ear muffs for kids and girls",
   "copyAr": "دفاية أذن فرو للأطفال والبنات. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HVVFTBYL_11.jpg"
+  "image": "assets/scenes/B0HVVFTBYL_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HVD5Q46V",
@@ -3242,7 +3570,8 @@
   "titleAr": "غطاء أذن بناتي مبطن بالفرو — تصميم أرنب",
   "titleEn": "Fur-lined ear muffs for girls, bunny design",
   "copyAr": "غطاء أذن بناتي مبطن بالفرو — تصميم أرنب. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HVD5Q46V_11.jpg"
+  "image": "assets/scenes/B0HVD5Q46V_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HPP2X9R7",
@@ -3251,7 +3580,8 @@
   "titleAr": "غطاء أذن على شكل أرنب من الفرو الصناعي",
   "titleEn": "Faux fur bunny ear muffs",
   "copyAr": "غطاء أذن على شكل أرنب من الفرو الصناعي. المقاس والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HPP2X9R7_11.jpg"
+  "image": "assets/scenes/B0HPP2X9R7_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0G2H8DLF2",
@@ -3260,7 +3590,8 @@
   "titleAr": "طقم ملابس حرارية شتوية للنساء من سيزر",
   "titleEn": "Caesar women's winter thermal set",
   "copyAr": "طقم حراري شتوي للنساء بقصة ضيقة، بيتلبس تحت الهدوم كطبقة أولى في البرد. الخامة والمقاسات معروضة على أمازون.",
-  "image": "assets/scenes/B0G2H8DLF2_11.jpg"
+  "image": "assets/scenes/B0G2H8DLF2_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HQ6G2GD5",
@@ -3269,7 +3600,8 @@
   "titleAr": "طقم حراري شتوي للبنات من قطعتين",
   "titleEn": "Girls' two-piece winter thermal set",
   "copyAr": "طقم حراري من قطعتين للبنات، بيغطي الجسم في الشتا. المقاسات والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0HQ6G2GD5_11.jpg"
+  "image": "assets/scenes/B0HQ6G2GD5_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HTFVR3PH",
@@ -3278,7 +3610,8 @@
   "titleAr": "طقم ملابس داخلية حرارية رجالي من صوف القطن",
   "titleEn": "Men's cotton-wool thermal underwear set",
   "copyAr": "طقم حراري رجالي من صوف القطن، طبقة تحت الهدوم بتحافظ على الدفا. المقاسات معروضة على أمازون.",
-  "image": "assets/scenes/B0HTFVR3PH_11.jpg"
+  "image": "assets/scenes/B0HTFVR3PH_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HW23G1D6",
@@ -3287,7 +3620,8 @@
   "titleAr": "٣ أزواج جوارب شتوية حرارية سميكة للنساء بنقشة الغزلان",
   "titleEn": "3-pack thick thermal socks for women, reindeer print",
   "copyAr": "ثلاث أزواج جوارب شتوية سميكة بنقشة الغزلان، بتدفّي القدم في الجو البارد. المقاسات والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0HW23G1D6_11.jpg"
+  "image": "assets/scenes/B0HW23G1D6_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0DJTHGS45",
@@ -3296,7 +3630,8 @@
   "titleAr": "شرابات حرارية شتوية طويلة للبالغين والأطفال",
   "titleEn": "Long thermal socks for adults and kids",
   "copyAr": "جوارب حرارية طويلة تنفع للكبار والصغار، وبتغطي الساق في الشتا. المقاسات والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0DJTHGS45_11.jpg"
+  "image": "assets/scenes/B0DJTHGS45_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HVZLNDTG",
@@ -3305,7 +3640,8 @@
   "titleAr": "جوارب كاحل حرارية للجنسين ببطانة تيري",
   "titleEn": "Thermal ankle socks with terry lining, unisex",
   "copyAr": "جوارب كاحل حرارية ببطانة تيري، تنفع للنساء والرجال. المقاسات والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0HVZLNDTG_11.jpg"
+  "image": "assets/scenes/B0HVZLNDTG_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HPYL388N",
@@ -3314,7 +3650,8 @@
   "titleAr": "جوارب شتوية حرارية قصيرة للنساء مبطنة تيري",
   "titleEn": "Women's short thermal socks, terry lined",
   "copyAr": "جوارب شتوية قصيرة للنساء ببطانة تيري دافية. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0HPYL388N_11.jpg"
+  "image": "assets/scenes/B0HPYL388N_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0CPKGNB57",
@@ -3323,7 +3660,8 @@
   "titleAr": "زوجان من الجوارب الشتوية الدافئة الطويلة",
   "titleEn": "Two pairs of warm long winter socks",
   "copyAr": "زوجان من الجوارب الشتوية الطويلة الدافية. المقاسات والخامة معروضة على أمازون.",
-  "image": "assets/scenes/B0CPKGNB57_11.jpg"
+  "image": "assets/scenes/B0CPKGNB57_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0DDKY9H8M",
@@ -3332,7 +3670,8 @@
   "titleAr": "طقم قبعة ووشاح رقبة وقفازات شتوية ٣ في ١",
   "titleEn": "3-in-1 winter hat, neck scarf and gloves set",
   "copyAr": "طقم شتوي فيه قبعة ووشاح رقبة وقفازات، ببطانة دافية. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0DDKY9H8M_11.jpg"
+  "image": "assets/scenes/B0DDKY9H8M_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B09MV1FL9C",
@@ -3341,7 +3680,8 @@
   "titleAr": "طقم قبعة صوف ووشاح وقفازات للرجال والنساء",
   "titleEn": "Wool hat, scarf and gloves set for men and women",
   "copyAr": "طقم من قبعة صوف ووشاح وقفازات، ينفع للرجال والنساء. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B09MV1FL9C_11.jpg"
+  "image": "assets/scenes/B09MV1FL9C_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0CFTYHT2S",
@@ -3350,7 +3690,8 @@
   "titleAr": "طقم جوانتي وطاقية شتوية منسوجة للأطفال",
   "titleEn": "Kids' knitted gloves and beanie set",
   "copyAr": "طقم شتوي للأطفال فيه جوانتي وطاقية منسوجة. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0CFTYHT2S_11.jpg"
+  "image": "assets/scenes/B0CFTYHT2S_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HN567TY3",
@@ -3359,7 +3700,8 @@
   "titleAr": "بلوفر تريكو قطني تركي للنساء بقصة واسعة",
   "titleEn": "Turkish cotton knit sweater for women, relaxed fit",
   "copyAr": "بلوفر تريكو قطني بقصة واسعة، مناسب للبرد الخفيف وفوق القميص. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0HN567TY3_11.jpg"
+  "image": "assets/scenes/B0HN567TY3_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HNPWQL6W",
@@ -3368,7 +3710,8 @@
   "titleAr": "بلوفر تريكو مضلع للنساء بأكمام طويلة وفتحة إبهام",
   "titleEn": "Ribbed knit sweater with thumb holes",
   "copyAr": "بلوفر تريكو مضلع بأكمام طويلة وفتحة إبهام. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0HNPWQL6W_11.jpg"
+  "image": "assets/scenes/B0HNPWQL6W_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HNPN68DB",
@@ -3377,7 +3720,8 @@
   "titleAr": "بلوفر تريكو طويل برقبة هاي كول للنساء",
   "titleEn": "Long knit sweater with high neck",
   "copyAr": "بلوفر تريكو طويل برقبة عالية، دافي وبيتلبس لوحده. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0HNPN68DB_11.jpg"
+  "image": "assets/scenes/B0HNPN68DB_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HNGCPQG5",
@@ -3386,7 +3730,8 @@
   "titleAr": "بلوفر تريكو طويل مضلع بأكمام دانتيل للنساء",
   "titleEn": "Long ribbed knit sweater with lace sleeves",
   "copyAr": "بلوفر تريكو طويل مضلع بأكمام دانتيل. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0HNGCPQG5_11.jpg"
+  "image": "assets/scenes/B0HNGCPQG5_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HNR3HXDH",
@@ -3395,7 +3740,8 @@
   "titleAr": "بلوفر منسوج أزرق ميتاليك بأكمام طويلة",
   "titleEn": "Metallic blue knitted sweater, long sleeves",
   "copyAr": "بلوفر منسوج بلون أزرق ميتاليك وأكمام طويلة. المقاسات معروضة على أمازون.",
-  "image": "assets/scenes/B0HNR3HXDH_11.jpg"
+  "image": "assets/scenes/B0HNR3HXDH_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0H67183B9",
@@ -3404,7 +3750,8 @@
   "titleAr": "سويت شيرت شيربا رجالي بسحاب كامل وغطاء رأس — نبيتي",
   "titleEn": "Men's sherpa zip hoodie, burgundy",
   "copyAr": "سويت شيرت شيربا رجالي بسحاب كامل وغطاء رأس، دافي للشتا. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0H67183B9_11.jpg"
+  "image": "assets/scenes/B0H67183B9_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0H66P7NNR",
@@ -3413,7 +3760,8 @@
   "titleAr": "سويت هودي رجالي بسحاب كامل وجيوب كنغر — عنابي",
   "titleEn": "Men's full-zip hoodie with kangaroo pockets",
   "copyAr": "هودي رجالي بسحاب كامل وجيوب قدام. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0H66P7NNR_11.jpg"
+  "image": "assets/scenes/B0H66P7NNR_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0CZ7MRX53",
@@ -3422,7 +3770,8 @@
   "titleAr": "هودي رجالي فرو بسوستة",
   "titleEn": "Men's fleece zip hoodie",
   "copyAr": "هودي رجالي من الفرو بسوستة، دافي للبرد. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0CZ7MRX53_11.jpg"
+  "image": "assets/scenes/B0CZ7MRX53_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0H66W8VS1",
@@ -3431,7 +3780,8 @@
   "titleAr": "سويت شيرت رجالي بسحاب كامل — مارون",
   "titleEn": "Men's full-zip sweatshirt, maroon",
   "copyAr": "سويت شيرت رجالي بسحاب كامل بلون مارون. المقاسات والألوان معروضة على أمازون.",
-  "image": "assets/scenes/B0H66W8VS1_11.jpg"
+  "image": "assets/scenes/B0H66W8VS1_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0GV1N3HSB",
@@ -3440,7 +3790,8 @@
   "titleAr": "بلوزة نسائية بأكمام طويلة بلون أبيض، ياقة مكشكشة مع تفاصيل رباط عند الرقبة، بتصميم محتشم",
   "titleEn": "",
   "copyAr": "بلوزة نسائية بأكمام طويلة بلون أبيض، ياقة مكشكشة مع تفاصيل رباط عند الرقبة، بتصميم محتشم. تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
-  "image": "assets/scenes/B0GV1N3HSB_11.jpg"
+  "image": "assets/scenes/B0GV1N3HSB_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HMSMD2HW",
@@ -3449,7 +3800,8 @@
   "titleAr": "هاي كول توب نسائي بياقة عالية وأكمام طويلة بتصميم دانتيل تريكو",
   "titleEn": "",
   "copyAr": "هاي كول توب نسائي بياقة عالية وأكمام طويلة بتصميم دانتيل تريكو. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
-  "image": "assets/scenes/B0HMSMD2HW_11.jpg"
+  "image": "assets/scenes/B0HMSMD2HW_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HKMNX4YM",
@@ -3458,7 +3810,8 @@
   "titleAr": "بلوزة غير رسمية بيسيك للنساء بأكمام طويلة وقصة ضيقة من القطن المضلع بقبة دائرية للاستخدام اليومي والارتداء متعدد الطبقات",
   "titleEn": "",
   "copyAr": "بلوزة غير رسمية بيسيك للنساء بأكمام طويلة وقصة ضيقة من القطن المضلع بقبة دائرية للاستخدام اليومي والارتداء متعدد الطبقات. المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
-  "image": "assets/scenes/B0HKMNX4YM_11.jpg"
+  "image": "assets/scenes/B0HKMNX4YM_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0GY5JTZ6V",
@@ -3467,7 +3820,8 @@
   "titleAr": "بلوزة نسائية ستايل كتان – كم واسع – قصة قصيرة – ألوان ومقاسات متعددة",
   "titleEn": "",
   "copyAr": "بلوزة نسائية ستايل كتان – كم واسع – قصة قصيرة – ألوان ومقاسات متعددة. المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
-  "image": "assets/scenes/B0GY5JTZ6V_11.jpg"
+  "image": "assets/scenes/B0GY5JTZ6V_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HNDCMTVW",
@@ -3476,7 +3830,8 @@
   "titleAr": "بلوزة حريمي بأكمام طويلة وتصميم درابيه بكسرات جانبية – خامة ناعمة – قصة أنيقة مناسبة للخروجات والمناسبات",
   "titleEn": "",
   "copyAr": "بلوزة حريمي بأكمام طويلة وتصميم درابيه بكسرات جانبية – خامة ناعمة – قصة أنيقة مناسبة للخروجات والمناسبات. تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
-  "image": "assets/scenes/B0HNDCMTVW_11.jpg"
+  "image": "assets/scenes/B0HNDCMTVW_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0H2HQFHV6",
@@ -3485,7 +3840,8 @@
   "titleAr": "فستان بيزيك حريمي برقبة دائرية وأكمام طويلة | قطن زبدة ناعم ومريح بتلبيس حتى90 كيلو",
   "titleEn": "",
   "copyAr": "فستان بيزيك حريمي برقبة دائرية وأكمام طويلة | قطن زبدة ناعم ومريح بتلبيس حتى90 كيلو. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
-  "image": "assets/scenes/B0H2HQFHV6_11.jpg"
+  "image": "assets/scenes/B0H2HQFHV6_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0G4SF18JQ",
@@ -3494,7 +3850,8 @@
   "titleAr": "ميزا فستان شتوي طويل محبوك، رقبة عالية، متعدد الألوان، تصميم بيزك طويل أنيق مقاس واحد مطاط للبنات والنساء",
   "titleEn": "",
   "copyAr": "ميزا فستان شتوي طويل محبوك، رقبة عالية، متعدد الألوان، تصميم بيزك طويل أنيق مقاس واحد مطاط للبنات والنساء. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
-  "image": "assets/scenes/B0G4SF18JQ_11.jpg"
+  "image": "assets/scenes/B0G4SF18JQ_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0GVBVCFXH",
@@ -3503,7 +3860,8 @@
   "titleAr": "ميزا فستان ماكسي طويل بحمالات رفيعة، خامة Cy مستوردة، ظهر مفتوح مع ربطة – واسع ومريح - مناسب للمنزل",
   "titleEn": "",
   "copyAr": "ميزا فستان ماكسي طويل بحمالات رفيعة، خامة Cy مستوردة، ظهر مفتوح مع ربطة – واسع ومريح - مناسب للمنزل. تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
-  "image": "assets/scenes/B0GVBVCFXH_11.jpg"
+  "image": "assets/scenes/B0GVBVCFXH_11.jpg",
+  "status": "جاهز — صفحة + فيلم"
  },
  {
   "asin": "B0G4SGWFL6",
@@ -3512,7 +3870,8 @@
   "titleAr": "ميزا فستان شتوي طويل محبوك، رقبة عالية، متعدد الألوان، تصميم بيزك طويل أنيق مقاس واحد مطاط للبنات والنساء",
   "titleEn": "",
   "copyAr": "ميزا فستان شتوي طويل محبوك، رقبة عالية، متعدد الألوان، تصميم بيزك طويل أنيق مقاس واحد مطاط للبنات والنساء. كل تفاصيل المقاس والخامة موجودة على صفحة أمازون.",
-  "image": "assets/scenes/B0G4SGWFL6_11.jpg"
+  "image": "assets/scenes/B0G4SGWFL6_11.jpg",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0CTHZDKRH",
@@ -3522,7 +3881,8 @@
   "titleEn": "تيشرت للنساء بأكمام قصيرة من اديداس، أسود",
   "copyAr": "تيشرت للنساء بأكمام قصيرة من اديداس. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0CTHZDKRH_11.jpg",
-  "amazonTitle": "تيشرت للنساء بأكمام قصيرة من اديداس، أسود"
+  "amazonTitle": "تيشرت للنساء بأكمام قصيرة من اديداس، أسود",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0CRF9HVJX",
@@ -3532,7 +3892,8 @@
   "titleEn": "Desert Women Sportive Lace-Up Sneakers Navy - Orange, 37 EU",
   "copyAr": "سنيكرز رياضي نسائي Desert (٣٧). المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0CRF9HVJX_11.jpg",
-  "amazonTitle": "Desert Women Sportive Lace-Up Sneakers Navy - Orange, 37 EU"
+  "amazonTitle": "Desert Women Sportive Lace-Up Sneakers Navy - Orange, 37 EU",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0GYJK476J",
@@ -3542,7 +3903,8 @@
   "titleEn": "Basic Men’s T-Shirt - Premium Heavyweight Cotton (Beige, Large)",
   "copyAr": "تيشيرت قطن رجالي أساسي — بيج (L). كل تفاصيل المقاس والخامة موجودة على صفحة أمازون.",
   "image": "assets/scenes/B0GYJK476J_11.jpg",
-  "amazonTitle": "Basic Men’s T-Shirt - Premium Heavyweight Cotton (Beige, Large)"
+  "amazonTitle": "Basic Men’s T-Shirt - Premium Heavyweight Cotton (Beige, Large)",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0HKTCGMTB",
@@ -3552,7 +3914,8 @@
   "titleEn": "LC WAIKIKI Slim Fit Plaid Men'S Shirt Xl Navy",
   "copyAr": "قميص ضيقة من إل سي وايكيكي. المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
   "image": "assets/scenes/B0HKTCGMTB_11.jpg",
-  "amazonTitle": "LC WAIKIKI Slim Fit Plaid Men'S Shirt Xl Navy"
+  "amazonTitle": "LC WAIKIKI Slim Fit Plaid Men'S Shirt Xl Navy",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0F1DKJ1QS",
@@ -3562,7 +3925,8 @@
   "titleEn": "Andora Oxford Grid Classic Shirt_Baby Blue & Black_M",
   "copyAr": "قميص من أندورا. المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
   "image": "assets/scenes/B0F1DKJ1QS_11.jpg",
-  "amazonTitle": "Andora Oxford Grid Classic Shirt_Baby Blue & Black_M"
+  "amazonTitle": "Andora Oxford Grid Classic Shirt_Baby Blue & Black_M",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0GZSVPXB6",
@@ -3572,7 +3936,8 @@
   "titleEn": "Wayfare Women Stylish Wallet (Black)",
   "copyAr": "محفظة نسائية Wayfare. كل تفاصيل المقاس والخامة موجودة على صفحة أمازون.",
   "image": "assets/scenes/B0GZSVPXB6_11.jpg",
-  "amazonTitle": "Wayfare Women Stylish Wallet (Black)"
+  "amazonTitle": "Wayfare Women Stylish Wallet (Black)",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0F48YVQCK",
@@ -3582,7 +3947,8 @@
   "titleEn": "Andora Off-Shoulders Girls Dress With Belt_White & Navy Blue_8",
   "copyAr": "فستان من أندورا. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0F48YVQCK_11.jpg",
-  "amazonTitle": "Andora Off-Shoulders Girls Dress With Belt_White & Navy Blue_8"
+  "amazonTitle": "Andora Off-Shoulders Girls Dress With Belt_White & Navy Blue_8",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0H4GLH5NF",
@@ -3592,7 +3958,8 @@
   "titleEn": "Miza Girls Cotton Ruffle Sleeve Cartoon Dress 2-10 Years, Multi and",
   "copyAr": "فستان قطن من ميزا. كل تفاصيل المقاس والخامة موجودة على صفحة أمازون.",
   "image": "assets/scenes/B0H4GLH5NF_11.jpg",
-  "amazonTitle": "Miza Girls Cotton Ruffle Sleeve Cartoon Dress 2-10 Years, Multi and"
+  "amazonTitle": "Miza Girls Cotton Ruffle Sleeve Cartoon Dress 2-10 Years, Multi and",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0F9FT1TP9",
@@ -3602,7 +3969,8 @@
   "titleEn": "Women's Classic Cotton Leggings, High Waist, Heather Grey, Full",
   "copyAr": "ليجن قطن عالي الوسط. المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
   "image": "assets/scenes/B0F9FT1TP9_11.jpg",
-  "amazonTitle": "Women's Classic Cotton Leggings, High Waist, Heather Grey, Full"
+  "amazonTitle": "Women's Classic Cotton Leggings, High Waist, Heather Grey, Full",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0G6G1BJJY",
@@ -3612,7 +3980,8 @@
   "titleEn": "Andora Full Zipper Closure Hooded Pump Jacket - Beige-14",
   "copyAr": "جاكيت من أندورا. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0G6G1BJJY_11.jpg",
-  "amazonTitle": "Andora Full Zipper Closure Hooded Pump Jacket - Beige-14"
+  "amazonTitle": "Andora Full Zipper Closure Hooded Pump Jacket - Beige-14",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0GRZZ9CDS",
@@ -3622,7 +3991,8 @@
   "titleEn": "Children's salmon-colored hoodie, comfortable against the skin",
   "copyAr": "هودي أطفال قطني بغطاء رأس. المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
   "image": "assets/scenes/B0GRZZ9CDS_11.jpg",
-  "amazonTitle": "Children's salmon-colored hoodie, comfortable against the skin"
+  "amazonTitle": "Children's salmon-colored hoodie, comfortable against the skin",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0FPRDDZPX",
@@ -3632,7 +4002,8 @@
   "titleEn": "immatgar pharaonic Egyptian Eye of Horus necklace jewellery ancient",
   "copyAr": "سلسلة فرعونية immatgar عين حورس. المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
   "image": "assets/scenes/B0FPRDDZPX_11.jpg",
-  "amazonTitle": "immatgar pharaonic Egyptian Eye of Horus necklace jewellery ancient"
+  "amazonTitle": "immatgar pharaonic Egyptian Eye of Horus necklace jewellery ancient",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0CR8NJGDH",
@@ -3642,7 +4013,8 @@
   "titleEn": "immatgar pharaonic Egyptian Eye of Horus necklace jewellery ancient",
   "copyAr": "سلسلة فرعونية immatgar عين حورس. تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0CR8NJGDH_11.jpg",
-  "amazonTitle": "immatgar pharaonic Egyptian Eye of Horus necklace jewellery ancient"
+  "amazonTitle": "immatgar pharaonic Egyptian Eye of Horus necklace jewellery ancient",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0DRG9NF3P",
@@ -3652,7 +4024,8 @@
   "titleEn": "KEMT FASHION Man's Gokh Jacket - Black - Size 54",
   "copyAr": "جاكيت. المقاس والخامة معروضين بالتفصيل على صفحة أمازون.",
   "image": "assets/scenes/B0DRG9NF3P_11.jpg",
-  "amazonTitle": "KEMT FASHION Man's Gokh Jacket - Black - Size 54"
+  "amazonTitle": "KEMT FASHION Man's Gokh Jacket - Black - Size 54",
+  "status": "موقوف — صورة/اسم غلط"
  },
  {
   "asin": "B0HKTDQY6C",
@@ -3662,7 +4035,8 @@
   "titleEn": "LC WAIKIKI Women's Shawl Collar Knit Cardigan",
   "copyAr": "كارديجان تريكو بياقة شال للنساء من إل سي وايكيكي. تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HKTDQY6C_11.jpg",
-  "amazonTitle": "LC WAIKIKI Women's Shawl Collar Knit Cardigan"
+  "amazonTitle": "LC WAIKIKI Women's Shawl Collar Knit Cardigan",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0FY4B83WX",
@@ -3672,7 +4046,8 @@
   "titleEn": "MILA Women's Regular Fit Sweater",
   "copyAr": "سترة ميلا تريكو نسائي — قصة عادية، قصير، مقاس وسط. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FY4B83WX_11.jpg",
-  "amazonTitle": "MILA Women's Regular Fit Sweater"
+  "amazonTitle": "MILA Women's Regular Fit Sweater",
+  "status": "جاهز — صفحة + فيلم"
  },
  {
   "asin": "B0FVVPBF2C",
@@ -3682,7 +4057,8 @@
   "titleEn": "Andora Women's Quilted Zip Jacket",
   "copyAr": "جاكيت نسائي مبندق بسحاب — أندورا. تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FVVPBF2C_11.jpg",
-  "amazonTitle": "Andora Women's Quilted Zip Jacket"
+  "amazonTitle": "Andora Women's Quilted Zip Jacket",
+  "status": "جاهز — الصفحة على الموقع"
  },
  {
   "asin": "B0HKDK8WXK",
@@ -3692,7 +4068,8 @@
   "titleEn": "White Eagle Half-High Neck Knit Sweater for Men and Women, Black, XXL",
   "copyAr": "بلوفر تريكو هايكول بياقة نصف عالية للرجال والنساء، ناعم وخفيف الوزن، مناسب لفصلي الخريف والشتاء من وايت ايجل، باللون الأسود، مقاس XXL تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HKDK8WXK_11.jpg",
-  "amazonTitle": "White Eagle Half-High Neck Knit Sweater for Men and Women, Black, XXL"
+  "amazonTitle": "White Eagle Half-High Neck Knit Sweater for Men and Women, Black, XXL",
+  "status": "جاهز — صفحة + فيلم"
  },
  {
   "asin": "B0BH19FNMZ",
@@ -3702,7 +4079,8 @@
   "titleEn": "Women's High-Waist Wide-Leg Jogger Trousers, Dark Green",
   "copyAr": "بنطلون رياضي واسع بخصر عالي حريمي — أخضر داكن تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0BH19FNMZ_11.jpg",
-  "amazonTitle": "Women's High-Waist Wide-Leg Jogger Trousers, Dark Green"
+  "amazonTitle": "Women's High-Waist Wide-Leg Jogger Trousers, Dark Green",
+  "status": "جاهز — الصفحة على الموقع"
  },
  {
   "asin": "B0FGFDRBQC",
@@ -3712,7 +4090,8 @@
   "titleEn": "LC WAIKIKI Women's Wide-Leg Elastic-Waist Trousers, Navy",
   "copyAr": "بنطلون واسع بأستك LC WAIKIKI حريمي — كحلي تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FGFDRBQC_11.jpg",
-  "amazonTitle": "LC WAIKIKI Women's Wide-Leg Elastic-Waist Trousers, Navy"
+  "amazonTitle": "LC WAIKIKI Women's Wide-Leg Elastic-Waist Trousers, Navy",
+  "status": "جاهز — الصفحة على الموقع"
  },
  {
   "asin": "B0GD6DLNZ1",
@@ -3722,7 +4101,8 @@
   "titleEn": "Women's Long-Sleeve Button-Front Denim Dress, Light Blue, 5XL",
   "copyAr": "فستان جينز بأكمام طويلة وأزرار للإغلاق — أزرق فاتح، مقاس 5XL تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0GD6DLNZ1_11.jpg",
-  "amazonTitle": "Women's Long-Sleeve Button-Front Denim Dress, Light Blue, 5XL"
+  "amazonTitle": "Women's Long-Sleeve Button-Front Denim Dress, Light Blue, 5XL",
+  "status": "جديد — محتاج صور وصفحة على الموقع"
  },
  {
   "asin": "B0HBNLP293",
@@ -3732,7 +4112,8 @@
   "titleEn": "Oraimo OSW-825N Watch 6RN Smartwatch, 1.39-inch Display, Panda Glass",
   "copyAr": "ساعة Oraimo OSW-825N Watch 6RN ذكية — شاشة ١٫٣٩ بوصة، حماية زجاج Panda تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HBNLP293_11.jpg",
-  "amazonTitle": "Oraimo OSW-825N Watch 6RN Smartwatch, 1.39-inch Display, Panda Glass"
+  "amazonTitle": "Oraimo OSW-825N Watch 6RN Smartwatch, 1.39-inch Display, Panda Glass",
+  "status": "صور جاهزة — مستنية بناء الصفحة"
  },
  {
   "asin": "B0FKNNY9S9",
@@ -3743,7 +4124,8 @@
   "copyAr": "تي شيرت رجالي قطن ١٠٠٪ مقاس مريح — فوشيا، XXL تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0FKNNY9S9_11.jpg",
   "amazonTitle": "Men's 100% Cotton Relaxed-Fit T-Shirt, Fuchsia, XXL",
-  "hold": "1"
+  "hold": "1",
+  "status": "مرفوض — تعارض لون + تكرار"
  },
  {
   "asin": "B0FT6T529V",
@@ -3752,7 +4134,8 @@
   "titleAr": "رومبا هودي ميلتون بغطاء رأس وجيب أمامي — أسود",
   "titleEn": "Romba Melton Hoodie with Hood and Front Pocket, Black",
   "copyAr": "هودي ميلتون بغطاء رأس وجيب أمامي، ينفع رجالي ونسائي. المقاسات والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0FT6T529V_11.jpg"
+  "image": "assets/scenes/B0FT6T529V_11.jpg",
+  "status": "جاهز — الصفحة على الموقع"
  },
  {
   "asin": "B0F7CTFQD3",
@@ -3761,7 +4144,8 @@
   "titleAr": "سويت شيرت مارتينا ستور بطبعة BROOKLYN — بني",
   "titleEn": "Martina Store BROOKLYN Print Cotton Sweatshirt, Brown, One Size",
   "copyAr": "سويت شيرت قطن بطبعة BROOKLYN من مارتينا ستور، مقاس موحد. المقاسات والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0F7CTFQD3_11.jpg"
+  "image": "assets/scenes/B0F7CTFQD3_11.jpg",
+  "status": "جاهز — الصفحة على الموقع"
  },
  {
   "asin": "B0HTFYD69W",
@@ -3770,6 +4154,7 @@
   "titleAr": "سويت شيرت نسائي برقبة دائرية بطبعة BROOKLYN — نبيتي",
   "titleEn": "Women's Round-Neck BROOKLYN Print Sweatshirt, Burgundy, One Size",
   "copyAr": "سويت شيرت نسائي برقبة دائرية بطبعة BROOKLYN، مقاس موحد. المقاسات والخامة على صفحة أمازون.",
-  "image": "assets/scenes/B0HTFYD69W_11.jpg"
+  "image": "assets/scenes/B0HTFYD69W_11.jpg",
+  "status": "جاهز — الصفحة على الموقع"
  }
 ]
