@@ -16,15 +16,22 @@ FRAC = 0.17          # emblem width as a share of the card
 MARGIN = 0.032
 RING = (232, 197, 122, 235)
 QUALITY = 80
+FRAME_MARGIN = 0.05    # the item never touches the card edge
 
 def emblem():
     return Image.open(os.path.join(ROOT, 'assets/brand/lo2ta-logo.webp')).convert('RGB')
 
 def compose(src_img, badge_src, out_path):
     im = src_img.convert('RGB')
-    w, h = im.size
-    s = min(w, h)
-    im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((SIZE, SIZE), Image.LANCZOS)
+    # contain, never cover: a tall bottle or a wide cable keeps every millimetre of itself,
+    # and the empty side is paper white. Owner rule 27 Dec 2026: a share card that trims the
+    # product is the same failure as a product card that trims it.
+    box = int(SIZE * (1 - 2 * FRAME_MARGIN))
+    scale = min(box / im.width, box / im.height)
+    im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.LANCZOS)
+    framed = Image.new('RGB', (SIZE, SIZE), (255, 255, 255))
+    framed.paste(im, ((SIZE - im.width) // 2, (SIZE - im.height) // 2))
+    im = framed
     bs = int(SIZE * FRAC); m = int(SIZE * MARGIN)
     cx, cy = SIZE - m - bs // 2, SIZE - m - bs // 2
     scrim = Image.new('L', (SIZE, SIZE), 0)
