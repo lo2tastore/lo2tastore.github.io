@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (p) => path.join(ROOT, p);
 const CSV_PATH = P('data/products.csv');
-const COLUMNS = ['asin', 'category', 'type', 'title_ar', 'title_en', 'copy_ar', 'image', 'link', 'featured', 'offer', 'amazon_title', 'hold'];
+const COLUMNS = ['asin', 'category', 'type', 'title_ar', 'title_en', 'copy_ar', 'image', 'link', 'featured', 'offer', 'amazon_title', 'hold', 'status'];
 
 export function parseCsv(text) {
   const rows = [];
@@ -53,7 +53,7 @@ export function toCsv(list, images) {
     lines.push([
       p.asin, p.dept, p.type, p.titleAr || '', p.titleEn || '', p.copyAr || '',
       (images || {})[p.asin] || p.image || '', p.__link || link, p.featured ? '1' : '', p.offer ? '1' : '',
-      p.amazonTitle || '', p.hold || '',
+      p.amazonTitle || '', p.hold || '', p.status || '',
     ].map(q).join(','));
   }
   return lines.join('\n') + '\n';
@@ -121,6 +121,10 @@ export function runImport({ quiet = false } = {}) {
     if (amzTitle) p.amazonTitle = amzTitle;
     const hold = at(r, 'hold');
     if (hold) p.hold = hold;
+    // status mirrors column O of the catalogue sheet, the source of truth for a product's
+    // production state, so the repo row and the sheet can be compared.
+    const status = at(r, 'status');
+    if (status) p.status = status;
     const feat = at(r, 'featured');
     if (feat && !/^(0|false|no)$/i.test(feat)) p.featured = true;
     const off = at(r, 'offer');

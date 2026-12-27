@@ -48,3 +48,16 @@
 
 ## الصفحات المحجوبة
 - `site.config.json` → `blockedAsins`: الصفحة بترجع ٢٠٠ بشكل تنبيه، بدون JSON-LD، بدون تقييم، ومش في الـsitemap ولا الكتالوج.
+
+## A product's status lives in two places, and they must match (27 Dec 2026)
+
+`data/products.csv` carries a `status` column at the end, and it mirrors column O of the
+catalogue sheet verbatim. The sheet is the source of truth for a product's production state;
+the repo row is a copy so a code reader sees the same word a sheet reader does.
+
+When a status changes, change the sheet first, then the same row in the CSV. If the sheet and
+the site disagree about whether a page exists, the sheet is wrong and gets fixed, not the site
+- unless the site itself is the one that broke, and then it is reported.
+
+Three products on the site (B0FT6T529V, B0F7CTFQD3, B0HTFYD69W) had no sheet row on
+27 Dec 2026; their CSV status says the page is on the site and the sheet still needs the row.
