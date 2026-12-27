@@ -1110,7 +1110,7 @@
   "asin": "B0DY6TMLLB",
   "dept": "women",
   "type": "dresses",
-  "titleAr": "فستان ماكسي بأكمام طويلة وطبع هندسي — تركواز وأسود",
+  "titleAr": "فستان ماكسي بأكمام طويلة وطبع حيواني — تركواز وأسود",
   "titleEn": "Women's floral dress with long sleeves M",
   "copyAr": "الطبع أزرق تركواز وأسود، مش وردي. فستان طويل بقصة قميص وأزرار أمامية ورقبة واقفة.",
   "image": "assets/scenes/B0DY6TMLLB_11.jpg",
@@ -1925,9 +1925,9 @@
   "asin": "B0923155WC",
   "dept": "women",
   "type": "wallets",
-  "titleAr": "محفظة جلد نسائية Forever Young — وردي",
-  "titleEn": "Forever Young Leather Wallet For Women Large Capacity - Card & ID",
-  "copyAr": "محفظة جلد نسائية من Forever Young بلون وردي. الحجم والخامة على صفحة أمازون.",
+  "titleAr": "شنطة كروس جلد Forever Young — وردي",
+  "titleEn": "Forever Young Leather Crossbody Bag For Women - Card & ID",
+  "copyAr": "شنطة كروس جلد نسائية من Forever Young بلون وردي. الحجم والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0923155WC_11.jpg",
   "amazonTitle": "Forever Young Leather Wallet For Women Large Capacity - Card & ID",
   "status": "جاهز — الصفحة على الموقع"
@@ -2178,9 +2178,9 @@
   "asin": "B0GZQZW6Z3",
   "dept": "women",
   "type": "trousers",
-  "titleAr": "ليجن مطبوع — أسود من أكتيف",
+  "titleAr": "ليجن مطبوع — رمادي من أكتيف",
   "titleEn": "ACTIV F.COVER SPORTS ,Olive*Black,M",
-  "copyAr": "ليجن أسود من أكتيف. المقاس والخامة على صفحة أمازون.",
+  "copyAr": "ليجن رمادي من أكتيف. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0GZQZW6Z3_11.jpg",
   "amazonTitle": "ACTIV F.COVER SPORTS ,Olive*Black,M",
   "status": "جاهز — الصفحة على الموقع"
@@ -2189,9 +2189,9 @@
   "asin": "B0GZPTWVKB",
   "dept": "women",
   "type": "trousers",
-  "titleAr": "ليجن مطبوع — أسود من أكتيف",
+  "titleAr": "ليجن مطبوع — رمادي من أكتيف",
   "titleEn": "ACTIV F.COVER SPORTS ,Grey*Black,M",
-  "copyAr": "من أكتيف، ليجن أسود. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
+  "copyAr": "من أكتيف، ليجن رمادي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0GZPTWVKB_11.jpg",
   "amazonTitle": "ACTIV F.COVER SPORTS ,Grey*Black,M",
   "status": "جاهز — الصفحة على الموقع"
@@ -2447,6 +2447,7 @@
   "copyAr": "محفظة جلد مدمجة من The PACK بلون وردي. الحجم والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0DPX3C81Q_11.jpg",
   "amazonTitle": "The PACK | amazingEGP | Compact and stylish wallet made of premium PU",
+  "hold": "1",
   "status": "جاهز — الصفحة على الموقع"
  },
  {
@@ -2629,9 +2630,9 @@
   "asin": "B0B853W4GM",
   "dept": "women",
   "type": "blouses",
-  "titleAr": "توب قطن Mesery ضيق — أبيض (4XL)",
-  "titleEn": "Mesery Women's Cotton Stretch Plain Tank Top - White (4XL)",
-  "copyAr": "توب قطن من Mesery بقصة ضيقة وبلون أبيض، مقاس 4XL. المقاس والخامة على صفحة أمازون.",
+  "titleAr": "توب حمالات قطن Mesery — أبيض (4XL)",
+  "titleEn": "Mesery Women's Cotton Stretch Tank Top - White (4XL)",
+  "copyAr": "توب حمالات قطن من Mesery بقصة ضيقة وبلون أبيض، مقاس 4XL. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0B853W4GM_11.jpg",
   "amazonTitle": "توب قطن Mesery ضيق — أبيض (4XL)",
   "status": "جاهز — الصفحة على الموقع"
@@ -3462,6 +3463,7 @@
   "titleEn": "Knitted winter gloves for women, touchscreen",
   "copyAr": "جوانتي شتوي محبوك للنساء بلمسة شاشة. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0BKZMN6BX_11.jpg",
+  "hold": "1",
   "status": "جاهز — الصفحة على الموقع"
  },
  {
