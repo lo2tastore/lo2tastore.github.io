@@ -4225,7 +4225,8 @@
   "titleEn": "Motevia 3 Layer Genuine Leather Wallet Purse Pouch Card Money Holder Mens Genuine Leather",
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B09JPKT1HG.jpg",
-  "amazonTitle": "Motevia 3 Layer Genuine Leather Wallet Purse Pouch Card Money Holder Mens Genuine Leather"
+  "amazonTitle": "Motevia 3 Layer Genuine Leather Wallet Purse Pouch Card Money Holder Mens Genuine Leather",
+  "hold": "1"
  },
  {
   "asin": "B09814D8HB",
@@ -4257,5 +4258,16 @@
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/products/B08DY3TNJG.jpg",
   "amazonTitle": "Boston Tech HK105 Digital Kitchen Scale, High Precision Stainless Steel, Waterproof"
+ },
+ {
+  "asin": "B01N32WEAC",
+  "dept": "kitchen",
+  "type": "spatulas",
+  "titleAr": "طقم ٤ سباطات سيليكون مقاومة للحرارة، قلب ستانلس ستيل، ٤ ألوان",
+  "titleEn": "Silicone Spatula 4-piece Set, Heat-Resistant Spatulas, Non-stick Rubber Spatulas with Stainless Steel Core",
+  "copyAr": "طقم ٤ سباطات سيليكون بأربع ألوان وقلب ستانلس ستيل. التفاصيل الكاملة على صفحة أمازون.",
+  "image": "assets/products/B01N32WEAC.jpg",
+  "amazonTitle": "Silicone Spatula 4-piece Set, Heat-Resistant Spatulas, Non-stick Rubber Spatulas with Stainless Steel Core",
+  "status": "جديد"
  }
 ]
