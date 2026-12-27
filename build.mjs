@@ -969,6 +969,9 @@ write('departments.html', page(`جميع الأقسام — ${cfg.brand.nameAr}`
     <p class="note">${esc(DISC_AR)}</p>
   </div></div>`));
 
+// sticky buy bar for phones: rendered at body level so no ancestor can capture it
+const buyBar = (p) => `<div class="buybar"><a class="buybar-a" href="${esc(amazon(p.asin))}" target="_blank" rel="nofollow sponsored noopener" data-asin="${esc(p.asin)}">شوف السعر الحالي على أمازون ${I.arrow}</a></div>`;
+
 // ---- product ------------------------------------------------------------
 for (const p of products) {
   const c = catOf(p.dept), t = typeOf(p.dept, p.type);
@@ -1011,7 +1014,7 @@ for (const p of products) {
         </div>
       </div>
       ${related.length ? `<section style="margin-top:26px"><div class="shead"><h2 style="font-size:16px">من نفس القسم</h2><a class="va" href="${u('c/' + c.slug + '.html')}">القسم كله</a></div><div class="grid">${related.map((x) => card(x)).join('')}</div></section>` : ''}
-    </div></div>${productLd(p)}`, imgOf(p) ? BASE + 'assets/share/' + p.asin + '.jpg' : ''));
+    </div></div>${productLd(p)}${buyBar(p)}`, imgOf(p) ? BASE + 'assets/share/' + p.asin + '.jpg' : ''));
 }
 
 // ---- edits / articles / policy / search / saved -------------------------
