@@ -1073,6 +1073,13 @@
   "note": "listing says black; the photo is a gold wallet",
   "verdict": "mismatch"
  },
+ "B0GZVRHQ2X": {
+  "checked": "2026-12-27",
+  "note": "two listing photos checked by eye: model wearing a dusty-pink crew-neck sports tee, long fit with side slits. Colour in the title matches the photos. No rating on the page, so no stars and no aggregateRating.",
+  "titleChecked": "2026-12-27",
+  "titleSource": "listing photos supplied by the production agent through main, 27 Dec 2026",
+  "verdict": "ok"
+ },
  "B0H4FX9MQT": {
   "checked": "2026-12-27",
   "note": "noun audit: the item in the photo matches the title",
