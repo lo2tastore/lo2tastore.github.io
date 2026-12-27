@@ -61,3 +61,19 @@ the site disagree about whether a page exists, the sheet is wrong and gets fixed
 
 Three products on the site (B0FT6T529V, B0F7CTFQD3, B0HTFYD69W) had no sheet row on
 27 Dec 2026; their CSV status says the page is on the site and the sheet still needs the row.
+
+## A photo must match the title before a page goes live (27 Dec 2026)
+
+Eight live pages were showing a different colour, or a different item, than their title said.
+That is the failure the colour rule names, and it had reached the site because the check lived
+only in someone's head. It is now a build step: `tools/photo_gate.py`.
+
+- The record lives in `data/photo-check.json`, one entry per ASIN: `verdict` (ok | mismatch),
+  the `checked` date, and a `note` saying what was compared. A scene row in `data/scenes.json`
+  with both `review` and `checked` filled is the older form of the same record.
+- A product still in the catalogue with a recorded `mismatch` fails the build.
+- A product with no record at all is listed as a warning with the count, so the gap shrinks.
+- Every new product gets its entry in the same change that adds its page.
+
+A photo that does not show what the title says can sell someone the wrong thing, which costs
+more than a missing product.

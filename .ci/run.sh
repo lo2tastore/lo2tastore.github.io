@@ -43,6 +43,12 @@ cp data/featured.json dist/_state/featured.json
 cp data/picks.json dist/_state/picks.json
 python3 -c "import json;print('rotation state published: last_run=%s' % json.load(open('data/rotation-state.json')).get('last_run'))"
 
+echo "== photo gate =="
+# Owner rule (27 Dec 2026): the colour and shape of a product photo must be checked against
+# the title before the page goes live. A recorded mismatch fails the run; unverified products
+# are listed so the gap stays visible.
+python3 tools/photo_gate.py
+
 echo "== regress =="
 # Exit 2 means a real break: a dead internal link, a missing page, a page without JSON-LD,
 # an untagged Amazon link, a price, a bot reference. Nothing is published in that case.
