@@ -607,7 +607,20 @@ const featured = products.filter((p) => p.featured).concat(products.filter((p) =
 // featured - we cannot vouch for what we have not read.
 const RAIL_FLOOR = 4.0;
 const railRating = (p) => (typeof p.rating === 'number' ? p.rating : -1);
-const railOk = (p) => railRating(p) >= RAIL_FLOOR;
+const railOk = (p) => railRating(p) >= RAIL_FLOOR && titleFresh(p);
+// Owner rule, 27 Dec 2026: a seller can replace the product on an ASIN after we record it.
+// A live read has to confirm the listing title, and a title that has not been confirmed in
+// TITLE_STALE_DAYS comes off the front page, the picks rail and the carousel - it stays in
+// the catalogue with its page, because an unconfirmed title is not proof of a wrong product.
+const TITLE_CHECKS = (() => { try { return read('data/photo-check.json'); } catch (e) { return {}; } })();
+const TITLE_STALE_DAYS = 30;
+const titleFresh = (p) => {
+  const c = TITLE_CHECKS[p.asin];
+  if (!c || c.verdict === 'mismatch') return false;
+  const t = Date.parse(String(c.titleChecked || '') + 'T00:00:00Z');
+  if (!t) return false;
+  return (Date.now() - t) / 86400000 <= TITLE_STALE_DAYS;
+};
 const picks = featured.filter((p) => imgOf(p) && railOk(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin))
   .sort((a, b) => railRating(b) - railRating(a)).slice(0, 8);
 const rest = products.filter((p) => !picks.some((x) => x.asin === p.asin))
