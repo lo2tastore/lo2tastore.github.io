@@ -601,9 +601,12 @@ const rest = products.filter((p) => !picks.some((x) => x.asin === p.asin))
 // hero: the moving render tiles, one per product, each opening its own page
 // four tiles, not six: at six the ring packed the cards so tightly that they covered each
 // other and the product inside was unreadable (his note, 23 Dec 2:22 AM)
-const heroTiles = featured.filter((p) => imgOf(p) && sceneFp(p.asin)).slice(0, 4);
+const heroTiles = featured.filter((p) => imgOf(p) && sceneFp(p.asin) && railOk(p)).slice(0, 4);
+// The RAIL_FLOOR rule covers every featured surface, not only the picks rail: the hero ring
+// and the carousel are the biggest pictures on the home page, so a 3.5 card there was the
+// rule leaking, not a design choice (found by the hourly check, 27 Dec 2026).
 // the desktop carousel: nine tiles, three on the stage at a time, all square-on at rest
-const carTiles = featured.filter((p) => imgOf(p) && sceneFp(p.asin)).slice(0, 9);
+const carTiles = featured.filter((p) => imgOf(p) && sceneFp(p.asin) && railOk(p)).slice(0, 9);
 // "أقسام المتجر": a round tile per section he named, each opening its shelf
 const DEPT_TILES = [
   { label: 'عناية', type: 'skincare', prefer: 'B0BRVRJQJM' },
