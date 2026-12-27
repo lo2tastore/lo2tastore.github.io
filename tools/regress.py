@@ -183,9 +183,15 @@ _below = {a for a, v in _rat.items()
           and (v['rating'] < 3.5 or (v.get('reviewCount') if isinstance(v.get('reviewCount'), int) else 0) < 3)}
 _live = [r for r in _rows if not r.get('hold') and r['asin'] not in _out and r['asin'] not in _blocked
          and r['asin'] not in _price_out and r['asin'] not in _below]
-EXPECT = len(_live) + 46
+# The founder count comes from the file, not a fixed 46: a founder page whose product is not on
+# Amazon any more is redirected to a real catalogue product and leaves this list (27 Dec 2026).
+try:
+    _fnd_n = len(json.load(open(os.path.join(ROOT, 'data/founder-products.json'), encoding='utf-8')))
+except (OSError, ValueError):
+    _fnd_n = 0
+EXPECT = len(_live) + _fnd_n
 if len(cat) != EXPECT: fails.append('catalog.json has %d entries, expected %d' % (len(cat), EXPECT))
-if len(fnd) != 46: fails.append('catalog.json has %d founder entries, expected 46' % len(fnd))
+if len(fnd) != _fnd_n: fails.append('catalog.json has %d founder entries, expected %d' % (len(fnd), _fnd_n))
 if len(asins) != len(cat): fails.append('catalog.json has %d duplicate asins' % (len(cat) - len(asins)))
 missing_urls = [c['asin'] for c in fnd if not os.path.exists(os.path.join(DIST, c['url'].lstrip('/')))]
 if missing_urls: fails.append('catalog founder entries with no page: %s' % missing_urls[:5])
