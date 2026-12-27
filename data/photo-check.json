@@ -4,6 +4,11 @@
   "note": "Max Factor Pan Stik tube; title matches (beige)",
   "verdict": "ok"
  },
+ "B076VZZJV9": {
+  "checked": "2026-12-27",
+  "note": "photo shows the piece named in the title; card image is the flat shot, worn shots stay in the gallery",
+  "verdict": "ok"
+ },
  "B078BMWXN4": {
   "checked": "2026-12-27",
   "note": "photo matches the title",
@@ -12,6 +17,11 @@
  "B07CY4K6VT": {
   "checked": "2026-12-27",
   "note": "Kinetics SolarGel silver bottle; title matches",
+  "verdict": "ok"
+ },
+ "B07DD8JCNY": {
+  "checked": "2026-12-27",
+  "note": "photo shows the piece named in the title; card image is the flat shot, worn shots stay in the gallery",
   "verdict": "ok"
  },
  "B08C2DZ4FR": {
@@ -39,9 +49,19 @@
   "note": "Moist-1 100 ml tube; title matches",
   "verdict": "ok"
  },
+ "B0B27PVJFY": {
+  "checked": "2026-12-27",
+  "note": "photo shows the piece named in the title; card image is the flat shot, worn shots stay in the gallery",
+  "verdict": "ok"
+ },
  "B0B3S5CSLC": {
   "checked": "2026-12-27",
   "note": "black liquid liner pen; title matches",
+  "verdict": "ok"
+ },
+ "B0B6H7R1QY": {
+  "checked": "2026-12-27",
+  "note": "photo shows the piece named in the title; card image is the flat shot, worn shots stay in the gallery",
   "verdict": "ok"
  },
  "B0B853W4GM": {
@@ -256,12 +276,12 @@
  },
  "B0HCP787DD": {
   "checked": "2026-12-27",
-  "note": "light blue tote with gold details; looks like the same bag as B0HCPFVGY7, two ASINs",
+  "note": "light blue tote with gold details; title now names the colour the photo shows",
   "verdict": "ok"
  },
  "B0HCPFVGY7": {
   "checked": "2026-12-27",
-  "note": "page title and photo are light blue; the listing title says black - page is consistent, the listing is not; needs a live read",
+  "note": "same light-blue tote as B0HCP787DD, two ASINs; kept out as the duplicate - its listing title says black while the photo is light blue",
   "verdict": "ok"
  },
  "B0HFQC9CYQ": {
@@ -271,7 +291,7 @@
  },
  "B0HKT7V8R2": {
   "checked": "2026-12-27",
-  "note": "photo reads rust/burnt orange, listing says Red - same garment, shade reads warm; keep, flag to production",
+  "note": "photo reads rust; title changed from Red to Rust to follow the photo (listing says Red)",
   "verdict": "ok"
  },
  "B0HKTCGMTB": {
