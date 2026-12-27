@@ -3413,6 +3413,7 @@
   "titleEn": "Long winter scarf, multiple colours, unisex",
   "copyAr": "كوفية شتوية طويلة بألوان وأشكال متعددة للجنسين. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0HVVVHYH7_11.jpg",
+  "hold": "1",
   "status": "جاهز — الصفحة على الموقع"
  },
  {
@@ -4162,10 +4163,11 @@
   "asin": "B0HTFYD69W",
   "dept": "women",
   "type": "hoodies",
-  "titleAr": "سويت شيرت نسائي برقبة دائرية بطبعة BROOKLYN — نبيتي",
-  "titleEn": "Women's Round-Neck BROOKLYN Print Sweatshirt, Burgundy, One Size",
-  "copyAr": "سويت شيرت نسائي برقبة دائرية بطبعة BROOKLYN، مقاس موحد. المقاسات والخامة على صفحة أمازون.",
+  "titleAr": "هودي نسائي برقبة دائرية",
+  "titleEn": "Round Neck Hoodie For Women",
+  "copyAr": "هودي نسائي برقبة دائرية. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
   "image": "assets/scenes/B0HTFYD69W_11.jpg",
+  "amazonTitle": "Round Neck Hoodie For Women",
   "status": "جاهز — الصفحة على الموقع"
  },
  {
