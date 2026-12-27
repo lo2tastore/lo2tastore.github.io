@@ -388,5 +388,75 @@
   "emoji": "💎",
   "icon": "watch",
   "titleEn": "Jewellery"
+ },
+ {
+  "slug": "lighting",
+  "title": "إضاءة",
+  "blurb": "لمبات مكتب وإضاءة قابلة للتعديل، مختارة بعناية.",
+  "order": 6,
+  "nav": true,
+  "types": [
+   {
+    "slug": "desk-lamps",
+    "title": "لمبات مكتب",
+    "titleEn": "Desk lamps"
+   }
+  ]
+ },
+ {
+  "slug": "wallets",
+  "title": "محافظ",
+  "blurb": "محافظ جلد وجيوب كروت، مختارة بعناية.",
+  "order": 7,
+  "nav": true,
+  "types": [
+   {
+    "slug": "wallets",
+    "title": "محافظ",
+    "titleEn": "Wallets"
+   }
+  ]
+ },
+ {
+  "slug": "bags",
+  "title": "شنط",
+  "blurb": "شنط مدرسية وشنط ظهر، مختارة بعناية.",
+  "order": 8,
+  "nav": true,
+  "types": [
+   {
+    "slug": "backpacks",
+    "title": "شنط ظهر",
+    "titleEn": "Backpacks"
+   }
+  ]
+ },
+ {
+  "slug": "mobile-accessories",
+  "title": "إكسسوارات موبايل",
+  "blurb": "كابلات وشواحن وإكسسوارات موبايل، مختارة بعناية.",
+  "order": 9,
+  "nav": true,
+  "types": [
+   {
+    "slug": "cables",
+    "title": "كابلات",
+    "titleEn": "Cables"
+   }
+  ]
+ },
+ {
+  "slug": "kitchen",
+  "title": "مطبخ",
+  "blurb": "أدوات مطبخ عملية، مختارة بعناية.",
+  "order": 10,
+  "nav": true,
+  "types": [
+   {
+    "slug": "kitchen-scales",
+    "title": "موازين مطبخ",
+    "titleEn": "Kitchen scales"
+   }
+  ]
  }
 ]
