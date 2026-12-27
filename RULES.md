@@ -77,3 +77,33 @@ only in someone's head. It is now a build step: `tools/photo_gate.py`.
 
 A photo that does not show what the title says can sell someone the wrong thing, which costs
 more than a missing product.
+
+## The card shows the whole item (27 Dec 2026)
+
+Five new cards went live cut: connectors trimmed, a scale display sliced off, backpack straps
+gone, and one lamp card carrying the listing's five inset panels. The cause was mechanical -
+the picks rail draws a card image into a 4:5 box with `object-fit: cover`, so a square photo
+lost 20% top and bottom - and the fix is mechanical too.
+
+- `.dpick .dpimg img` uses `contain`, never `cover`.
+- Every card image is built on the card aspect itself: 960x1200 (4:5), white background, the
+  whole item inside, at least 8% margin on every side. `tools/card_frame.py` does it.
+- A source photo that carries extra panels (insets, thumbnails, a second angle) is cropped to
+  the product before framing. Nothing else from the listing appears inside the card.
+- The card is judged by eye on the final file, not by a check that passed: a test cannot see a
+  crop.
+
+## The card shows the whole item (27 Dec 2026)
+
+Five new cards went live cut: connectors trimmed, a scale display sliced off, backpack straps
+gone, and one lamp card carrying the listing's five inset panels. The cause was mechanical -
+the picks rail draws a card image into a 4:5 box with `object-fit: cover`, so a square photo
+lost 20% top and bottom - and the fix is mechanical too.
+
+- `.dpick .dpimg img` uses `contain`, never `cover`.
+- Every card image is built on the card aspect itself: 960x1200 (4:5), white background, the
+  whole item inside, at least 8% margin on every side. `tools/card_frame.py` does it.
+- A source photo that carries extra panels (insets, thumbnails, a second angle) is cropped to
+  the product before framing. Nothing else from the listing appears inside the card.
+- The card is judged by eye on the final file, not by a check that passed: a test cannot see a
+  crop.
