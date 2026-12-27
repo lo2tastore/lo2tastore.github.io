@@ -3744,5 +3744,32 @@
   "image": "assets/scenes/B0FKNNY9S9_11.jpg",
   "amazonTitle": "Men's 100% Cotton Relaxed-Fit T-Shirt, Fuchsia, XXL",
   "hold": "1"
+ },
+ {
+  "asin": "B0FT6T529V",
+  "dept": "men",
+  "type": "hoodies",
+  "titleAr": "رومبا هودي ميلتون بغطاء رأس وجيب أمامي — أسود",
+  "titleEn": "Romba Melton Hoodie with Hood and Front Pocket, Black",
+  "copyAr": "هودي ميلتون بغطاء رأس وجيب أمامي، ينفع رجالي ونسائي. المقاسات والخامة على صفحة أمازون.",
+  "image": "assets/scenes/B0FT6T529V_11.jpg"
+ },
+ {
+  "asin": "B0F7CTFQD3",
+  "dept": "women",
+  "type": "hoodies",
+  "titleAr": "سويت شيرت مارتينا ستور بطبعة BROOKLYN — بني",
+  "titleEn": "Martina Store BROOKLYN Print Cotton Sweatshirt, Brown, One Size",
+  "copyAr": "سويت شيرت قطن بطبعة BROOKLYN من مارتينا ستور، مقاس موحد. المقاسات والخامة على صفحة أمازون.",
+  "image": "assets/scenes/B0F7CTFQD3_11.jpg"
+ },
+ {
+  "asin": "B0HTFYD69W",
+  "dept": "women",
+  "type": "hoodies",
+  "titleAr": "سويت شيرت نسائي برقبة دائرية بطبعة BROOKLYN — نبيتي",
+  "titleEn": "Women's Round-Neck BROOKLYN Print Sweatshirt, Burgundy, One Size",
+  "copyAr": "سويت شيرت نسائي برقبة دائرية بطبعة BROOKLYN، مقاس موحد. المقاسات والخامة على صفحة أمازون.",
+  "image": "assets/scenes/B0HTFYD69W_11.jpg"
  }
 ]

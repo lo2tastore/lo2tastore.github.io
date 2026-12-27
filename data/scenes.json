@@ -1436,5 +1436,35 @@
   "review": "colourway and shape match the Arabic title",
   "checked": "made and inspected 2026-12-26",
   "status": "ready"
+ },
+ "B0FT6T529V": {
+  "card": "assets/scenes/card/B0FT6T529V_45.jpg",
+  "fp": "assets/scenes/B0FT6T529V_45.jpg",
+  "sq": "assets/scenes/thumb/B0FT6T529V_11.jpg",
+  "kind": "render",
+  "source": "production agent gallery photo, relayed by main 27 Dec 2026",
+  "review": "render made from the listing photo; garment shape, print and colour match the source",
+  "checked": "compared side by side 2026-12-27",
+  "status": "ready"
+ },
+ "B0F7CTFQD3": {
+  "card": "assets/scenes/card/B0F7CTFQD3_45.jpg",
+  "fp": "assets/scenes/B0F7CTFQD3_45.jpg",
+  "sq": "assets/scenes/thumb/B0F7CTFQD3_11.jpg",
+  "kind": "render",
+  "source": "production agent gallery photo, relayed by main 27 Dec 2026",
+  "review": "render made from the listing photo; garment shape, print and colour match the source",
+  "checked": "compared side by side 2026-12-27",
+  "status": "ready"
+ },
+ "B0HTFYD69W": {
+  "card": "assets/scenes/card/B0HTFYD69W_45.jpg",
+  "fp": "assets/scenes/B0HTFYD69W_45.jpg",
+  "sq": "assets/scenes/thumb/B0HTFYD69W_11.jpg",
+  "kind": "render",
+  "source": "production agent gallery photo, relayed by main 27 Dec 2026",
+  "review": "render made from the listing photo; garment shape, print and colour match the source",
+  "checked": "compared side by side 2026-12-27",
+  "status": "ready"
  }
 }
