@@ -2346,3 +2346,16 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
   .hcar-track .hcard b{font-size:13.5px;padding:12px 13px}
   .hero-v2 .hv2-carousel + .hv2-ringwrap{display:none}
 }
+
+/* social traffic: a visitor from a post must be able to buy without scrolling on a phone.
+   The price itself stays off the page; the button opens Amazon where the price lives. */
+@media(max-width:640px){
+  body.inner .pdp{padding-bottom:92px}
+  body.inner .pdp .shot{aspect-ratio:4/3}
+  body.inner .pdp .cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0;width:100%;
+    min-height:58px;font-size:14.5px;border-radius:16px 16px 0 0;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 26px rgba(0,0,0,.4);
+  }
+}
