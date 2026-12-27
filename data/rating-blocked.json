@@ -1,0 +1,232 @@
+{
+ "read_at": "2026-12-27",
+ "rating_floor": 3.5,
+ "reviews_floor": 3,
+ "rows": {
+  "B0H5KQ6SJ7": {
+   "rating": 3.4,
+   "reviews": 24,
+   "reason": "rating 3.4 is below the 3.5 publishing floor"
+  },
+  "B0CF2423V7": {
+   "rating": 2.7,
+   "reviews": 13,
+   "reason": "rating 2.7 is below the 3.5 publishing floor"
+  },
+  "B0HNH7T7NX": {
+   "rating": 2.8,
+   "reviews": 8,
+   "reason": "rating 2.8 is below the 3.5 publishing floor"
+  },
+  "B0G4K7SLQX": {
+   "rating": 3.4,
+   "reviews": 171,
+   "reason": "rating 3.4 is below the 3.5 publishing floor"
+  },
+  "B0FT3P6WJR": {
+   "rating": 2.4,
+   "reviews": 4,
+   "reason": "rating 2.4 is below the 3.5 publishing floor"
+  },
+  "B0DY82N34S": {
+   "rating": 1.4,
+   "reviews": 2,
+   "reason": "rating 1.4 is below the 3.5 publishing floor"
+  },
+  "B0FHJ4Q7PW": {
+   "rating": 2,
+   "reviews": 2,
+   "reason": "rating 2 is below the 3.5 publishing floor"
+  },
+  "B0C1WC4QQR": {
+   "rating": 2.4,
+   "reviews": 33,
+   "reason": "rating 2.4 is below the 3.5 publishing floor"
+  },
+  "B0FV9X7J4T": {
+   "rating": 3.4,
+   "reviews": 52,
+   "reason": "rating 3.4 is below the 3.5 publishing floor"
+  },
+  "B0FHM18FCL": {
+   "rating": 3.3,
+   "reviews": 7,
+   "reason": "rating 3.3 is below the 3.5 publishing floor"
+  },
+  "B0FGWDYXCL": {
+   "rating": 2.6,
+   "reviews": 9,
+   "reason": "rating 2.6 is below the 3.5 publishing floor"
+  },
+  "B0FHN6XCHT": {
+   "rating": 3.2,
+   "reviews": 102,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0CW6HQ5RT": {
+   "rating": 3.2,
+   "reviews": 22,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0BCKYXHJY": {
+   "rating": 2.5,
+   "reviews": 51,
+   "reason": "rating 2.5 is below the 3.5 publishing floor"
+  },
+  "B0GZF1YLV8": {
+   "rating": 2.9,
+   "reviews": 61,
+   "reason": "rating 2.9 is below the 3.5 publishing floor"
+  },
+  "B0D9FQFV3P": {
+   "rating": 2.7,
+   "reviews": 18,
+   "reason": "rating 2.7 is below the 3.5 publishing floor"
+  },
+  "B0F5P42RD1": {
+   "rating": 2,
+   "reviews": 6,
+   "reason": "rating 2 is below the 3.5 publishing floor"
+  },
+  "B0DZ2V4S3W": {
+   "rating": 3.3,
+   "reviews": 5,
+   "reason": "rating 3.3 is below the 3.5 publishing floor"
+  },
+  "B0F44C6QFD": {
+   "rating": 3.2,
+   "reviews": 5,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0DQKNJ58N": {
+   "rating": 2.6,
+   "reviews": 2,
+   "reason": "rating 2.6 is below the 3.5 publishing floor"
+  },
+  "B0FBMDT4R1": {
+   "rating": 3.5,
+   "reviews": 2,
+   "reason": "only 2 review(s), below the 3-review floor"
+  },
+  "B0HC87D9P3": {
+   "rating": 5,
+   "reviews": 2,
+   "reason": "only 2 review(s), below the 3-review floor"
+  },
+  "B0FVG6FRYL": {
+   "rating": 2.2,
+   "reviews": 4,
+   "reason": "rating 2.2 is below the 3.5 publishing floor"
+  },
+  "B0F1DNLRMS": {
+   "rating": 3.1,
+   "reviews": 3,
+   "reason": "rating 3.1 is below the 3.5 publishing floor"
+  },
+  "B0C5DH32FL": {
+   "rating": 3.4,
+   "reviews": 41,
+   "reason": "rating 3.4 is below the 3.5 publishing floor"
+  },
+  "B0BGSK91PJ": {
+   "rating": 3.2,
+   "reviews": 6,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0H4HK13KP": {
+   "rating": 3.2,
+   "reviews": 20,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0923MQHCK": {
+   "rating": 2.8,
+   "reviews": 7,
+   "reason": "rating 2.8 is below the 3.5 publishing floor"
+  },
+  "B0F4P99G7R": {
+   "rating": 2.8,
+   "reviews": 30,
+   "reason": "rating 2.8 is below the 3.5 publishing floor"
+  },
+  "B0F7LQXNBV": {
+   "rating": 3.3,
+   "reviews": 14,
+   "reason": "rating 3.3 is below the 3.5 publishing floor"
+  },
+  "B0HD1D48X5": {
+   "rating": 2.8,
+   "reviews": 4,
+   "reason": "rating 2.8 is below the 3.5 publishing floor"
+  },
+  "B09FVXXQ5T": {
+   "rating": 3.2,
+   "reviews": 7,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0G4WJVHKB": {
+   "rating": 3.2,
+   "reviews": 9,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0G6NVNYP6": {
+   "rating": 3.4,
+   "reviews": 66,
+   "reason": "rating 3.4 is below the 3.5 publishing floor"
+  },
+  "B0BSTMBPJ7": {
+   "rating": 3.4,
+   "reviews": 33,
+   "reason": "rating 3.4 is below the 3.5 publishing floor"
+  },
+  "B0CMXSTPZ4": {
+   "rating": 1.9,
+   "reviews": 2,
+   "reason": "rating 1.9 is below the 3.5 publishing floor"
+  },
+  "B0HPYL388N": {
+   "rating": 5,
+   "reviews": 2,
+   "reason": "only 2 review(s), below the 3-review floor"
+  },
+  "B0GV1N3HSB": {
+   "rating": 3.2,
+   "reviews": 15,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0H2HQFHV6": {
+   "rating": 4.5,
+   "reviews": 2,
+   "reason": "only 2 review(s), below the 3-review floor"
+  },
+  "B0G4SF18JQ": {
+   "rating": 3.4,
+   "reviews": 26,
+   "reason": "rating 3.4 is below the 3.5 publishing floor"
+  },
+  "B0G4SGWFL6": {
+   "rating": 3.4,
+   "reviews": 26,
+   "reason": "rating 3.4 is below the 3.5 publishing floor"
+  },
+  "B0F48YVQCK": {
+   "rating": 1.5,
+   "reviews": 2,
+   "reason": "rating 1.5 is below the 3.5 publishing floor"
+  },
+  "B0H4GLH5NF": {
+   "rating": 1.7,
+   "reviews": 9,
+   "reason": "rating 1.7 is below the 3.5 publishing floor"
+  },
+  "B0GRZZ9CDS": {
+   "rating": 3,
+   "reviews": 2,
+   "reason": "rating 3 is below the 3.5 publishing floor"
+  },
+  "B0DRG9NF3P": {
+   "rating": 3.2,
+   "reviews": 45,
+   "reason": "rating 3.2 is below the 3.5 publishing floor"
+  }
+ }
+}

@@ -1592,7 +1592,7 @@ html[lang="en"] .rr-item{direction:ltr;text-align:left}
   border-radius:16px;padding:8px 8px 10px;box-shadow:0 16px 32px rgba(4,2,12,.45);
   transition:transform .3s var(--ease)}
 .dpick .dpimg{display:block;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--paper)}
-.dpick .dpimg img{width:100%;height:100%;object-fit:cover}
+.dpick .dpimg img{width:100%;height:100%;object-fit:contain;padding:6px}
 .dpick b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   font-family:"Noto Kufi Arabic",sans-serif;font-size:11px;font-weight:600;line-height:1.5;
   color:var(--text);margin-top:8px;min-height:33px}

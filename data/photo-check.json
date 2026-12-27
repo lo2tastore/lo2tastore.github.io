@@ -14,6 +14,11 @@
   "note": "noun audit: the item in the photo matches the title",
   "verdict": "ok"
  },
+ "B01N32WEAC": {
+  "checked": "2026-12-27",
+  "note": "four silicone spatulas in blue, orange, green and red on white; title matches the photo",
+  "verdict": "ok"
+ },
  "B073W882M9": {
   "checked": "2026-12-27",
   "note": "noun audit: the item in the photo matches the title",
@@ -96,8 +101,8 @@
  },
  "B09JPKT1HG": {
   "checked": "2026-12-27",
-  "note": "tan grainy genuine-leather wallet with the Motevia stamp; title matches the photo",
-  "verdict": "ok"
+  "note": "the only photo is a close-up of the leather texture, not the wallet itself; held until a full-product shot arrives",
+  "verdict": "mismatch"
  },
  "B09MV1FL9C": {
   "checked": "2026-12-27",
