@@ -451,7 +451,7 @@ function navbar(active) {
 
 function footer() {
   const fbimg = `<img class="fbrand" src="${u('assets/brand/logo-96.png')}" alt="${esc(cfg.brand.nameAr)} — ${esc(cfg.brand.nameEn)}" width="56" height="56" loading="lazy" style="width:56px;height:56px;border-radius:50%;display:block;margin:0 0 10px">`;
-  const nav = cats.filter((c) => c.nav).map((c) => `<a class="flink" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join('');
+  const nav = cats.filter((c) => c.nav && products.some((p) => p.dept === c.slug)).map((c) => `<a class="flink" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join('');
   const soc = (cfg.social || []).map((x) => `<a class="soc soc-${esc(x.icon)}" href="${esc(x.url)}" target="_blank" rel="noopener me" aria-label="${esc(x.name)}">${I[x.icon] || ''}<span>${esc(x.label)}</span></a>`).join(' ');
   const wa = cfg.whatsapp.map((w) => `<a class="wa" href="https://wa.me/${esc(w.number)}" target="_blank" rel="noopener" aria-label="واتساب ${esc(w.label)}">${I.wa}<span>${esc(w.label)}</span></a>`).join('');
   const mail = cfg.email ? `<a class="wa mail" href="mailto:${esc(cfg.email)}" aria-label="إيميل ${esc(cfg.email)}">${I.mail}<span dir="ltr">${esc(cfg.email)}</span></a>` : '';
@@ -1069,7 +1069,7 @@ write('saved.html', page(`قائمتي — ${cfg.brand.nameAr}`, 'القطع ا�
    <p class="note">${esc(DISC_AR)}</p></div></div>`));
 
 const searchChips = cats.filter((c) => c.nav || products.some((q) => q.dept === c.slug))
-  .map((c) => `<a class="chip" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join('')
+  .filter((c) => products.some((p) => p.dept === c.slug)).map((c) => `<a class="chip" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join('')
   + `<a class="chip" href="${u('articles.html')}">مقالات</a>`;
 write('search.html', page(`بحث — ${cfg.brand.nameAr}`, 'ابحث في مختارات لقطة ستور.', site + '/search.html', 'search',
   `<div class="page spage"><div class="wrap"><h1 class="ptitle">نتائج البحث</h1>
@@ -1088,7 +1088,7 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
      <input type="search" name="q" placeholder="${esc(cfg.searchPlaceholder)}" aria-label="بحث">
      <button type="submit" aria-label="بحث">ابحث</button>
    </form>
-   <p style="margin-top:18px">${cats.filter((c) => c.nav).map((c) => `<a class="chip" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join(' ')} <a class="chip" href="${u('articles.html')}">مقالات</a> <a class="chip" href="${u('')}">الرئيسية</a></p>
+   <p style="margin-top:18px">${cats.filter((c) => c.nav && products.some((p) => p.dept === c.slug)).map((c) => `<a class="chip" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join(' ')} <a class="chip" href="${u('articles.html')}">مقالات</a> <a class="chip" href="${u('')}">الرئيسية</a></p>
    <p class="note">${esc(DISC_AR)}</p></div></div>`));
 
 // ---- /sizes : size guide, assembled from the size articles' own text ----
