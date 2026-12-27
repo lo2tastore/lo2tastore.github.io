@@ -89,6 +89,20 @@ const scenes = (() => { try { return read('data/scenes.json'); } catch (e) { ret
 const sceneFp = (asin) => (scenes[asin] && scenes[asin].fp) || '';
 const sceneSq = (asin) => (scenes[asin] && scenes[asin].sq) || '';
 const sceneCard = (asin) => (scenes[asin] && scenes[asin].card) || '';
+// A home tile needs a picture that exists on disk. The old fallback was a thumb path that many
+// products never had, so a tile could point at a 404 (found 27 Dec 2026 by regress after the
+// rail floor let two unrated products into the carousel). Local files only: never a CDN.
+const localCard = (p) => {
+  const c = sceneCard(p.asin);
+  if (c && fs.existsSync(c)) return c;
+  const d = demoImages[p.asin];
+  if (d && fs.existsSync(d)) return d;
+  const prod = 'assets/products/' + p.asin + '.jpg';
+  if (fs.existsSync(prod)) return prod;
+  const th = 'assets/thumb/' + p.asin + '.jpg';
+  if (fs.existsSync(th)) return th;
+  return '';
+};
 // Founder products are preserved pages, not regenerated ones. Their 46 pages and heroes
 // came in as a verified pack and are copied through byte for byte; these catalogue
 // entries only drive the cards that link to them and the sitemap entries.
@@ -601,12 +615,12 @@ const rest = products.filter((p) => !picks.some((x) => x.asin === p.asin))
 // hero: the moving render tiles, one per product, each opening its own page
 // four tiles, not six: at six the ring packed the cards so tightly that they covered each
 // other and the product inside was unreadable (his note, 23 Dec 2:22 AM)
-const heroTiles = featured.filter((p) => imgOf(p) && sceneFp(p.asin) && railOk(p)).slice(0, 4);
+const heroTiles = featured.filter((p) => localCard(p) && railOk(p)).slice(0, 4);
 // The RAIL_FLOOR rule covers every featured surface, not only the picks rail: the hero ring
 // and the carousel are the biggest pictures on the home page, so a 3.5 card there was the
 // rule leaking, not a design choice (found by the hourly check, 27 Dec 2026).
 // the desktop carousel: nine tiles, three on the stage at a time, all square-on at rest
-const carTiles = featured.filter((p) => imgOf(p) && sceneFp(p.asin) && railOk(p)).slice(0, 9);
+const carTiles = featured.filter((p) => localCard(p) && railOk(p)).slice(0, 9);
 // "أقسام المتجر": a round tile per section he named, each opening its shelf
 const DEPT_TILES = [
   { label: 'عناية', type: 'skincare', prefer: 'B0BRVRJQJM' },
@@ -745,7 +759,7 @@ const home = `
   a.addEventListener('click',function(){try{localStorage.setItem('lo2ta_lang',(a.getAttribute('href')||'').indexOf('/en/')>-1?'en':'ar')}catch(e){}});})();</script>
   <div class="wrap hv2-carousel" data-carousel>
     <div class="hcar-view">
-      <div class="hcar-track" data-track>${carTiles.map((p) => `<a class="panel hcard" href="${esc(u('p/' + p.asin + '.html'))}" aria-label="${esc(p.titleAr)}"><img src="${esc(u(sceneCard(p.asin) || ('thumb/' + p.asin + '.jpg')))}" alt="${esc(p.titleAr)}" width="480" height="600" loading="eager" decoding="async"><b>${esc(railName(p.asin) || p.titleAr)}</b></a>`).join('')}</div>
+      <div class="hcar-track" data-track>${carTiles.map((p) => `<a class="panel hcard" href="${esc(u('p/' + p.asin + '.html'))}" aria-label="${esc(p.titleAr)}"><img src="${esc(u(localCard(p)))}" alt="${esc(p.titleAr)}" width="480" height="600" loading="eager" decoding="async"><b>${esc(railName(p.asin) || p.titleAr)}</b></a>`).join('')}</div>
     </div>
   </div>
   <div class="wrap hv2-ringwrap">
@@ -754,7 +768,7 @@ const home = `
       <span class="sheen"></span>
       <span class="parts">${'<i></i>'.repeat(14)}</span>
       <span class="disc"></span><span class="beam"></span>
-      <div class="ring" data-ring style="--n:${heroTiles.length * 2}">${heroTiles.concat(heroTiles).map((p, i) => `<a class="panel" style="--i:${i}" href="${esc(u('p/' + p.asin + '.html'))}" aria-label="${esc(p.titleAr)}"${i >= heroTiles.length ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${esc(u(sceneCard(p.asin) || ('assets/thumb/' + p.asin + '.jpg')))}" alt="${esc(p.titleAr)}" width="480" height="600" loading="eager" decoding="async"><b>${esc(railName(p.asin) || p.titleAr)}</b></a>`).join('')}</div>
+      <div class="ring" data-ring style="--n:${heroTiles.length * 2}">${heroTiles.concat(heroTiles).map((p, i) => `<a class="panel" style="--i:${i}" href="${esc(u('p/' + p.asin + '.html'))}" aria-label="${esc(p.titleAr)}"${i >= heroTiles.length ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${esc(u(localCard(p)))}" alt="${esc(p.titleAr)}" width="480" height="600" loading="eager" decoding="async"><b>${esc(railName(p.asin) || p.titleAr)}</b></a>`).join('')}</div>
     </div>
   </div>
 </section>
@@ -767,7 +781,7 @@ ${tgBand}
 ${catBand}
 <section class="driftsec picks"><div class="wrap"><div class="dhead"><span class="dash"></span><h2>اختياراتنا المميزة</h2>${playBtn('picks')}</div></div>
   <div class="drift rev" data-drift="picks">
-    <div class="dtrack">${pickCards.concat(pickCards).map((p, i) => `<a class="dpick" style="--sw:${i % 7}" href="${esc(u('p/' + p.asin + '.html'))}"${i >= pickCards.length ? ' aria-hidden="true" tabindex="-1"' : ''}><span class="dpheart" aria-hidden="true">${I.heart}</span><span class="dpimg"><img src="${esc(u(sceneCard(p.asin) || ('assets/thumb/' + p.asin + '.jpg')))}" alt="${esc(p.titleAr)}" width="480" height="600" loading="lazy" decoding="async"></span><b>${esc(railName(p.asin) || p.titleAr)}</b><span class="dpbtn">${EXT}<span>عرض المنتج</span></span></a>`).join('')}</div>
+    <div class="dtrack">${pickCards.concat(pickCards).map((p, i) => `<a class="dpick" style="--sw:${i % 7}" href="${esc(u('p/' + p.asin + '.html'))}"${i >= pickCards.length ? ' aria-hidden="true" tabindex="-1"' : ''}><span class="dpheart" aria-hidden="true">${I.heart}</span><span class="dpimg"><img src="${esc(u(localCard(p)))}" alt="${esc(p.titleAr)}" width="480" height="600" loading="lazy" decoding="async"></span><b>${esc(railName(p.asin) || p.titleAr)}</b><span class="dpbtn">${EXT}<span>عرض المنتج</span></span></a>`).join('')}</div>
   </div>
 </section>
 ${(() => {
@@ -787,7 +801,7 @@ ${(() => {
   if (!cards.length) return '';
   return `<section class="driftsec"><div class="wrap"><div class="dhead"><span class="dash"></span><h2>مختارات من الكتالوج</h2><a class="va" href="${u('products.html')}">كل المنتجات ←</a>${playBtn('catalogue')}</div></div>
   <div class="drift" data-drift="catalogue">
-    <div class="dtrack">${cards.concat(cards).map((p, i) => `<a class="dpick" style="--sw:${i % 7}" href="${esc(u('p/' + p.asin + '.html'))}"${i >= cards.length ? ' aria-hidden="true" tabindex="-1"' : ''}><span class="dpheart" aria-hidden="true">${I.heart}</span><span class="dpimg"><img src="${esc(u(sceneCard(p.asin) || ('assets/thumb/' + p.asin + '.jpg')))}" alt="${esc(p.titleAr)}" width="480" height="600" loading="lazy" decoding="async"></span><b>${esc(railName(p.asin) || p.titleAr)}</b><span class="dpbtn">${EXT}<span>عرض المنتج</span></span></a>`).join('')}</div>
+    <div class="dtrack">${cards.concat(cards).map((p, i) => `<a class="dpick" style="--sw:${i % 7}" href="${esc(u('p/' + p.asin + '.html'))}"${i >= cards.length ? ' aria-hidden="true" tabindex="-1"' : ''}><span class="dpheart" aria-hidden="true">${I.heart}</span><span class="dpimg"><img src="${esc(u(localCard(p)))}" alt="${esc(p.titleAr)}" width="480" height="600" loading="lazy" decoding="async"></span><b>${esc(railName(p.asin) || p.titleAr)}</b><span class="dpbtn">${EXT}<span>عرض المنتج</span></span></a>`).join('')}</div>
   </div></section>`;
 })()}
 <section class="trust"><div class="wrap"><div class="tbar">
