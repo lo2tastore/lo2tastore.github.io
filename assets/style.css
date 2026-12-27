@@ -154,7 +154,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .chip{background:#F4F1EA;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-family:"Noto Kufi Arabic",sans-serif;font-size:11.5px;font-weight:600;color:#33415C}
 .chip.on{background:var(--ink);color:#FAF7F2;border-color:transparent}
 .pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:start}
-.pdp .shot{background:#F4F1EA;border:1px solid var(--line);border-radius:16px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.pdp .shot{background:#F4F1EA;border:1px solid var(--line);border-radius:16px;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
 .pdp .shot img{width:100%;height:100%;object-fit:contain;padding:18px}
 .pdp .box{background:#F4F1EA;border:1px solid var(--line);border-radius:16px;padding:22px}
 .pdp h1{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(18px,2.4vw,25px);line-height:1.55;margin:6px 0 10px}
@@ -2352,7 +2352,13 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
    The price itself stays off the page; the button opens Amazon, where the price lives. */
 .buybar{display:none}
 @media(max-width:640px){
-  body.inner .pdp .shot{aspect-ratio:4/3}
+  /* the card is 4:5: the box matches it, so the card fills it with no letterbox, and the box
+     shrinks on a phone so the title and rating still land above the fold */
+  body.inner .pdp .shot{aspect-ratio:4/5;width:min(100%,62vw);margin-inline:auto}
+  /* on a phone the thumbnail strip would push the title under the fold; the zoom button still opens the photo */
+  body.inner .pdp .gthumbs{display:none}
+  /* on a product page the search row only pushes the photo and the title down; the sticky bar keeps the CTA */
+  body:has(.pdp) .head .wrap:has(form.search){display:none}
   body.inner .pdp{padding-bottom:84px}
   .buybar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:2147483000}
   .buybar-a{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:58px;
