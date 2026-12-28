@@ -997,7 +997,10 @@ for (const p of products) {
     ...relPool((x) => x.dept === p.dept && x.type !== p.type),
     ...relPool((x) => x.dept !== p.dept)
   ].slice(0, 8);
-  const gal = [...new Set([sceneFp(p.asin), imgOf(p.asin), GAL_SECOND[p.asin]].filter(Boolean))].map((x) => u(x));
+  // GAL_SECOND takes one path or a list: a listing can carry several extra shots (other angles,
+  // another colourway), and every one of them belongs in the strip behind the main photo.
+  const galExtra = [].concat(GAL_SECOND[p.asin] || []).filter(Boolean);
+  const gal = [...new Set([sceneFp(p.asin), imgOf(p.asin), ...galExtra].filter(Boolean))].map((x) => u(x));
   const img = gal.length
     ? `<div class="gal" data-gal>
         <div class="gmain" data-gmain style="--sw:1"><img class="gimg" src="${esc(gal[0])}" alt="${esc(p.titleAr)}" decoding="async"><button class="zbtn" type="button" data-zoomb aria-pressed="false">تكبير</button><span class="ztip">مرّر على الصورة أو اضغط تكبير</span></div>

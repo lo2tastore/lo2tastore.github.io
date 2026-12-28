@@ -1543,5 +1543,14 @@
   "review": "the dress in the photo matches the title: cami straps, V neck, full length, cotton jersey; colour is beige",
   "checked": "compared side by side with the owner's file 2026-12-28",
   "status": "ready"
+ },
+ "B0GHGVNX3B": {
+  "fp": "assets/scenes/B0GHGVNX3B_11.jpg",
+  "card": "assets/scenes/B0GHGVNX3B_11.jpg",
+  "kind": "photo",
+  "source": "owner batch 28 Dec 2026: square 1600x1600 black hoodie, plain white ground, product fills the frame",
+  "review": "the hoodie in the photo matches the title: hooded, zip front, padded, jacket-like cut; print and sleeve letters kept white, only the ground takes the card colour",
+  "checked": "compared side by side with the owner's file 2026-12-28",
+  "status": "ready"
  }
 }
