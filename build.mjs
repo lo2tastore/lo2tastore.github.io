@@ -1552,17 +1552,6 @@ function pageScope(html) {
         url: ORIGIN + '/p/' + e.asin + '.html' };
       if (BRANDS[e.asin]) ld.brand = { '@type': 'Brand', name: BRANDS[e.asin] };
       if (e.img) ld.image = [ORIGIN + '/' + String(e.img).replace(/^\/+/, '')];
-      // The pack's own title and description predate these rules. Same limits as every other
-      // page: a title inside 60 characters, a description of 70 to 160 that says what it is.
-      body = body.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(shortTitle({ titleAr: e.t })) + '</title>');
-      const fdesc = (() => {
-        let d = String(e.t || '').trim() + ' — قطعة مختارة من كتالوج لقطة ستور. صور المنتج وتفاصيله على لقطة ستور.';
-        if (d.length > 160) d = d.slice(0, 157).replace(/[\s،,\-]+$/, '') + '…';
-        if (d.length < 70) d = d + ' القطعة معروضة بصورها وتفاصيلها على لقطة ستور.';
-        return d;
-      })();
-      body = body.replace(/<meta name="description" content="[^"]*"/, '<meta name="description" content="' + esc(fdesc) + '"');
-      body = body.replace(/<meta property="og:description" content="[^"]*"/, '<meta property="og:description" content="' + esc(fdesc) + '"');
       body = body.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(ld) + '</script></head>');
     }
     fs.writeFileSync(path.join(ROOT, 'dist/p', e.asin + '.html'), body);
