@@ -15,7 +15,7 @@ Rules enforced (from Momo, 26 Dec 05:58 and later):
     after, no Arabic and no emoji glued to it, no trailing punctuation
   * caption and first comment both carry the link
   * no exact price anywhere; only the bands تحت 300 / 500 / 1000 / 1500 (Latin
-    digits), and the band must be the smallest one with band >= price * 1.15
+    digits), and the band must be the smallest one with price <= 0.85 * band
   * «تحت 700» and any other band value is invalid
   * banned phrases: «اكتب الكود على موقع لقطة», «اللينك في البايو»,
     «اللينك مستني في أول تعليق» (except Facebook)
@@ -26,7 +26,7 @@ import json
 import re
 import sys
 
-SAFETY = 1.15
+SAFETY = 1.15  # a band is safe only when band >= price * 1.15 (15% headroom)
 BANDS = [300, 500, 1000, 1500]
 TAG = "lo2tastore11-21"
 ARABIC = re.compile(r"[\u0600-\u06FF]")
@@ -43,8 +43,9 @@ LINK_IN_COMMENT_ONLY = "اللينك مستني في أول تعليق"
 
 
 def band_for(price):
+    need = price * SAFETY
     for b in BANDS:
-        if b >= price * SAFETY:
+        if b >= need:
             return b
     return None
 
