@@ -83,6 +83,9 @@ const depts = read('data/departments.json');
 const liveDepts = depts.filter((d) => products.some((p) => (d.maps || [d.slug]).includes(p.dept)));
 const env = read('data/envelope.json');
 const demoImages = (() => { try { return read('data/demo-images.json'); } catch (e) { return {}; } })();
+// Which brand a product carries, when its listing states one. Only names recorded here are
+// used, and a product with no entry carries no brand at all rather than the store's own name.
+const BRANDS = (() => { try { return read('data/brands.json'); } catch (e) { return {}; } })();
 
 // Owner instruction, 28 Dec 2026: a second gallery photo in a different colour must say so,
 // or the visitor thinks both colours arrive. The photo is the truth, so the label names the
@@ -1015,7 +1018,7 @@ for (const p of products) {
     : `<div class="gal noimg-gal"><div class="gmain noimg"><span class="ncat">${esc(t ? t.title : '')}</span><span class="nmark" aria-hidden="true">◆</span><span class="nbrand">Lo2ta Store</span></div></div>`;
   const stars = (typeof p.rating === 'number' && p.rating > 0)
     ? `<div class="stars"><span class="st">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5 - Math.round(p.rating))}</span><span>${p.rating.toFixed(1)}${p.reviewCount ? ' (' + p.reviewCount + ')' : ''}</span></div>` : '';
-  write('p/' + p.asin + '.html', page(`${p.titleAr} — ${cfg.brand.nameAr}`, p.copyAr, site + '/p/' + p.asin + '.html', p.dept,
+  write('p/' + p.asin + '.html', page(shortTitle(p), productDesc(p), site + '/p/' + p.asin + '.html', p.dept,
     `<div class="page"><div class="wrap">
       <div class="crumbs"><a href="${u('')}">الرئيسية</a> / <a class="flink" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a> / ${esc(t ? t.title : '')}</div>
       <div class="pdp">
@@ -1339,10 +1342,7 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
       const pr = products.find((x) => x.asin === file.slice(2, 12));
       const enTitle = pr && (pr.titleEn || '').trim();
       if (enTitle) {
-        en = en.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(enTitle) + ' — ' + esc(cfg.brand.nameEn) + '</title>');
         en = en.replace(/<h1>[\s\S]*?<\/h1>/, '<h1>' + esc(enTitle) + '</h1>');
-        en = en.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + esc(enTitle) + '$2');
-        en = en.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + esc(enTitle) + '$2');
       }
     }
   // v56: on the English copy the small labels (nav pills, department names, the type
@@ -1432,10 +1432,48 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
     en = en.split("Eijour men's black gabardine trousers GBCRM011-502 من ايجوير -502").join("Eijour men's black gabardine trousers GBCRM011-502");
     en = en.split("فستان نسائية قصة النسيسة (M, Red) (M, Red) (M, Red)").join("Women's dress with a fitted cut (M, Red)");
     en = en.split("إلى Lo2ta Store").join("Go to Lo2ta Store");
+    // The product's own English title and description are written LAST, after every label and
+    // name translation has run: written earlier, the translation pass rewrites the Arabic name
+    // inside the title and leaves both names in it.
+    if (/^p\/[A-Z0-9]{10}\.html$/.test(file)) {
+      const pr = products.find((x) => x.asin === file.slice(2, 12));
+      if (pr) {
+        const enTitle = (pr.titleEn || '').trim();
+        if (enTitle) {
+          en = en.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '</title>');
+          en = en.replace(/<h1>[\s\S]*?<\/h1>/, '<h1>' + esc(enTitle) + '</h1>');
+          en = en.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '$2');
+          en = en.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '$2');
+        }
+        en = en.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(productDescEn(pr)) + '$2');
+        en = en.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(productDescEn(pr)) + '$2');
+      }
+    }
     fs.mkdirSync(path.dirname(path.join(ROOT, 'dist/en', file)), { recursive: true });
     fs.writeFileSync(path.join(ROOT, 'dist/en', file), en);
     out.push('en/' + file);
   }
+}
+
+// ---- English product pages: their own title and description, written last ----
+// The English copy is produced by translating the Arabic page, and the translation pass
+// rewrites the Arabic name inside the title. Writing the product's English title and
+// description after every transform is what keeps one name, one description, and a title
+// that fits a search result.
+for (const p of products) {
+  const f = path.join(ROOT, 'dist/en/p', p.asin + '.html');
+  if (!fs.existsSync(f)) continue;
+  let h = fs.readFileSync(f, 'utf8');
+  const enTitle = (p.titleEn || '').trim();
+  if (enTitle) {
+    const t = '<title>' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '</title>';
+    h = h.replace(/<title>[\s\S]*?<\/title>/, t);
+    h = h.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '$2');
+    h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '$2');
+  }
+  h = h.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(productDescEn(p)) + '$2');
+  h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(productDescEn(p)) + '$2');
+  fs.writeFileSync(f, h);
 }
 
 const DEPT_AR = { 'حريمي': 'women', 'رجالي': 'men', 'أطفال': 'kids', 'جمال وعطور': 'beauty', 'مجوهرات': 'jewelry' };
@@ -1499,8 +1537,11 @@ function pageScope(html) {
     // availability), so every catalogue entry answers a search engine the same way. The
     // founder body itself is untouched: this is one script tag before </head>.
     if (!body.includes('application/ld+json') && body.includes('</head>')) {
+      // Same rules as the generated pages: absolute url, no aggregateRating, and a brand only
+      // when the product's own listing states one.
       const ld = { '@context': 'https://schema.org', '@type': 'Product', name: e.t, sku: e.asin,
-        url: site + '/p/' + e.asin + '.html', brand: { '@type': 'Brand', name: cfg.brand.nameAr } };
+        url: ORIGIN + '/p/' + e.asin + '.html' };
+      if (BRANDS[e.asin]) ld.brand = { '@type': 'Brand', name: BRANDS[e.asin] };
       if (e.img) ld.image = [ORIGIN + '/' + String(e.img).replace(/^\/+/, '')];
       body = body.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(ld) + '</script></head>');
     }
@@ -1517,6 +1558,64 @@ function pageScope(html) {
 console.log(`built ${out.length} pages, ${products.length} products, ${liveDepts.length}/${depts.length} departments, tag=${TAG}, source=${env.source}, guard=ok`);
 
 
+// ---- page titles, descriptions and brands ---------------------------------
+// A search result cuts the title at about 60 characters, so the title is written to fit: the
+// store suffix plus a product name that still says what the piece is. The full name stays in
+// the H1 and on the page.
+function shortTitle(p) {
+  const suffix = ' — ' + cfg.brand.nameAr;
+  const room = 60 - suffix.length;
+  let t = String(p.titleAr || '').trim().replace(/\s+/g, ' ');
+  if (t.length > room) {
+    t = t.slice(0, room - 1);
+    const cut = t.lastIndexOf(' ');
+    if (cut > 20) t = t.slice(0, cut);
+    t = t.replace(/[\s—،,\-]+$/, '');
+  }
+  return t + suffix;
+}
+function shortTitleEn(name, brandEn) {
+  const suffix = ' — ' + brandEn;
+  const room = 60 - suffix.length;
+  let t = String(name || '').trim().replace(/\s+/g, ' ');
+  if (t.length > room) {
+    t = t.slice(0, room - 1);
+    const cut = t.lastIndexOf(' ');
+    if (cut > 20) t = t.slice(0, cut);
+    t = t.replace(/[\s,\-—]+$/, '');
+  }
+  return t + suffix;
+}
+// The description is written from the row's own facts - its name, its type and its department -
+// so every product has its own, 70 to 160 characters, and none of them is a stock line. It
+// never states a price and never claims availability.
+function productDesc(p) {
+  const t = typeOf(p.dept, p.type);
+  const c = catOf(p.dept);
+  const tail = ' صور المنتج وتفاصيله على لقطة ستور.';
+  const name = String(p.titleAr || '').trim().replace(/\s+/g, ' ');
+  let mid = '';
+  if (t && c) mid = ' — ' + t.title + ' من ' + c.title + '.';
+  else if (t) mid = ' — ' + t.title + '.';
+  let s = name + mid;
+  if ((s + tail).length < 70) s += ' قطعة مختارة من الكتالوج.';
+  s += tail;
+  if (s.length > 160) {
+    const keep = 160 - (mid + tail).length;
+    if (keep > 30) s = name.slice(0, keep).replace(/[\s،,\-]+$/, '') + mid + tail;
+  }
+  if (s.length > 160) s = s.slice(0, 157).replace(/[\s،,\-]+$/, '') + '…';
+  if (s.length < 70) s = s + ' قطعة مختارة من الكتالوج على لقطة ستور.';
+  return s;
+}
+function productDescEn(p) {
+  const name = String(p.titleEn || p.titleAr || '').trim().replace(/\s+/g, ' ');
+  let s = name + ' — photos, sizes and the full details on Lo2ta Store.';
+  if (s.length < 70) s = name + ' — a pick from the Lo2ta Store catalogue, with photos, sizes and the full details.';
+  if (s.length > 160) s = s.slice(0, 157).replace(/[\s,\-]+$/, '') + '…';
+  return s;
+}
+
 // ---- structured data + sitemap dates -------------------------------------
 // Product markup carries the facts a search engine needs to understand the page.
 // It deliberately has no offers, no price and no availability: the site never states a
@@ -1527,17 +1626,19 @@ function productLd(p) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.titleAr,
-    description: p.copyAr,
+    description: productDesc(p),
     sku: p.asin,
-    url: site + '/p/' + p.asin + '.html',
-    brand: { '@type': 'Brand', name: (p.brand || cfg.brand.nameAr) },
+    url: ORIGIN + '/p/' + p.asin + '.html',
   };
+  // Owner rule (28 Dec 2026): a rating is only ever marked up when it is a rating of THIS
+  // page, given by visitors here and shown on the page. The number we read on the listing is
+  // Amazon's; republishing it as ours is a false claim about the page. Until the site collects
+  // its own ratings there is no aggregateRating at all - not a smaller one, none.
+  // Brand: only the brand the product actually carries. A product whose listing does not
+  // establish one carries no brand rather than the store's own name.
+  const brand = BRANDS[p.asin];
+  if (brand) obj.brand = { '@type': 'Brand', name: brand };
   if (img) obj.image = [img.startsWith('http') ? img : ORIGIN + '/' + img.replace(/^\/+/, '')];
-  // The rating is shown on the page next to its review count, so it may be marked up too.
-  // It is never marked up on its own: a rating with no count is not evidence of anything.
-  if (typeof p.rating === 'number' && p.rating > 0 && p.reviewCount > 0) {
-    obj.aggregateRating = { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.reviewCount, bestRating: 5, worstRating: 1 };
-  }
   return '<script type="application/ld+json">' + JSON.stringify(obj) + '</script>';
 }
 function siteLd() {
@@ -1615,7 +1716,13 @@ if (redirects) console.log('redirects: ' + redirects + ' page(s) that left the s
 
 // ---- sitemap + robots (written after staging so every page is listed) ----
 const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html$');
-const urls = out.filter((f) => f.endsWith('.html') && f !== '404.html' && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
+// saved.html and search.html are tools, not pages: both are noindex and neither belongs in a
+// sitemap. The founder product pages are real pages and belong in it even though the build
+// copies them from their pack instead of writing them from the catalogue.
+const UTILITY = new Set(['saved.html', 'search.html', 'en/saved.html', 'en/search.html']);
+const founderPages = FOUNDER.map((e) => 'p/' + e.asin + '.html').filter((f) => fs.existsSync(path.join(ROOT, 'dist', f)));
+const allFiles = [...new Set([...out, ...founderPages])];
+const urls = allFiles.filter((f) => f.endsWith('.html') && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
 fs.writeFileSync(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
 fs.writeFileSync(path.join(ROOT, 'dist/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log(`sitemap: ${urls ? urls.split('\n').length : 0} urls`);
