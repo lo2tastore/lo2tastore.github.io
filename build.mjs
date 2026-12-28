@@ -1465,6 +1465,15 @@ for (const p of products) {
   if (!fs.existsSync(f)) continue;
   let h = fs.readFileSync(f, 'utf8');
   const enTitle = (p.titleEn || '').trim();
+  if (!enTitle) {
+    const m = h.match(/<title>([\s\S]*?)<\/title>/);
+    if (m && m[1].length > 60) {
+      let t = m[1].slice(0, 59);
+      const cut = t.lastIndexOf(' ');
+      if (cut > 30) t = t.slice(0, cut);
+      h = h.replace(/<title>[\s\S]*?<\/title>/, '<title>' + t.replace(/[\s,\-—]+$/, '') + '</title>');
+    }
+  }
   if (enTitle) {
     const t = '<title>' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '</title>';
     h = h.replace(/<title>[\s\S]*?<\/title>/, t);
@@ -1724,6 +1733,40 @@ const founderPages = FOUNDER.map((e) => 'p/' + e.asin + '.html').filter((f) => f
 const allFiles = [...new Set([...out, ...founderPages])];
 const urls = allFiles.filter((f) => f.endsWith('.html') && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
 fs.writeFileSync(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
+// ---- SEO audit, printed with every build ---------------------------------
+// Owner decision (28 Dec 2026): the same checks the external audit tool makes, run inside the
+// build so every publish prints them. Warnings only: this never fails a build.
+{
+  const problems = { title: [], desc: [], h1: [], canon: [], rating: [], alt: [] };
+  const locs = urls.match(/<loc>[^<]+<\/loc>/g) || [];
+  for (const loc of locs) {
+    const u = loc.replace(/<\/?loc>/g, '');
+    const rel = u.replace(ORIGIN + '/', '');
+    const f = path.join(ROOT, 'dist', rel);
+    if (!fs.existsSync(f) || !f.endsWith('.html')) continue;
+    const h = fs.readFileSync(f, 'utf8');
+    const t = (h.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1];
+    const d = (h.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
+    if (t.length < 10 || t.length > 60) problems.title.push(rel + ' (' + t.length + ')');
+    if (d.length < 70 || d.length > 160) problems.desc.push(rel + ' (' + d.length + ')');
+    const h1 = (h.match(/<h1[\s\S]*?<\/h1>/g) || []).length;
+    if (h1 !== 1) problems.h1.push(rel + ' (' + h1 + ')');
+    const c = (h.match(/<link rel="canonical" href="([^"]*)"/) || [, ''])[1];
+    if (!c.startsWith('http')) problems.canon.push(rel);
+    if (h.includes('aggregateRating')) problems.rating.push(rel);
+    // an empty alt="" is a deliberate decorative image; a missing alt attribute is not
+    const imgs = h.match(/<img[^>]*>/g) || [];
+    const noalt = imgs.filter((i) => !/\salt=/.test(i)).length;
+    if (noalt) problems.alt.push(rel + ' (' + noalt + ')');
+  }
+  const total = Object.values(problems).reduce((n, a) => n + a.length, 0);
+  console.log('seo audit: ' + locs.length + ' urls in the sitemap, ' + total + ' warning(s)');
+  for (const [k, list] of Object.entries(problems)) {
+    if (!list.length) continue;
+    console.log('  ' + k + ': ' + list.length + ' -> ' + list.slice(0, 5).join(', ') + (list.length > 5 ? ' …' : ''));
+  }
+}
+
 fs.writeFileSync(path.join(ROOT, 'dist/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log(`sitemap: ${urls ? urls.split('\n').length : 0} urls`);
 
