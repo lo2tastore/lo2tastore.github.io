@@ -1,94 +1,79 @@
 {
-  "intro": "ثلاث قوائم من القطع اللي على الموقع دلوقتي، كل واحدة ليها سبب واضح. السعر والتوفر بيتعرضوا على أمازون وقت الشراء.",
-  "lists": [
-    {
-      "slug": "best-value",
-      "title": "الأفضل قيمة مقابل السعر",
-      "line": "قطع من ماركات معروفة بأساسيات بتتلبس وتتعاشر كتير. قارن السعر على أمازون قبل ما تشتري.",
-      "asins": [
-        "B0C48DH2DJ",
-        "B0FGFDRBQC",
-        "B0FHJ4Q7PW",
-        "B0GZVRHQ2X",
-        "B0DCW4Y99V",
-        "B0D2DTR7WK",
-        "B0HQ446K18",
-        "B0G4X4JSGR"
-      ]
-    },
-    {
-      "slug": "daily-use",
-      "title": "الأفضل للاستخدام اليومي المكثف",
-      "line": "قطع معمولة للاستخدام المتكرر كل يوم، مش للمناسبات.",
-      "asins": [
-        "B0GZQZW6Z3",
-        "B0HNH7T7NX",
-        "B0HV84QGTQ",
-        "B0FZCNBVXP",
-        "B0CW6HQ5RT",
-        "B0G1ZKLRGB",
-        "B0FV9X7J4T",
-        "B0FK7ZGYSK"
-      ]
-    },
-    {
-      "slug": "budget",
-      "title": "خيار اقتصادي بشروط واضحة",
-      "line": "اختيارات بسيطة، والشروط واضحة قبل الشراء: المقاس والخامة والتوفر على صفحة أمازون.",
-      "asins": [
-        "B091BS8QB8",
-        "B0G4WJVHKB",
-        "B001GNBVRQ",
-        "B012AIU89C",
-        "B0C85BBCYG",
-        "B0CMXSTPZ4",
-        "B0CR8PD6H7",
-        "B0D5W9SBMG"
-      ]
-    }
-  ],
-  "rows": [
-    {
-      "slug": "row-women",
-      "title": "مختارات من النساء",
-      "asins": [
-        "B0GY5JTZ6V",
-        "B0HMSMD2HW",
-        "B0GD6DLNZ1",
-        "B0GZ4BSGZF",
-        "B0CGTQ1XBK",
-        "B0BCKYXHJY",
-        "B0HNGCPQG5",
-        "B0HN567TY3",
-        "B0DWJ163H7",
-        "B0HJ8SQ3X1",
-        "B0F817P9TF",
-        "B073W882M9",
-        "B0DQKNJ58N",
-        "B0H5KQ6SJ7",
-        "B0HNPWQL6W"
-      ]
-    },
-    {
-      "slug": "row-men",
-      "title": "مختارات من الرجال",
-      "asins": [
-        "B0FJ7QJBSZ",
-        "B0BD5H5CJK",
-        "B0H67183B9",
-        "B0H9HJQJCG",
-        "B0F4P99G7R",
-        "B0HD1D48X5",
-        "B0GNTGFHDP",
-        "B0HTFVR3PH",
-        "B0BFFVF2YW",
-        "B0HV82QFRX",
-        "B0F5NBLN21",
-        "B0GYJK476J",
-        "B0G2T21CLX",
-        "B0G4K7SLQX",
-        "B0HKDK8WXK"
-      ]
-    }
-  ]
+ "intro": "ثلاث قوائم من القطع اللي على الموقع دلوقتي، كل واحدة ليها سبب واضح. السعر والتوفر بيتعرضوا على أمازون وقت الشراء.",
+ "lists": [
+  {
+   "slug": "best-value",
+   "title": "الأفضل قيمة مقابل السعر",
+   "line": "قطع من ماركات معروفة بأساسيات بتتلبس وتتعاشر كتير. قارن السعر على أمازون قبل ما تشتري.",
+   "asins": [
+    "B0DCW4Y99V",
+    "B0HQ446K18",
+    "B0C48DH2DJ",
+    "B0G4X4JSGR",
+    "B0FZCNBVXP",
+    "B0HKT7V8R2"
+   ]
+  },
+  {
+   "slug": "daily-use",
+   "title": "الأفضل للاستخدام اليومي المكثف",
+   "line": "قطع معمولة للاستخدام المتكرر كل يوم، مش للمناسبات.",
+   "asins": [
+    "B0G1ZKLRGB",
+    "B0D45ZBMQW",
+    "B0GZPTWVKB",
+    "B0H9HJQJCG",
+    "B0D43KFKBJ"
+   ]
+  },
+  {
+   "slug": "budget",
+   "title": "خيار اقتصادي بشروط واضحة",
+   "line": "اختيارات بسيطة، والشروط واضحة قبل الشراء: المقاس والخامة والتوفر على صفحة أمازون.",
+   "asins": [
+    "B091BS8QB8",
+    "B0BKZMN6BX",
+    "B0DLVBT5PD",
+    "B091C8MGV1",
+    "B0C85BBCYG"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "slug": "row-women",
+   "title": "مختارات من النساء",
+   "asins": [
+    "B0GZ4BSGZF",
+    "B0HM5CB4Z3",
+    "B0CGTQ1XBK",
+    "B0HCP787DD",
+    "B0HJ8YZFNT",
+    "B0F817P9TF",
+    "B0HBN7FCVN",
+    "B0B9XS12WH",
+    "B0GHKYCMB3",
+    "B0F9X3KWYS",
+    "B0DSWMXBTH",
+    "B0BWND6741"
+   ]
+  },
+  {
+   "slug": "row-men",
+   "title": "مختارات من الرجال",
+   "asins": [
+    "B0BFFVF2YW",
+    "B0H67183B9",
+    "B0BYJTXWJD",
+    "B0CZ7MRX53",
+    "B0FJ7QJBSZ",
+    "B0F5NBLN21",
+    "B0G2T21CLX",
+    "B0BD5H5CJK",
+    "B0HTFVR3PH",
+    "B0GNTGFHDP",
+    "B0HV82QFRX"
+   ]
+  }
+ ]
 }
