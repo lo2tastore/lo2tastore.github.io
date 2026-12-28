@@ -1534,5 +1534,14 @@
  "B0BVRTPQRN": {
   "fp": "assets/scenes/B0BVRTPQRN_11.jpg",
   "card": "assets/scenes/B0BVRTPQRN_11.jpg"
+ },
+ "B0CD9SX8F2": {
+  "fp": "assets/scenes/B0CD9SX8F2_11.jpg",
+  "card": "assets/scenes/B0CD9SX8F2_11.jpg",
+  "kind": "photo",
+  "source": "owner batch 28 Dec 2026: square 1600x1600 beige studio shot, white ground, whole dress in frame",
+  "review": "the dress in the photo matches the title: cami straps, V neck, full length, cotton jersey; colour is beige",
+  "checked": "compared side by side with the owner's file 2026-12-28",
+  "status": "ready"
  }
 }
