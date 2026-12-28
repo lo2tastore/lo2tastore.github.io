@@ -15,7 +15,7 @@ Rules enforced (from Momo, 26 Dec 05:58 and later):
     after, no Arabic and no emoji glued to it, no trailing punctuation
   * caption and first comment both carry the link
   * no exact price anywhere; only the bands تحت 300 / 500 / 1000 / 1500 (Latin
-    digits), and the band must be the smallest one with price <= 0.85 * band
+    digits), and the band must be the smallest one with band >= price * 1.15
   * «تحت 700» and any other band value is invalid
   * banned phrases: «اكتب الكود على موقع لقطة», «اللينك في البايو»,
     «اللينك مستني في أول تعليق» (except Facebook)
