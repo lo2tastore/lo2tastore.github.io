@@ -1231,11 +1231,9 @@ const uxAr = UX_STYLE + `<main class="wrap ux"><h1>المنتج ده مش متا
 <p lang="en" dir="ltr">This product is no longer available. Browse today's picks or the departments instead.</p>
 <div class="ux-row"><a class="ux-btn" href="${u('picks.html')}">اختيارات اليوم</a><a class="ux-btn ghost" href="${u('')}">الرئيسية</a></div></main>`;
 const NOINDEX = '<meta name="robots" content="noindex,follow"></head>';
-for (const asin of BLOCKED) {
-  write('p/' + asin + '.html', page('المنتج مش متاح — ' + cfg.brand.nameAr,
-    'المنتج ده مش متاح حاليًا في لقطة ستور.', site + '/p/' + asin + '.html', '', uxAr)
-    .replace('</head>', NOINDEX));
-}
+// Owner instruction, 28 Dec 2026: a pulled or held product never gets a page that says it is
+// unavailable - the visitor lands on the right shelf instead. The redirect stubs are written
+// further down (see REDIRECTS), so this loop is gone on purpose.
 
 const catalog = products.map((p) => ({ asin: p.asin, t: p.titleAr, te: p.titleEn || '', img: (SCENE_CATALOG.has(p.asin) ? sceneFp(p.asin) : imgOf(p)), dept: p.dept, type: p.type, tags: (p.titleEn || '') + ' ' + ((typeOf(p.dept, p.type) || {}).titleEn || ''), url: u('p/' + p.asin + '.html'), amz: amazon(p.asin), rating: (typeof p.rating === 'number' ? p.rating : null), reviews: (typeof p.reviewCount === 'number' ? p.reviewCount : 0) }));
 fs.mkdirSync(path.join(ROOT, 'dist/data'), { recursive: true });
@@ -1552,7 +1550,18 @@ function pageSource(f) {
 // visits gets a redirect to the right shelf instead of a 404. The stub carries no product
 // content, no rating, no price and no JSON-LD, it is noindex and it is never listed in the
 // sitemap: it only sends the visitor and the crawler to a real page.
-const REDIRECTS = cfg.redirects || {};
+const REDIRECTS = Object.assign({}, cfg.redirects || {});
+// Every blocked ASIN (held for a wrong photo or name, below the rating floor, or pulled by hand)
+// joins the redirect map. Its shelf is its own department when that department page exists,
+// otherwise the home page. A product that comes back live is in `products`, and a live page is
+// written before this point, so it is skipped here and keeps its real page.
+const deptByAsin = new Map(allRows.map((p) => [p.asin, p.dept]));
+const liveAsins = new Set(products.map((p) => p.asin));
+for (const asin of BLOCKED) {
+  if (liveAsins.has(asin) || REDIRECTS[asin]) continue;
+  const d = deptByAsin.get(asin);
+  REDIRECTS[asin] = (d && fs.existsSync(path.join(ROOT, 'dist/c', d + '.html'))) ? 'c/' + d + '.html' : 'index.html';
+}
 let redirects = 0;
 for (const [asin, target] of Object.entries(REDIRECTS)) {
   const dest = String(target).replace(/^\/+/, '');
