@@ -1274,6 +1274,16 @@ fs.writeFileSync(path.join(ROOT, 'dist/data/catalog.json'), JSON.stringify(catal
 // and offers are exactly what the participation terms forbid us to publish. Leaving the file
 // out of dist is what keeps the offers off the pages.
 try { fs.copyFileSync(path.join(ROOT, 'favicon.ico'), path.join(ROOT, 'dist/favicon.ico')); out.push('favicon.ico'); } catch (e) {}
+
+// IndexNow ownership key: a <32 hex>.txt file at the site root that the search engines fetch to
+// prove we own the host. It has to reach dist, or the deploy (rsync dist/) never serves it and
+// the key check fails. Matched by shape so a rotated key only needs the new file committed.
+for (const f of fs.readdirSync(ROOT)) {
+  if (/^[0-9a-f]{32}\.txt$/.test(f)) {
+    fs.copyFileSync(path.join(ROOT, f), path.join(ROOT, 'dist', f));
+    out.push(f);
+  }
+}
 fs.mkdirSync(path.join(ROOT, 'dist/assets'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'assets'), path.join(ROOT, 'dist/assets'), {
   recursive: true,
