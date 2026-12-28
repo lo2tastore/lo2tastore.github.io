@@ -57,7 +57,22 @@ def load_products():
         if r['category'].strip() in EXCLUDE_CATS:
             continue
         rows.append(r)
-    return rows
+    # Owner rule (28 Dec 2026): a pick must carry a rating of 4.0 or more, and a product
+    # with no rating is never a pick. This is the same test the build applies to the home
+    # rail, the hero ring and the carousel, so the picks can never disagree with them.
+    RAIL_FLOOR = 4.0
+    try:
+        ratings = json.loads((ROOT / 'data/ratings.json').read_text(encoding='utf-8'))
+    except Exception:
+        ratings = {}
+    kept = []
+    for r in rows:
+        v = (ratings.get(r['asin']) or {}).get('rating')
+        if isinstance(v, (int, float)) and v >= RAIL_FLOOR:
+            kept.append(r)
+    print('rotate: pool %d, dropped %d with a rating under %s or none'
+          % (len(kept), len(rows) - len(kept), RAIL_FLOOR))
+    return kept
 
 def score(p, day, seas, recent):
     h = int(hashlib.sha1((p['asin'] + day).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
