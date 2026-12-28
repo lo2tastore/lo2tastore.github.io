@@ -83,6 +83,12 @@ const depts = read('data/departments.json');
 const liveDepts = depts.filter((d) => products.some((p) => (d.maps || [d.slug]).includes(p.dept)));
 const env = read('data/envelope.json');
 const demoImages = (() => { try { return read('data/demo-images.json'); } catch (e) { return {}; } })();
+
+// Owner instruction, 28 Dec 2026: a second gallery photo in a different colour must say so,
+// or the visitor thinks both colours arrive. The photo is the truth, so the label names the
+// colour the second photo actually shows.
+const GAL_SECOND = (() => { try { return read('data/gal-second.json'); } catch (e) { return {}; } })();
+const GAL_NOTE = (() => { try { return read('data/gal-notes.json'); } catch (e) { return {}; } })();
 // Styled scenes are ours, not Amazon's: the 4:5 is the card and the page hero, the 1:1 is
 // for the small cards. The Amazon photo stays in the gallery so nothing is misrepresented.
 const scenes = (() => { try { return read('data/scenes.json'); } catch (e) { return {}; } })();
@@ -991,11 +997,11 @@ for (const p of products) {
     ...relPool((x) => x.dept === p.dept && x.type !== p.type),
     ...relPool((x) => x.dept !== p.dept)
   ].slice(0, 8);
-  const gal = [sceneFp(p.asin), imgOf(p)].filter(Boolean).map((x) => u(x));
+  const gal = [...new Set([sceneFp(p.asin), imgOf(p.asin), GAL_SECOND[p.asin]].filter(Boolean))].map((x) => u(x));
   const img = gal.length
     ? `<div class="gal" data-gal>
         <div class="gmain" data-gmain style="--sw:1"><img class="gimg" src="${esc(gal[0])}" alt="${esc(p.titleAr)}" decoding="async"><button class="zbtn" type="button" data-zoomb aria-pressed="false">تكبير</button><span class="ztip">مرّر على الصورة أو اضغط تكبير</span></div>
-        ${gal.length > 1 ? `<div class="gthumbs">${gal.map((s, i) => `<button class="gth${i ? '' : ' on'}" style="--sw:${(i + 2) % 7}" type="button" data-gth="${i}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>` : `<div class="gthumbs g1"><button class="gth on" type="button" data-gth="0"><img src="${esc(gal[0])}" alt=""></button><span class="gmore">صور أكتر على أمازون</span></div>`}
+        ${gal.length > 1 ? `<div class="gthumbs">${gal.map((s, i) => `<button class="gth${i ? '' : ' on'}" style="--sw:${(i + 2) % 7}" type="button" data-gth="${i}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>` + (GAL_NOTE[p.asin] ? `<span class="gmore">${esc(GAL_NOTE[p.asin])}</span>` : '') : `<div class="gthumbs g1"><button class="gth on" type="button" data-gth="0"><img src="${esc(gal[0])}" alt=""></button><span class="gmore">صور أكتر على أمازون</span></div>`}
       </div>`
     : `<div class="gal noimg-gal"><div class="gmain noimg"><span class="ncat">${esc(t ? t.title : '')}</span><span class="nmark" aria-hidden="true">◆</span><span class="nbrand">Lo2ta Store</span></div></div>`;
   const stars = (typeof p.rating === 'number' && p.rating > 0)
