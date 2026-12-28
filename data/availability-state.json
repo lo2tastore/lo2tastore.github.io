@@ -372,6 +372,13 @@
    "state": "متاح"
   }
  ],
+ "B08ZRTJ1QV": [
+  {
+   "readAt": "2026-12-28 05:10",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
  "B091BS8QB8": [
   {
    "readAt": "2026-12-23 09:35",
@@ -591,6 +598,13 @@
    "state": "غير متاح"
   }
  ],
+ "B09RS48G6X": [
+  {
+   "readAt": "2026-12-28 05:45",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
  "B09VCP3J5Q": [
   {
    "readAt": "2026-12-23 09:35",
@@ -677,6 +691,13 @@
    "state": "متاح"
   }
  ],
+ "B0B4P87PR5": [
+  {
+   "readAt": "2026-12-28 05:45",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
  "B0B4V4GNJF": [
   {
    "readAt": "2026-12-23 09:35",
@@ -694,6 +715,13 @@
  "B0B8J17NSX": [
   {
    "readAt": "2026-12-23 09:35",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
+ "B0B8TMPJS2": [
+  {
+   "readAt": "2026-12-28 05:45",
    "source": "sheet W",
    "state": "متاح"
   }
@@ -794,6 +822,20 @@
   },
   {
    "readAt": "2026-12-24 05:26",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
+ "B0BH19FNMZ": [
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
+  }
+ ],
+ "B0BH1B4KTV": [
+  {
+   "readAt": "2026-12-28 05:45",
    "source": "sheet W",
    "state": "متاح"
   }
@@ -970,6 +1012,20 @@
    "state": "غير متاح"
   }
  ],
+ "B0BVRTLG9J": [
+  {
+   "readAt": "2026-12-28 05:45",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
+ "B0BVRTPQRN": [
+  {
+   "readAt": "2026-12-28 05:45",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
  "B0BWND6741": [
   {
    "readAt": "2026-12-23 09:35",
@@ -1004,6 +1060,13 @@
   },
   {
    "readAt": "2026-12-24 05:25",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
+ "B0BYPHTVMD": [
+  {
+   "readAt": "2026-12-28 05:45",
    "source": "sheet W",
    "state": "متاح"
   }
@@ -1199,6 +1262,13 @@
  "B0CCP3THP9": [
   {
    "readAt": "2026-12-23 09:35",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
+ "B0CD9SX8F2": [
+  {
+   "readAt": "2026-12-28 06:05",
    "source": "sheet W",
    "state": "متاح"
   }
@@ -1522,6 +1592,13 @@
    "readAt": "2026-12-24 05:24",
    "source": "sheet W",
    "state": "متاح"
+  }
+ ],
+ "B0CV1DPJDL": [
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
   }
  ],
  "B0CVQPY65T": [
@@ -2420,6 +2497,13 @@
    "state": "متاح"
   }
  ],
+ "B0F7CTFQD3": [
+  {
+   "readAt": "2026-12-27 05:06",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-27 05:06"
+  }
+ ],
  "B0F7LQXNBV": [
   {
    "readAt": "2026-12-23 09:35",
@@ -2517,6 +2601,13 @@
    "readAt": "2026-12-24 05:21",
    "source": "sheet W",
    "state": "غير متاح"
+  }
+ ],
+ "B0FGFDRBQC": [
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
   }
  ],
  "B0FGWDYXCL": [
@@ -2785,6 +2876,13 @@
    "state": "متاح"
   }
  ],
+ "B0FT6T529V": [
+  {
+   "readAt": "2026-12-27 05:06",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-27 05:06"
+  }
+ ],
  "B0FTB3ZC2Q": [
   {
    "readAt": "2026-12-23 09:35",
@@ -2856,6 +2954,13 @@
    "state": "غير متاح"
   }
  ],
+ "B0FWKTMQST": [
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
+  }
+ ],
  "B0FWNKQQBY": [
   {
    "readAt": "2026-12-23 09:35",
@@ -2873,6 +2978,13 @@
    "readAt": "2026-12-24 05:27",
    "source": "sheet W",
    "state": "متاح"
+  }
+ ],
+ "B0FX1HVTKK": [
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
   }
  ],
  "B0FX2X1WVY": [
@@ -2913,6 +3025,13 @@
    "readAt": "2026-12-23 09:35",
    "source": "sheet W",
    "state": "متاح"
+  }
+ ],
+ "B0FZ4V2X46": [
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
   }
  ],
  "B0FZCNBVXP": [
@@ -3021,12 +3140,22 @@
  ],
  "B0G4SF18JQ": [
   {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
+  {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
    "state": "متاح"
   }
  ],
  "B0G4SGWFL6": [
+  {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
   {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
@@ -3169,6 +3298,11 @@
  ],
  "B0GD6DLNZ1": [
   {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
+  {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
    "state": "متاح"
@@ -3194,6 +3328,13 @@
   },
   {
    "readAt": "2026-12-24 05:28",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
+ "B0GHGVNX3B": [
+  {
+   "readAt": "2026-12-28 06:55",
    "source": "sheet W",
    "state": "متاح"
   }
@@ -3314,12 +3455,22 @@
  ],
  "B0GV1N3HSB": [
   {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
+  {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
    "state": "متاح"
   }
  ],
  "B0GVBVCFXH": [
+  {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
   {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
@@ -3372,6 +3523,11 @@
   }
  ],
  "B0GY5JTZ6V": [
+  {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
   {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
@@ -3459,6 +3615,13 @@
    "state": "متاح"
   }
  ],
+ "B0GZVRHQ2X": [
+  {
+   "readAt": "2026-12-27 15:35",
+   "source": "sheet W",
+   "state": "متاح"
+  }
+ ],
  "B0H1D6V1BB": [
   {
    "readAt": "2026-12-23 09:35",
@@ -3472,6 +3635,11 @@
   }
  ],
  "B0H2HQFHV6": [
+  {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
   {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
@@ -3708,7 +3876,19 @@
    "state": "متاح"
   }
  ],
+ "B0HKDK8WXK": [
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
+  }
+ ],
  "B0HKMNX4YM": [
+  {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
   {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
@@ -3732,6 +3912,13 @@
    "readAt": "2026-12-23 09:35",
    "source": "sheet W",
    "state": "متاح"
+  }
+ ],
+ "B0HKSVYZQP": [
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
   }
  ],
  "B0HKSX1SYZ": [
@@ -3815,6 +4002,11 @@
    "readAt": "2026-12-24 05:26",
    "source": "sheet W",
    "state": "متاح"
+  },
+  {
+   "readAt": "2026-12-25 19:30",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-25 19:30"
   }
  ],
  "B0HKTCD8PT": [
@@ -4010,6 +4202,11 @@
  ],
  "B0HMSMD2HW": [
   {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
+  {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
    "state": "متاح"
@@ -4023,6 +4220,11 @@
   }
  ],
  "B0HNDCMTVW": [
+  {
+   "readAt": "2026-12-24 10:04",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-24 10:05"
+  },
   {
    "readAt": "2026-12-24 10:05",
    "source": "sheet W",
@@ -4159,6 +4361,13 @@
    "readAt": "2026-12-23 09:35",
    "source": "sheet W",
    "state": "متاح"
+  }
+ ],
+ "B0HTFYD69W": [
+  {
+   "readAt": "2026-12-27 05:06",
+   "source": "sheet W",
+   "state": "متاح — 2026-12-27 05:06"
   }
  ],
  "B0HV82QFRX": [
