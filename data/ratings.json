@@ -1960,5 +1960,11 @@
   "reviewCount": 0,
   "source": "production agent, live page, 25-26 Dec 2026"
  },
- "_note": "Ratings shown on product pages. Owner rule, 25 Dec 2026: a rating is read straight from the live page's rating widget - never from a sheet cell - and it is written here with the date it was read and who read it. A rating only ever renders together with its review count; the build refuses to show one without the other. No price and no availability belongs in this file."
+ "_note": "Ratings shown on product pages. Owner rule, 25 Dec 2026: a rating is read straight from the live page's rating widget - never from a sheet cell - and it is written here with the date it was read and who read it. A rating only ever renders together with its review count; the build refuses to show one without the other. No price and no availability belongs in this file.",
+ "B08ZRTJ1QV": {
+  "rating": 4.5,
+  "readAt": "2026-12-28",
+  "reviewCount": 2710,
+  "source": "production agent, live page, 28 Dec 2026"
+ }
 }
