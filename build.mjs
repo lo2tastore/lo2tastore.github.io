@@ -150,6 +150,16 @@ for (const asin of BELOW_FLOOR.keys()) BLOCKED.add(asin);
 // home featured row or the picks lists. B0GQTPR4VS is here pending the operator's review.
 const PICKS_EXCLUDED = new Set((cfg.picksExcluded || []));
 for (const p of products) if (BLOCKED.has(p.asin)) throw new Error('blocked ASIN still in catalogue: ' + p.asin);
+// Owner rule, 28 Dec 2026: a fractional number is never written with the Arabic decimal separator
+// (U+066B). At body size it renders as a dot that reads as a digit - "١٣٫٥" shipped and was read as
+// 13.6 inches. Write the number in Latin digits with a Latin point, or in words ("١٣ ونص").
+for (const p of allRows) {
+  for (const field of ['titleAr', 'titleEn', 'copyAr']) {
+    if (p[field] && p[field].includes('\u066B')) {
+      throw new Error('Arabic decimal separator in ' + p.asin + ' ' + field + ' - write the number in Latin digits with a Latin point, or in words');
+    }
+  }
+}
 const envByAsin = new Map((env.items || []).map((it) => [it.asin, it]));
 const apiImg = (asin) => (((envByAsin.get(asin) || {}).images) || {}).large || '';
 const imgOf = (p) => (env.source === 'live' ? apiImg(p.asin) : (demoImages[p.asin] || ''));
