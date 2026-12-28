@@ -36,6 +36,12 @@ python3 tools/rating_coverage.py || true  # coverage report only, never blocks
 echo "== build =="
 node build.mjs
 
+echo "== smoke gate =="
+# Owner rule (28 Dec 2026): a build that ships a product page without its photo is not
+# published. Ten pages at random plus every page this commit touched are opened and checked
+# for a real product photo; the placeholder card stops the run here, before anything is staged.
+python3 tools/smoke_gate.py || { echo "smoke gate: BLOCKING - a product page has no photo; nothing is published"; exit 1; }
+
 echo "== rotation state out =="
 mkdir -p dist/_state
 cp data/rotation-state.json dist/_state/rotation-state.json
