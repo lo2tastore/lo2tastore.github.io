@@ -877,7 +877,13 @@ for (const sh of TYPE_SHELF) {
 // ---- picks.html : the three comparison lists ---------------------------------
 {
   const grids = PICKS.lists.map((l) => {
-    const items = l.asins.map((a) => byAsin(a)).filter((p) => p && imgOf(p));
+    // Owner rule (26 Dec, restated 28 Dec): every featured surface carries a rating of 4.0
+    // or more, and the three comparison lists are featured surfaces. A product with no
+    // rating is not a pick either: we cannot vouch for what we have not read. Same test as
+    // the home rail, so the two surfaces can never disagree.
+    const items = l.asins.map((a) => byAsin(a))
+      .filter((p) => p && imgOf(p) && railOk(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin));
+    if (!items.length) return '';
     return `<section class="sect picklist" id="${esc(l.slug)}">
       <div class="shead"><span class="star">★</span><div><h2>${esc(l.title)}</h2><span class="sub">${esc(l.line)}</span></div></div>
       <div class="grid${items.length <= 3 ? ' few' : ''}" data-catgrid>${items.map((p) => card(p)).join('')}</div>
