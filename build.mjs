@@ -1299,6 +1299,12 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
     `<a class="lb-soc-a ${icon}" href="${esc(href)}"${attrs} aria-label="${esc(label)}" title="${esc(label)}"><span class="ico-wrap">${I[icon] || ''}</span></a>`).join('');
   const btns = rows.map(([href, icon, label, sub, cls, attrs]) =>
     `<a class="lb-btn ${icon} ${cls}" href="${esc(href)}"${attrs}><span class="lb-ic">${I[icon] || ''}</span><span class="lb-tx"><b>${esc(label)}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</span></a>`).join('\n    ');
+  // Only an ASIN with a real page on the site is navigable. A code the registry knows but the
+  // catalogue does not show (out of stock, over the price cap, below the rating floor) goes in
+  // its own map, so the box can answer «مش متوفر حاليًا» instead of opening a dead page.
+  const onSite = new Set([...products.map((p) => p.asin), ...FOUNDER.map((f) => f.asin)]);
+  const liveByCode = {}, offsiteByCode = {};
+  for (const [a, c] of Object.entries(CODE_OF)) (onSite.has(a) ? liveByCode : offsiteByCode)[c] = a;
   const linksHtml = head(`روابط لقطة ستور - ${cfg.brand.nameEn}`,
     'كل روابط لقطة ستور في مكان واحد: الموقع، متجرنا على أمازون، فيسبوك، تليجرام، تيك توك، إنستجرام، يوتيوب، واتساب، والإيميل.',
     site + '/links/', 'links') + `
@@ -1338,11 +1344,13 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
   <p class="lb-note">${esc(DISC_AR)} <a href="${u('disclosure.html')}">الإفصاح والسياسات</a></p>${cfg.trademarkNoticeEn ? `
   <p class="lb-note lb-tm" dir="ltr">${esc(cfg.trademarkNoticeEn)}</p>` : ''}
   <div class="lb-soc">${socBtns}</div>
-  <script>window.LB_CODES=${JSON.stringify(Object.fromEntries(Object.entries(CODE_OF).map(([a, c]) => [c, a])))};</script>
+  <script>window.LB_CODES=${JSON.stringify(liveByCode)};window.LB_OFFSITE=${JSON.stringify(offsiteByCode)};</script>
   <script>
   (function () {
-    var M = window.LB_CODES || {};
+    var M = window.LB_CODES || {}, OFF = window.LB_OFFSITE || {};
     var f = document.getElementById('lb-code'), i = document.getElementById('lb-code-in'), e = document.getElementById('lb-code-err');
+    var ERR_UNKNOWN = e ? e.textContent : '';
+    var ERR_OFFSITE = 'المنتج ده مش متوفر على الموقع حاليًا.';
     function norm(s) {
       s = String(s == null ? '' : s);
       // Arabic-Indic (٠-٩) and Persian (۰-۹) digits become ASCII, so a code typed on an
@@ -1358,7 +1366,12 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
       var asin = M[String(parseInt(k, 10))];
       if (!asin && /^[A-Za-z0-9]{10}$/.test(k)) asin = k.toUpperCase(); // a pasted ASIN still works
       if (asin) { location.href = '../p/' + asin + '.html'; return true; }
-      if (e) { e.hidden = false; }
+      // A code the registry knows but the site has no page for is not a wrong code: say the
+      // product is not available instead of sending the shopper to a page that does not exist.
+      if (e) {
+        e.textContent = OFF[String(parseInt(k, 10))] ? ERR_OFFSITE : ERR_UNKNOWN;
+        e.hidden = false;
+      }
       return false;
     }
     if (f) f.addEventListener('submit', function (ev) { ev.preventDefault(); open(i && i.value); });
