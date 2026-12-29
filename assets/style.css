@@ -2416,21 +2416,21 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 .lb-gifts{background:linear-gradient(135deg,rgba(240,180,41,.16),rgba(240,180,41,.05));border-color:rgba(240,180,41,.38)}
 
 .gift{max-width:900px}
-.gift-head{margin:4px 0 6px;padding-bottom:14px;border-bottom:2px solid #0B1730}
-.gift-brand{font-family:"Noto Kufi Arabic",sans-serif;font-size:12px;letter-spacing:.4px;color:var(--muted);margin:0 0 6px}
+.gift-head{margin:4px 0 6px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,.16)}
+.gift-brand{font-family:"Noto Kufi Arabic",sans-serif;font-size:12px;letter-spacing:.4px;color:#9FB2CF;margin:0 0 6px}
 .gift-sec{margin-top:22px}
-.gift-h2{display:flex;align-items:baseline;gap:10px;font-family:"Noto Kufi Arabic",sans-serif;font-size:19px;font-weight:700;color:#0B1730;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.gift-count{font-family:"Noto Naskh Arabic",sans-serif;font-size:12px;font-weight:400;color:var(--muted)}
+.gift-h2{display:flex;align-items:baseline;gap:10px;font-family:"Noto Kufi Arabic",sans-serif;font-size:19px;font-weight:700;color:#F7E7C6;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14)}
+.gift-count{font-family:"Noto Naskh Arabic",sans-serif;font-size:12px;font-weight:400;color:#9FB2CF}
 .gift-list{list-style:none;padding:0;margin:0}
-.gift-item{padding:13px 0;border-bottom:1px dotted #DDE3EC}
+.gift-item{padding:13px 0;border-bottom:1px dotted rgba(255,255,255,.12)}
 .gift-main{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.gift-name{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;font-weight:700;color:var(--text)}
-.gift-why{margin:6px 0 8px;font-size:13.5px;line-height:1.9;color:#33415C}
-.gift-lnk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#0B5CD5;text-decoration:none;border-bottom:1px solid rgba(11,92,213,.35);padding-bottom:1px}
-.gift-lnk:hover,.gift-lnk:focus-visible{color:#0B1730;border-bottom-color:#0B1730}
-.gift-foot{margin-top:26px;padding-top:14px;border-top:2px solid #0B1730;font-size:12.5px;line-height:1.95;color:#33415C}
+.gift-name{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;font-weight:700;color:#FAF7F2}
+.gift-why{margin:6px 0 8px;font-size:13.5px;line-height:1.9;color:#B9C6DC}
+.gift-lnk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#FFC24D;text-decoration:none;border-bottom:1px solid rgba(255,194,77,.45);padding-bottom:1px}
+.gift-lnk:hover,.gift-lnk:focus-visible{color:#FFF7E6;border-bottom-color:#FFF7E6}
+.gift-foot{margin-top:26px;padding-top:14px;border-top:2px solid rgba(255,255,255,.16);font-size:12.5px;line-height:1.95;color:#B9C6DC}
 .gift-foot p{margin:0 0 8px}
-.gift-strong{font-weight:700;color:var(--text)}
+.gift-strong{font-weight:700;color:#F7E7C6}
 .pcode--sm{margin:0;padding:4px 11px 4px 5px;gap:6px}
 .pcode--sm .pcode-l{font-size:11px}
 .pcode--sm .pcode-n{width:26px;height:26px;font-size:12.5px}
