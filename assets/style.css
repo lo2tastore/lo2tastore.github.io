@@ -2371,12 +2371,15 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 
 /* ---- short product code (29 Dec 2026) ---------------------------------- */
 /* The code is the number a post can say out loud: «كود ٤٧». It sits above the
-   Amazon button on the product page, and the box on /links/ turns it into the
-   product page. Gold on navy, the same pair the rest of the site uses. */
+   Amazon button on the product page, and the box on /pages turns it into the
+   product page. The number sits in a white disc with a black ring and a black
+   numeral: the badge the owner approved and the films carry. */
 .pcode{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px;padding:7px 13px;border-radius:999px;
   background:#0F1B33;color:#F7E7C6;font-size:12px;line-height:1;box-shadow:0 8px 18px rgba(15,27,51,.14)}
 .pcode-l{color:#C9B489}
-.pcode-n{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;font-weight:700;color:#F0B429;letter-spacing:1.5px}
+.pcode-n{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px;box-sizing:border-box;
+  border-radius:50%;background:#fff;border:2px solid var(--ink);color:var(--ink);
+  font-family:"Noto Kufi Arabic",sans-serif;font-size:14px;font-weight:700;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
 .pcode-h{color:#9FB2CF;text-decoration:none;border-bottom:1px dotted rgba(159,178,207,.55);font-size:11px;padding-bottom:1px}
 .pcode-h:hover,.pcode-h:focus-visible{color:#F7E7C6;border-bottom-color:#F0B429}
 
@@ -2398,3 +2401,36 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 .lb-code-go:active{transform:scale(.99)}
 .lb-code-err{margin:9px 0 0;font-size:12px;line-height:1.7;color:#FF9E9E}
 @media (max-width:380px){.lb-code-in{font-size:15px}.lb-code-go{padding:0 14px;font-size:12.5px}}
+
+/* ---- Christmas gift guide (/gifts, 29 Dec 2026) -------------------------- */
+/* The guide arrives as finished copy from the posting side. These rules give it the site's
+   own paper, navy and gold instead of the print stylesheet it was written in, and the code
+   badge is the same component the product pages carry. */
+.giftsband{background:linear-gradient(180deg,#0B1730,#101E3A);border-block:1px solid rgba(255,255,255,.08)}
+.giftsband .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.giftsband .tx{flex:1 1 280px;min-width:0}
+.giftsband h2{font-family:"Noto Kufi Arabic",sans-serif;font-size:18px;font-weight:700;color:#F7E7C6}
+.giftsband p{font-size:12px;line-height:1.9;color:#9FB0CC;margin-top:6px}
+.giftsband .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#FFC24D,#E9A11A);color:#1A1206;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:13px;box-shadow:0 10px 24px rgba(233,161,26,.26);text-decoration:none}
+@media(max-width:600px){.giftsband .go{width:100%}}
+.lb-gifts{background:linear-gradient(135deg,rgba(240,180,41,.16),rgba(240,180,41,.05));border-color:rgba(240,180,41,.38)}
+
+.gift{max-width:900px}
+.gift-head{margin:4px 0 6px;padding-bottom:14px;border-bottom:2px solid #0B1730}
+.gift-brand{font-family:"Noto Kufi Arabic",sans-serif;font-size:12px;letter-spacing:.4px;color:var(--muted);margin:0 0 6px}
+.gift-sec{margin-top:22px}
+.gift-h2{display:flex;align-items:baseline;gap:10px;font-family:"Noto Kufi Arabic",sans-serif;font-size:19px;font-weight:700;color:#0B1730;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.gift-count{font-family:"Noto Naskh Arabic",sans-serif;font-size:12px;font-weight:400;color:var(--muted)}
+.gift-list{list-style:none;padding:0;margin:0}
+.gift-item{padding:13px 0;border-bottom:1px dotted #DDE3EC}
+.gift-main{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gift-name{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.gift-why{margin:6px 0 8px;font-size:13.5px;line-height:1.9;color:#33415C}
+.gift-lnk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#0B5CD5;text-decoration:none;border-bottom:1px solid rgba(11,92,213,.35);padding-bottom:1px}
+.gift-lnk:hover,.gift-lnk:focus-visible{color:#0B1730;border-bottom-color:#0B1730}
+.gift-foot{margin-top:26px;padding-top:14px;border-top:2px solid #0B1730;font-size:12.5px;line-height:1.95;color:#33415C}
+.gift-foot p{margin:0 0 8px}
+.gift-strong{font-weight:700;color:var(--text)}
+.pcode--sm{margin:0;padding:4px 11px 4px 5px;gap:6px}
+.pcode--sm .pcode-l{font-size:11px}
+.pcode--sm .pcode-n{width:26px;height:26px;font-size:12.5px}
