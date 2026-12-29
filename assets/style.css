@@ -2368,3 +2368,33 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
     border-radius:16px 16px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.45)}
   .buybar-a .ico{width:16px;height:16px}
 }
+
+/* ---- short product code (29 Dec 2026) ---------------------------------- */
+/* The code is the number a post can say out loud: «كود ٤٧». It sits above the
+   Amazon button on the product page, and the box on /links/ turns it into the
+   product page. Gold on navy, the same pair the rest of the site uses. */
+.pcode{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px;padding:7px 13px;border-radius:999px;
+  background:#0F1B33;color:#F7E7C6;font-size:12px;line-height:1;box-shadow:0 8px 18px rgba(15,27,51,.14)}
+.pcode-l{color:#C9B489}
+.pcode-n{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;font-weight:700;color:#F0B429;letter-spacing:1.5px}
+.pcode-h{color:#9FB2CF;text-decoration:none;border-bottom:1px dotted rgba(159,178,207,.55);font-size:11px;padding-bottom:1px}
+.pcode-h:hover,.pcode-h:focus-visible{color:#F7E7C6;border-bottom-color:#F0B429}
+
+.lb-code{margin:0 4px 18px;padding:16px 16px 14px;border-radius:18px;text-align:start;
+  background:linear-gradient(180deg,rgba(21,33,57,.94),rgba(11,19,34,.94));
+  border:1px solid rgba(240,180,41,.28);
+  box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)}
+.lb-code-l{display:block;font-size:12.5px;color:#C9B489;margin:0 0 9px;letter-spacing:.3px}
+.lb-code-row{display:flex;gap:8px}
+.lb-code-in{flex:1 1 auto;min-width:0;height:46px;padding:0 14px;border-radius:12px;box-sizing:border-box;
+  border:1px solid rgba(159,178,207,.35);background:rgba(6,11,24,.75);color:#FAF7F2;
+  font-family:"Noto Kufi Arabic",sans-serif;font-size:17px;font-weight:600;text-align:center;letter-spacing:2px}
+.lb-code-in::placeholder{color:#6E7F99;letter-spacing:1px;font-size:13px;font-weight:400}
+.lb-code-in:focus{outline:none;border-color:#F0B429;box-shadow:0 0 0 3px rgba(240,180,41,.18)}
+.lb-code-go{flex:0 0 auto;height:46px;padding:0 18px;border:0;border-radius:12px;cursor:pointer;
+  background:linear-gradient(180deg,#FFC24D,#E9A11A);color:#1A1206;
+  font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:13.5px}
+.lb-code-go:hover{filter:brightness(1.05)}
+.lb-code-go:active{transform:scale(.99)}
+.lb-code-err{margin:9px 0 0;font-size:12px;line-height:1.7;color:#FF9E9E}
+@media (max-width:380px){.lb-code-in{font-size:15px}.lb-code-go{padding:0 14px;font-size:12.5px}}
