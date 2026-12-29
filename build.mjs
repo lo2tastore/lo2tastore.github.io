@@ -498,7 +498,7 @@ function footer() {
   return `<footer class="foot"><div class="wrap">
     <div class="cols">
       <div>${fbimg}<h4>الأقسام</h4>${nav}</div>
-      <div><h4>الموقع</h4><a class="flink" href="${u('sizes.html')}">دليل المقاسات</a><a class="flink" href="${u('articles.html')}">مقالات</a><a class="flink" href="${u('edits.html')}">تنسيقات</a><a class="flink" href="${u('saved.html')}">قائمتي</a><a class="flink" href="${u('picks.html')}">الترشيحات اليومية</a><a class="flink" href="${u('products.html')}">كل المنتجات</a><a class="flink" href="${u('links/index.html')}">كل روابطنا</a></div>
+      <div><h4>الموقع</h4><a class="flink" href="${u('sizes.html')}">دليل المقاسات</a><a class="flink" href="${u('articles.html')}">مقالات</a><a class="flink" href="${u('edits.html')}">تنسيقات</a><a class="flink" href="${u('saved.html')}">قائمتي</a><a class="flink" href="${u('picks.html')}">الترشيحات اليومية</a><a class="flink" href="${u('products.html')}">كل المنتجات</a><a class="flink" href="${u('pages/index.html')}">كل روابطنا</a></div>
       <div><h4>السياسات</h4><a class="flink" href="${u('disclosure.html')}">الإفصاح والسياسات</a><a class="flink" href="${u('disclosure.html')}#contact">تواصل معنا</a></div>
       <div><h4>ابق على تواصل معنا</h4>${soc ? `<div class="socrow">${soc}</div>` : ''}<div class="wacol">${wa}${mail}</div></div>
     </div>
@@ -741,6 +741,10 @@ const picksBand = `<section class="sect picksband"><div class="wrap">
   <div class="tx"><h2>الترشيحات اليومية</h2><p>ثلاث قوائم مختارة من القطع المتاحة على الموقع: الأفضل قيمة مقابل السعر، الأفضل للاستخدام اليومي المكثف، وخيار اقتصادي بشروط واضحة.</p></div>
   <a class="go" href="${u('picks.html')}">شوف الترشيحات ${I.arrow}</a>
 </div></section>`;
+const giftsBand = `<section class="sect giftsband"><div class="wrap">
+  <div class="tx"><h2>دليل هدايا الكريسماس</h2><p>١٣ هدية شتا وأطفال، كل واحدة اتفحصت على أمازون مصر ومجمّعة بالسعر.</p></div>
+  <a class="go" href="${u('gifts/')}">افتح الدليل ${I.arrow}</a>
+</div></section>`;
 const home = `
 <section class="hero-v2">
   <span class="hv2-amb a1" aria-hidden="true"></span><span class="hv2-amb a2" aria-hidden="true"></span>
@@ -816,6 +820,7 @@ if(!nav||!hero||!search||!top)return;var mq=window.matchMedia('(max-width:900px)
 function place(){if(mq.matches){if(nav.parentNode!==hero){search.insertAdjacentElement('afterend',nav);var w=nav.querySelector('.wrap');if(w)w.scrollLeft=0;}}else if(nav.previousElementSibling!==top){top.insertAdjacentElement('afterend',nav);}}
 place();if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);})();</script>
 ${picksBand}
+${giftsBand}
 ${tgBand}
 ${catBand}
 <section class="driftsec picks"><div class="wrap"><div class="dhead"><span class="dash"></span><h2>اختياراتنا المميزة</h2>${playBtn('picks')}</div></div>
@@ -1007,7 +1012,7 @@ write('departments.html', page(`جميع الأقسام — ${cfg.brand.nameAr}`
 const codeChip = (asin) => {
   const c = CODE_OF[asin];
   if (!c) return '';
-  return `<div class="pcode" data-code="${c}"><span class="pcode-l">كود المنتج</span> <b class="pcode-n">${arDigits(c)}</b> <a class="pcode-h" href="${u('links/index.html')}">اكتبه في صفحة الروابط</a></div>`;
+  return `<div class="pcode" data-code="${c}"><span class="pcode-l">كود المنتج</span> <b class="pcode-n">${c}</b> اكتبه في <a class="pcode-h" href="${u('pages/index.html')}" dir="ltr">${ORIGIN.replace(/^https?:\/\//, '')}/pages</a></div>`;
 };
 
 // sticky buy bar for phones: rendered at body level so no ancestor can capture it
@@ -1136,7 +1141,7 @@ write('disclosure.html', page(`الإفصاح والسياسات — ${cfg.brand
     <p class="en" style="direction:ltr;text-align:right">The site uses GoatCounter, a free visit counter that sets no cookies. It records the number of visits, which pages were opened, where a visit came from (a search or a link), clicks on links that leave the site such as the Amazon button, and general information such as country and device type. It sets no cookies on your device, builds no visitor profile, and does not follow you to other sites. To count a visit once and to work out the country, GoatCounter receives the IP address and the browser user agent and holds them in memory for a short period; what it stores afterwards is aggregate counts only.</p>
     <h3 class="k" style="font-size:16px;margin:18px 0 6px" id="contact">تواصل معنا</h3>
     <p>${cfg.whatsapp.map((w) => `<a class="chip" href="https://wa.me/${esc(w.number)}" target="_blank" rel="noopener">${esc(w.label)}</a>`).join(' ')}${cfg.email ? ` <a class="chip" href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` : ''}</p>
-    <p>كل روابطنا الرسمية في مكان واحد: <a href="/links/">صفحة الروابط</a>.</p>
+    <p>كل روابطنا الرسمية في مكان واحد: <a href="/pages/">صفحة الروابط</a>.</p>
   </article></div></div>`));
 
 write('saved.html', page(`قائمتي — ${cfg.brand.nameAr}`, 'القطع اللي حفظتها، والشراء على أمازون.', site + '/saved.html', 'saved',
@@ -1200,6 +1205,41 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
   write('sizes.html', page(`دليل المقاسات — ${cfg.brand.nameAr}`, 'إزاي تقيس وتقرأ جدول المقاسات قبل ما تشتري: الكبار، الأطفال، والشنط.', site + '/sizes.html', 'sizes', body));
 }
 
+// ---- /gifts : the Christmas gift guide -----------------------------------
+// The copy comes from data/gift-guide.json exactly as it was written and checked by the
+// posting side; the build supplies only the site shell, the code badge and the Amazon link.
+// A price band groups the gifts, and the page's own closing lines say that the price and
+// availability on the product page at the time of purchase are the ones that count.
+{
+  const G = read('data/gift-guide.json');
+  const giftBand = (b) => `<section class="gift-sec">
+    <h2 class="gift-h2">${esc(b.title)}<span class="gift-count">${esc(b.count)}</span></h2>
+    <ul class="gift-list">${b.items.map((it) => {
+      // no code in the registry means no badge at all: never an empty disc
+      const c = CODE_OF[it.asin];
+      const badge = c ? ` <span class="pcode pcode--sm" data-code="${c}"><span class="pcode-l">كود</span> <b class="pcode-n">${c}</b></span>` : '';
+      return `<li class="gift-item">
+      <div class="gift-main"><span class="gift-name">${esc(it.name)}</span>${badge}</div>
+      <p class="gift-why">${esc(it.why)}</p>
+      <a class="gift-lnk" href="https://www.amazon.eg/dp/${esc(it.asin)}?tag=${esc(cfg.tag)}" target="_blank" rel="nofollow sponsored noopener">صفحة المنتج على أمازون ${I.arrow}</a>
+    </li>`;
+    }).join('')}</ul>
+  </section>`;
+  write('gifts/index.html', page(G.title + ' — ' + cfg.brand.nameAr, G.intro, site + '/gifts/', 'gifts',
+    `<div class="page"><div class="wrap gift">
+      <div class="crumbs"><a href="${u('')}">الرئيسية</a> / دليل هدايا الكريسماس</div>
+      <header class="gift-head">
+        <p class="gift-brand">${esc(G.brand)}</p>
+        <h1 class="ptitle">${esc(G.title)}</h1>
+        <p class="psub">${esc(G.intro)}</p>
+      </header>
+      ${G.bands.map(giftBand).join('')}
+      <section class="gift-foot">${G.closing.map((t, i) => `<p${i === 0 ? ' class="gift-strong"' : ''}>${esc(t)}</p>`).join('')}</section>
+      <p class="note">${esc(DISC_AR)} ${esc(cfg.priceStatementAr)}</p>
+      <button class="totop" type="button" data-totop aria-label="لأعلى">↑</button>
+    </div></div>`));
+}
+
 // ---- /links : link-in-bio page. No nav, no products, no demo banner. -----
 {
   const rows = [
@@ -1240,7 +1280,7 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
   <form class="lb-code" id="lb-code" autocomplete="off" novalidate>
     <label class="lb-code-l" for="lb-code-in">اكتب كود المنتج</label>
     <div class="lb-code-row">
-      <input class="lb-code-in" id="lb-code-in" name="code" type="text" inputmode="numeric" enterkeyhint="go" placeholder="مثال: ٤٧" maxlength="12" aria-describedby="lb-code-err">
+      <input class="lb-code-in" id="lb-code-in" name="code" type="text" inputmode="numeric" enterkeyhint="go" placeholder="مثال: 47" maxlength="12" aria-describedby="lb-code-err">
       <button class="lb-code-go" type="submit">افتح المنتج</button>
     </div>
     <p class="lb-code-err" id="lb-code-err" hidden>مفيش منتج بالكود ده. جرّب رقم تاني.</p>
@@ -1255,6 +1295,10 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
   <a class="lb-picks" href="${u('picks.html')}">
     <span class="lb-picks-tx"><b>الترشيحات اليومية</b><i>الأفضل قيمة · الاستخدام اليومي · خيار اقتصادي</i></span>
     <span class="lb-picks-go">شوف الترشيحات ${I.arrow}</span>
+  </a>
+  <a class="lb-picks lb-gifts" href="${u('gifts/')}">
+    <span class="lb-picks-tx"><b>دليل هدايا الكريسماس</b><i>١٣ هدية شتا وأطفال · فحص لايف · من غير أي كوبون</i></span>
+    <span class="lb-picks-go">شوف الدليل ${I.arrow}</span>
   </a>
   <div class="lb-list">
     <span class="lb-wm" aria-hidden="true"></span>
@@ -1293,11 +1337,14 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
   })();
   </script>
 </div></main></body></html>`;
+  const toPages = (h) => h.replace(/(<link rel="canonical" href="[^"]*)\/links\/"/, '$1/pages/"')
+    .replace(/(<meta property="og:url" content="[^"]*)\/links\/"/, '$1/pages/"');
   write('links/index.html', linksHtml);
   // Owner decision 29 Dec 2026: the address customers are given is /pages, so the word «links»
   // is not what they see. /links stays published, because links to it are already out there.
-  // The alias is the same page with its own canonical; everything inside it is root-absolute.
-  write('pages/index.html', linksHtml.replace(/(<link rel="canonical" href="[^"]*)\/links\/"/, '$1/pages/"'));
+  // The alias is the same page with its own canonical and share url; everything inside it is
+  // root-absolute, so the /pages copy needs no other change.
+  write('pages/index.html', toPages(linksHtml));
 }
 
 // ---- data + assets -------------------------------------------------------
@@ -1523,7 +1570,7 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
     }
     // the code chip reads in English on the English copy: same number, latin digits
     en = en.replace(/<div class="pcode" data-code="(\d+)">[\s\S]*?<\/div>/, (m, n) =>
-      '<div class="pcode" data-code="' + n + '"><span class="pcode-l">Product code</span> <b class="pcode-n">' + n + '</b> <a class="pcode-h" href="' + ENP + 'links/index.html">Type it on our links page</a></div>');
+      '<div class="pcode" data-code="' + n + '"><span class="pcode-l">Product code</span> <b class="pcode-n">' + n + '</b> <a class="pcode-h" href="' + ENP + 'pages/index.html" dir="ltr">Type it at ' + ORIGIN.replace(/^https?:\/\//, '') + '/pages</a></div>');
     fs.mkdirSync(path.dirname(path.join(ROOT, 'dist/en', file)), { recursive: true });
     fs.writeFileSync(path.join(ROOT, 'dist/en', file), en);
     out.push('en/' + file);
