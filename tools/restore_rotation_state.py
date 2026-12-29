@@ -23,8 +23,16 @@ NAMES = ('rotation-state', 'featured', 'picks')
 
 
 def valid(name, value):
+    # Each published file has its own shape: rotation-state and featured are objects
+    # ({last_run, recent} and {asins}), picks is an object holding the lists. Checking for a
+    # bare list rejected featured and picks every time, so the repo copy always won and the
+    # published rotation was never restored.
     if name == 'rotation-state':
         return isinstance(value, dict) and 'last_run' in value
+    if name == 'featured':
+        return isinstance(value, dict) and isinstance(value.get('asins'), list) and len(value['asins']) > 0
+    if name == 'picks':
+        return isinstance(value, dict) and isinstance(value.get('lists'), list) and len(value['lists']) > 0
     return isinstance(value, list) and len(value) > 0
 
 
