@@ -18,7 +18,23 @@ const cfg = read('site.config.json');
 // handed out once, stays with its product, and is never reused or moved. A
 // product with no entry simply shows no code; it is not given one at random.
 const CODES = (() => { try { return read('data/codes.json'); } catch (e) { return { map: {}, next: 1 }; } })();
-const CODE_OF = CODES.map || {};
+const CODE_OF = Object.assign({}, CODES.map || {});
+// The sheet's «كود الموقع» column, as last read by tools/codes_sync.py. The registry stays the
+// permanent record: a number already in it is never renumbered, and a disagreement between the
+// sheet and the registry stops the build instead of shipping two products under one number.
+{
+  const snap = (() => { try { return read('data/sheet-codes.json').codes || {}; } catch (e) { return {}; } })();
+  const owner = new Map(Object.entries(CODE_OF).map(([a, c]) => [String(c), a]));
+  for (const [a, c] of Object.entries(snap)) {
+    if (CODE_OF[a] != null) {
+      if (String(CODE_OF[a]) !== String(c)) throw new Error('code conflict for ' + a + ': registry ' + CODE_OF[a] + ', sheet ' + c);
+      continue;
+    }
+    if (owner.has(String(c))) throw new Error('code ' + c + ' from the sheet is already ' + owner.get(String(c)));
+    CODE_OF[a] = Number(c);
+    owner.set(String(c), a);
+  }
+}
 const cats = read('data/categories.json').sort((a, b) => a.order - b.order);
 // Rows marked in the sheet as hold (no real photo yet) stay in data/products.csv and
 // in the review sheet, and never reach a page, a card, the search index or the sitemap.
@@ -123,6 +139,14 @@ const localCard = (p) => {
 // came in as a verified pack and are copied through byte for byte; these catalogue
 // entries only drive the cards that link to them and the sitemap entries.
 const FOUNDER = (() => { try { return read('data/founder-products.json'); } catch (e) { return []; } })();
+// A product on the site with no code is a product a post cannot name, and a caption that
+// says «كود ٤٧» for a page that shows nothing is the drift this gate exists to stop. The
+// registry is the only place a number is handed out, so a new row without one stops the
+// build here, with the one command that fixes it, instead of shipping a silent gap.
+{
+  const uncoded = [...products.map((p) => p.asin), ...FOUNDER.map((f) => f.asin)].filter((a) => CODE_OF[a] == null);
+  if (uncoded.length) throw new Error(uncoded.length + ' product(s) on the site have no code in data/codes.json (e.g. ' + uncoded.slice(0, 6).join(', ') + '); run: python3 tools/codes_sync.py --assign');
+}
 // A scene only counts as ready when its three files are on disk and the row records the
 // photo it was built from. Anything short of that falls back to the product photo and is
 // named on the build log, so a half-wired batch can never reach a page.
