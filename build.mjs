@@ -1228,7 +1228,7 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
     `<a class="lb-soc-a ${icon}" href="${esc(href)}"${attrs} aria-label="${esc(label)}" title="${esc(label)}"><span class="ico-wrap">${I[icon] || ''}</span></a>`).join('');
   const btns = rows.map(([href, icon, label, sub, cls, attrs]) =>
     `<a class="lb-btn ${icon} ${cls}" href="${esc(href)}"${attrs}><span class="lb-ic">${I[icon] || ''}</span><span class="lb-tx"><b>${esc(label)}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</span></a>`).join('\n    ');
-  write('links/index.html', head(`روابط لقطة ستور - ${cfg.brand.nameEn}`,
+  const linksHtml = head(`روابط لقطة ستور - ${cfg.brand.nameEn}`,
     'كل روابط لقطة ستور في مكان واحد: الموقع، متجرنا على أمازون، فيسبوك، تليجرام، تيك توك، إنستجرام، يوتيوب، واتساب، والإيميل.',
     site + '/links/', 'links') + `
 <main class="lb"><div class="lb-in">
@@ -1292,7 +1292,12 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
     if (q) { if (i) i.value = q; open(q); }
   })();
   </script>
-</div></main></body></html>`);
+</div></main></body></html>`;
+  write('links/index.html', linksHtml);
+  // Owner decision 29 Dec 2026: the address customers are given is /pages, so the word «links»
+  // is not what they see. /links stays published, because links to it are already out there.
+  // The alias is the same page with its own canonical; everything inside it is root-absolute.
+  write('pages/index.html', linksHtml.replace(/(<link rel="canonical" href="[^"]*)\/links\/"/, '$1/pages/"'));
 }
 
 // ---- data + assets -------------------------------------------------------
@@ -1585,15 +1590,6 @@ function pageScope(html) {
     // as the catalogue drops that product. The rest of the page is untouched, and the card
     // comes back by itself the moment the ASIN leaves data/out-of-stock.txt again.
     let body = fs.readFileSync(src, 'utf8');
-    // The short code belongs on every product page, the founder pages included: the number a
-    // post or a reel can say out loud, and the page that turns it into the product. It is
-    // inserted at copy time so the verified body stays byte for byte what was checked, apart
-    // from this one line. No code in the registry, no chip.
-    if (CODE_OF[e.asin] && !body.includes('class="pcode"')) {
-      const c = CODE_OF[e.asin];
-      body = body.replace('<a class="cta" href="https://www.amazon.eg/',
-        '<div class="pcode" data-code="' + c + '"><span class="pcode-l">كود المنتج</span> <b class="pcode-n">' + arDigits(c) + '</b> <a class="pcode-h" href="' + u('links/index.html') + '">اكتبه في صفحة الروابط</a></div>\n          <a class="cta" href="https://www.amazon.eg/');
-    }
     let dropped = 0;
     body = body.replace(CARD, (m, asin) => {
       if (!gone.has(asin)) return m;
