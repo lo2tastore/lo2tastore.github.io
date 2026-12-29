@@ -524,7 +524,9 @@ function footer() {
   const fbimg = `<img class="fbrand" src="${u('assets/brand/logo-96.png')}" alt="${esc(cfg.brand.nameAr)} — ${esc(cfg.brand.nameEn)}" width="56" height="56" loading="lazy" style="width:56px;height:56px;border-radius:50%;display:block;margin:0 0 10px">`;
   const nav = cats.filter((c) => c.nav && products.some((p) => p.dept === c.slug)).map((c) => `<a class="flink" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join('');
   const soc = (cfg.social || []).map((x) => `<a class="soc soc-${esc(x.icon)}" href="${esc(x.url)}" target="_blank" rel="${relFor(x.url)}" aria-label="${esc(x.name)}">${I[x.icon] || ''}<span>${esc(x.label)}</span></a>`).join(' ');
-  const wa = cfg.whatsapp.map((w) => `<a class="wa" href="https://wa.me/${esc(w.number)}" target="_blank" rel="noopener" aria-label="واتساب ${esc(w.label)}">${I.wa}<span>${esc(w.label)}</span></a>`).join('');
+  // The owner's personal number is not published anywhere on the site (29 Dec 2026): the
+  // footer keeps the social row and the official email, and nothing else.
+  const wa = '';
   const mail = cfg.email ? `<a class="wa mail" href="mailto:${esc(cfg.email)}" aria-label="إيميل ${esc(cfg.email)}">${I.mail}<span dir="ltr">${esc(cfg.email)}</span></a>` : '';
   return `<footer class="foot"><div class="wrap">
     <div class="cols">
@@ -802,6 +804,7 @@ const home = `
     </div>
   </div>
   <div class="wrap hv2-search">
+    <p class="search-hint">اكتب كود المنتج هنا</p>
     <form class="search" action="${u('search.html')}" method="get" role="search">
       <input type="search" name="q" placeholder="${esc(cfg.searchPlaceholder)}" aria-label="بحث">
       <button class="go" type="submit" aria-label="ابحث">${I.search}</button>
@@ -1171,7 +1174,7 @@ write('disclosure.html', page(`الإفصاح والسياسات — ${cfg.brand
     <p>الموقع بيستخدم عدّاد زيارات مجاني اسمه GoatCounter، ومن غير كوكيز. بيسجّل عدد الزيارات، والصفحات اللي اتفتحت، ومصدر الزيارة (بحث أو لينك)، والضغطات على اللينكات اللي بتخرج من الموقع زي زر أمازون، ومعلومات عامة زي الدولة ونوع الجهاز. العدّاد مش بيحط كوكيز على جهازك، ومش بيبني ملف تعريف ليك، ومش بيتابعك في مواقع تانية. وعشان الزيارة تتحسب مرة واحدة ويتحدد البلد، بيستقبل GoatCounter عنوان الـIP ووصف المتصفح ويحتفظ بيهم في الذاكرة لفترة قصيرة، واللي بيتخزن بعد كده أرقام مجمّعة بس.</p>
     <p class="en" style="direction:ltr;text-align:right">The site uses GoatCounter, a free visit counter that sets no cookies. It records the number of visits, which pages were opened, where a visit came from (a search or a link), clicks on links that leave the site such as the Amazon button, and general information such as country and device type. It sets no cookies on your device, builds no visitor profile, and does not follow you to other sites. To count a visit once and to work out the country, GoatCounter receives the IP address and the browser user agent and holds them in memory for a short period; what it stores afterwards is aggregate counts only.</p>
     <h3 class="k" style="font-size:16px;margin:18px 0 6px" id="contact">تواصل معنا</h3>
-    <p>${cfg.whatsapp.map((w) => `<a class="chip" href="https://wa.me/${esc(w.number)}" target="_blank" rel="noopener">${esc(w.label)}</a>`).join(' ')}${cfg.email ? ` <a class="chip" href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` : ''}</p>
+    <p>${cfg.email ? `<a class="chip" href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` : ''}</p>
     <p>كل روابطنا الرسمية في مكان واحد: <a href="/pages/">صفحة الروابط</a>.</p>
   </article></div></div>`));
 
@@ -1281,7 +1284,6 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
     ['https://www.facebook.com/Lo2taStore26/', 'facebook', 'Facebook', 'صفحة لقطة ستور', '', ' target="_blank" rel="noopener me"'],
     ['https://www.facebook.com/profile.php?id=61587705186262', 'facebook', 'Facebook', 'مؤسس لقطة ستور', '', ' target="_blank" rel="noopener me"'],
     ['https://www.youtube.com/@lo2tastore_eg', 'youtube', 'YouTube', '@lo2tastore_eg', '', ' target="_blank" rel="noopener me"'],
-    ['https://wa.me/201044676706', 'wa', 'WhatsApp', 'خدمة العملاء والمتابعة', '', ' target="_blank" rel="noopener"'],
     ['mailto:' + cfg.email, 'mail', 'Official Email Contact', cfg.email, '', ''],
   ];
   // LinkedIn goes live only with a URL confirmed by the owner; until then the row is not rendered.
