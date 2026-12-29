@@ -1585,6 +1585,15 @@ function pageScope(html) {
     // as the catalogue drops that product. The rest of the page is untouched, and the card
     // comes back by itself the moment the ASIN leaves data/out-of-stock.txt again.
     let body = fs.readFileSync(src, 'utf8');
+    // The short code belongs on every product page, the founder pages included: the number a
+    // post or a reel can say out loud, and the page that turns it into the product. It is
+    // inserted at copy time so the verified body stays byte for byte what was checked, apart
+    // from this one line. No code in the registry, no chip.
+    if (CODE_OF[e.asin] && !body.includes('class="pcode"')) {
+      const c = CODE_OF[e.asin];
+      body = body.replace('<a class="cta" href="https://www.amazon.eg/',
+        '<div class="pcode" data-code="' + c + '"><span class="pcode-l">كود المنتج</span> <b class="pcode-n">' + arDigits(c) + '</b> <a class="pcode-h" href="' + u('links/index.html') + '">اكتبه في صفحة الروابط</a></div>\n          <a class="cta" href="https://www.amazon.eg/');
+    }
     let dropped = 0;
     body = body.replace(CARD, (m, asin) => {
       if (!gone.has(asin)) return m;
