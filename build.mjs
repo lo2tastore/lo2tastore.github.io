@@ -12,6 +12,13 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 runImport();
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const cfg = read('site.config.json');
+// ---- short product codes -------------------------------------------------
+// A code is the number a person can say out loud and type on a phone («كود ٤٧»)
+// instead of an ASIN. data/codes.json is the registry: ASIN -> code. A code is
+// handed out once, stays with its product, and is never reused or moved. A
+// product with no entry simply shows no code; it is not given one at random.
+const CODES = (() => { try { return read('data/codes.json'); } catch (e) { return { map: {}, next: 1 }; } })();
+const CODE_OF = CODES.map || {};
 const cats = read('data/categories.json').sort((a, b) => a.order - b.order);
 // Rows marked in the sheet as hold (no real photo yet) stay in data/products.csv and
 // in the review sheet, and never reach a page, a card, the search index or the sitemap.
@@ -994,6 +1001,15 @@ write('departments.html', page(`جميع الأقسام — ${cfg.brand.nameAr}`
     <p class="note">${esc(DISC_AR)}</p>
   </div></div>`));
 
+// The code chip on a product page: the number, and where to type it. It sits above the
+// Amazon button on purpose - the code is the handle a post can say out loud, and the
+// Amazon link stays the destination underneath it.
+const codeChip = (asin) => {
+  const c = CODE_OF[asin];
+  if (!c) return '';
+  return `<div class="pcode" data-code="${c}"><span class="pcode-l">كود المنتج</span> <b class="pcode-n">${arDigits(c)}</b> <a class="pcode-h" href="${u('links/index.html')}">اكتبه في صفحة الروابط</a></div>`;
+};
+
 // sticky buy bar for phones: rendered at body level so no ancestor can capture it
 const buyBar = (p) => `<div class="buybar"><a class="buybar-a" href="${esc(amazon(p.asin))}" target="_blank" rel="nofollow sponsored noopener" data-asin="${esc(p.asin)}">شوف السعر الحالي على أمازون ${I.arrow}</a></div>`;
 
@@ -1026,6 +1042,7 @@ for (const p of products) {
         <div class="box">
           <div class="cat" style="font-family:'Noto Kufi Arabic';font-size:10px;color:#66748C">${esc(c.title)} · ${esc(t ? t.title : '')}</div>
           <h1>${esc(p.titleAr)}</h1>
+          ${codeChip(p.asin)}
           ${stars}
           <p class="body" style="margin-top:10px">${esc(p.copyAr)}</p>
           ${priceBlock(p)}
@@ -1220,6 +1237,14 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
     <h1>${esc(cfg.brand.nameAr)}</h1>
     <p>${esc(cfg.brand.nameEn)}</p>
   </div>
+  <form class="lb-code" id="lb-code" autocomplete="off" novalidate>
+    <label class="lb-code-l" for="lb-code-in">اكتب كود المنتج</label>
+    <div class="lb-code-row">
+      <input class="lb-code-in" id="lb-code-in" name="code" type="text" inputmode="numeric" enterkeyhint="go" placeholder="مثال: ٤٧" maxlength="12" aria-describedby="lb-code-err">
+      <button class="lb-code-go" type="submit">افتح المنتج</button>
+    </div>
+    <p class="lb-code-err" id="lb-code-err" hidden>مفيش منتج بالكود ده. جرّب رقم تاني.</p>
+  </form>
   <a class="lb-enter" href="${u('')}">
     <span class="lb-enter-in">
       <span class="lb-enter-bag" aria-hidden="true"><img src="${u('assets/bag.png')}" alt="" width="302" height="192"><i class="lb-enter-bag-hl"></i></span>
@@ -1238,6 +1263,35 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
   <p class="lb-note">${esc(DISC_AR)} <a href="${u('disclosure.html')}">الإفصاح والسياسات</a></p>${cfg.trademarkNoticeEn ? `
   <p class="lb-note lb-tm" dir="ltr">${esc(cfg.trademarkNoticeEn)}</p>` : ''}
   <div class="lb-soc">${socBtns}</div>
+  <script>window.LB_CODES=${JSON.stringify(Object.fromEntries(Object.entries(CODE_OF).map(([a, c]) => [c, a])))};</script>
+  <script>
+  (function () {
+    var M = window.LB_CODES || {};
+    var f = document.getElementById('lb-code'), i = document.getElementById('lb-code-in'), e = document.getElementById('lb-code-err');
+    function norm(s) {
+      s = String(s == null ? '' : s);
+      // Arabic-Indic (٠-٩) and Persian (۰-۹) digits become ASCII, so a code typed on an
+      // Arabic keyboard finds the same product as one typed on an English keyboard
+      s = s.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+           .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+      // anything that is not a digit or a latin letter is noise: spaces, «كود», dashes
+      return s.replace(/[^0-9A-Za-z]/g, '');
+    }
+    function open(raw) {
+      var k = norm(raw);
+      if (!k) return false;
+      var asin = M[String(parseInt(k, 10))];
+      if (!asin && /^[A-Za-z0-9]{10}$/.test(k)) asin = k.toUpperCase(); // a pasted ASIN still works
+      if (asin) { location.href = '../p/' + asin + '.html'; return true; }
+      if (e) { e.hidden = false; }
+      return false;
+    }
+    if (f) f.addEventListener('submit', function (ev) { ev.preventDefault(); open(i && i.value); });
+    if (i) i.addEventListener('input', function () { if (e) e.hidden = true; });
+    var q = new URLSearchParams(location.search).get('code');
+    if (q) { if (i) i.value = q; open(q); }
+  })();
+  </script>
 </div></main></body></html>`);
 }
 
@@ -1269,6 +1323,9 @@ fs.mkdirSync(path.join(ROOT, 'dist/data'), { recursive: true });
 // they go into the same JSON so anything reading it sees the full 149
 const founderCatalog = FOUNDER.map((e) => ({ asin: e.asin, t: e.t, img: e.img, dept: e.dept || 'founder', type: e.type || 'picks', tags: e.tags || e.t, url: e.url, amz: e.amz, rating: null, reviews: 0 }));
 fs.writeFileSync(path.join(ROOT, 'dist/data/catalog.json'), JSON.stringify(catalog.concat(founderCatalog)));
+// the code map, published next to the catalogue: code -> ASIN, so a post, a caption or
+// another tool can resolve «كود ٤٧» without scraping the links page.
+fs.writeFileSync(path.join(ROOT, 'dist/data/codes.json'), JSON.stringify({ updated: CODES.updated || '', next: CODES.next || null, byCode: Object.fromEntries(Object.entries(CODE_OF).map(([a, c]) => [c, a])), byAsin: CODE_OF }));
 
 // No price file is published: the SEO job reads data/prices.json to build JSON-LD offers,
 // and offers are exactly what the participation terms forbid us to publish. Leaving the file
@@ -1459,6 +1516,9 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
         en = en.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(productDescEn(pr)) + '$2');
       }
     }
+    // the code chip reads in English on the English copy: same number, latin digits
+    en = en.replace(/<div class="pcode" data-code="(\d+)">[\s\S]*?<\/div>/, (m, n) =>
+      '<div class="pcode" data-code="' + n + '"><span class="pcode-l">Product code</span> <b class="pcode-n">' + n + '</b> <a class="pcode-h" href="' + ENP + 'links/index.html">Type it on our links page</a></div>');
     fs.mkdirSync(path.dirname(path.join(ROOT, 'dist/en', file)), { recursive: true });
     fs.writeFileSync(path.join(ROOT, 'dist/en', file), en);
     out.push('en/' + file);
