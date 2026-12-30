@@ -1,7 +1,7 @@
 {
  "note": "Short product codes for Lo2ta Store. A code is assigned once and never reused or moved to another product. map: ASIN -> code. next: the next number to hand out.",
  "updated": "2026-12-30",
- "next": 440,
+ "next": 445,
  "map": {
   "B0C48DH2DJ": 1,
   "B0CYNBTSWS": 2,
@@ -441,6 +441,11 @@
   "B0FKZNDLWK": 436,
   "B0H7XX6TYW": 437,
   "B0DWT5F9DS": 438,
-  "B084D7691M": 439
+  "B084D7691M": 439,
+  "B077PD5W25": 440,
+  "B0DG2WQMRD": 441,
+  "B000WLFNL8": 442,
+  "B0CQRDRVND": 443,
+  "B0CJXV8Y11": 444
  }
 }
