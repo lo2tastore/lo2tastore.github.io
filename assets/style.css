@@ -2446,3 +2446,7 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 .oosbox{display:block;margin:14px 0 6px;padding:14px 16px;border-radius:12px;border:1px solid rgba(240,180,41,.45);background:rgba(240,180,41,.10)}
 .oosbox b{display:block;font-size:15px;margin-bottom:6px;color:#F0B429}
 .oosbox span{display:block;font-size:13px;line-height:1.85;color:#C9D4E6}
+
+/* A founder product whose listing is not usable yet: the page and the code stay, the buy
+   button becomes «قريبًا» until production confirms the ASIN. */
+.soon{display:inline-block;padding:9px 16px;border-radius:10px;border:1px solid rgba(240,180,41,.45);color:#F0B429;font-weight:700;font-size:13px}
