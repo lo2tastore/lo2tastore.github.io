@@ -265,6 +265,11 @@ function amazon(asin) {
   if (!/^[A-Z0-9]{10}$/.test(asin)) throw new Error('bad ASIN: ' + asin);
   const url = new URL(cfg.marketplace + '/dp/' + asin);
   url.searchParams.set('tag', TAG);
+  // Owner instruction, 30 Dec 2026: pin every link to the exact ASIN. Without psc=1&th=1
+  // Amazon can open the listing's default variant instead, and a visitor who clicked a 306 EGP
+  // size lands on the 599 EGP one - the worst thing a shop can do to someone about to buy.
+  url.searchParams.set('psc', '1');
+  url.searchParams.set('th', '1');
   return url.toString();
 }
 
@@ -1301,7 +1306,7 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
       return `<li class="gift-item">
       <div class="gift-main"><span class="gift-name">${esc(it.name)}</span>${badge}</div>
       <p class="gift-why">${esc(it.why)}</p>
-      <a class="gift-lnk" href="https://www.amazon.eg/dp/${esc(it.asin)}?tag=${esc(cfg.tag)}" target="_blank" rel="nofollow sponsored noopener">صفحة المنتج على أمازون ${I.arrow}</a>
+      <a class="gift-lnk" href="https://www.amazon.eg/dp/${esc(it.asin)}?tag=${esc(cfg.tag)}&amp;psc=1&amp;th=1" target="_blank" rel="nofollow sponsored noopener">صفحة المنتج على أمازون ${I.arrow}</a>
     </li>`;
     }).join('')}</ul>
   </section>`;
@@ -1505,7 +1510,13 @@ try {
 let bad = [];
 for (const f of out) {
   const html = fs.readFileSync(path.join(ROOT, 'dist', f), 'utf8');
-  for (const m of html.matchAll(/https:\/\/www\.amazon\.eg[^"'\s)]*/g)) if (!m[0].includes('tag=' + TAG)) bad.push(f + ' -> ' + m[0]);
+  for (const m of html.matchAll(/https:\/\/www\.amazon\.eg[^"'\s)]*/g)) {
+    if (!m[0].includes('tag=' + TAG)) bad.push('no tag: ' + f + ' -> ' + m[0]);
+    // Owner instruction, 30 Dec 2026: every /dp/ link carries psc=1 and th=1 so Amazon opens
+    // the exact ASIN instead of the listing's default variant.
+    const plain = m[0].replace(/&amp;/g, '&');
+    if (/\/dp\//.test(plain) && !(/[?&]psc=1(&|$)/.test(plain) && /[?&]th=1(&|$)/.test(plain))) bad.push('no psc/th: ' + f + ' -> ' + m[0]);
+  }
 }
 if (bad.length) { console.error('TAG GUARD FAILED:\n' + bad.join('\n')); process.exit(1); }
 if (new Set(products.map((p) => p.asin)).size !== products.length) throw new Error('duplicate ASIN');
