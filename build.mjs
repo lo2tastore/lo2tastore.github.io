@@ -811,7 +811,7 @@ const home = `
       <div class="hv2-bar" dir="ltr">
         <a class="hv2-ic lang" href="%%ENPATH%%" data-lang-toggle aria-label="English / العربية" hreflang="en">${I.globe}<span data-langlabel>E-Ar</span></a>
         <button class="hv2-ic like" id="hv2like" type="button" aria-pressed="false" aria-label="أعجبني">${I.heart}</button>
-        ${['facebook', 'instagram', 'telegram', 'tiktok', 'youtube'].map((ic) => {
+        ${['facebook', 'telegram', 'tiktok', 'youtube'].map((ic) => {
           const soc = (cfg.social || []).find((x) => x.icon === ic);
           if (soc) return `<a class="hv2-ic ${ic}" href="${esc(soc.url)}" target="_blank" rel="${relFor(soc.url, 'noopener noreferrer me')}" aria-label="${esc(soc.name)}">${I[ic] || ''}</a>`;
           // TODO: Instagram is the only brand channel with no verified, usable URL right now
