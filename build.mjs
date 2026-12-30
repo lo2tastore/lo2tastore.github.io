@@ -564,9 +564,15 @@ function footer() {
   const fbimg = `<img class="fbrand" src="${u('assets/brand/logo-96.png')}" alt="${esc(cfg.brand.nameAr)} — ${esc(cfg.brand.nameEn)}" width="56" height="56" loading="lazy" style="width:56px;height:56px;border-radius:50%;display:block;margin:0 0 10px">`;
   const nav = cats.filter((c) => c.nav && products.some((p) => p.dept === c.slug)).map((c) => `<a class="flink" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join('');
   const soc = (cfg.social || []).map((x) => `<a class="soc soc-${esc(x.icon)}" href="${esc(x.url)}" target="_blank" rel="${relFor(x.url)}" aria-label="${esc(x.name)}">${I[x.icon] || ''}<span>${esc(x.label)}</span></a>`).join(' ');
-  // The owner's personal number is not published anywhere on the site (29 Dec 2026): the
-  // footer keeps the social row and the official email, and nothing else.
-  const wa = '';
+  // Owner instruction (30 Dec 2026): the store's public number 01044676706 belongs in the
+  // footer, and it is the only phone number that may appear anywhere on the site. The build's
+  // phone gate fails a publish that carries the old personal number in any form.
+  const wa = (cfg.whatsapp || []).map((raw) => {
+    const digits = String(raw).replace(/\D/g, '');
+    if (!digits) return '';
+    const local = digits.startsWith('20') ? '0' + digits.slice(2) : digits;
+    return `<a class="wa" href="https://wa.me/${esc(digits)}" target="_blank" rel="noopener" aria-label="واتساب ${esc(local)}">${I.wa || ''}<span dir="ltr">${esc(local)}</span></a>`;
+  }).join('');
   const mail = cfg.email ? `<a class="wa mail" href="mailto:${esc(cfg.email)}" aria-label="إيميل ${esc(cfg.email)}">${I.mail}<span dir="ltr">${esc(cfg.email)}</span></a>` : '';
   return `<footer class="foot"><div class="wrap">
     <div class="cols">
