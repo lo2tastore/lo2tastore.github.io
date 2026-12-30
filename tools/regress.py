@@ -97,8 +97,10 @@ for e in (founder if PACK_OK else []):
     got = re.sub(r'\n?<script>(?:(?!</script>).)*?(?:G-[A-Z0-9]{6,}|amazon_outbound)(?:(?!</script>).)*?</script>', '', got, flags=re.S)
     got = HEAD.sub('<HEADER/>', got)
     got = strip_injected_ld(got)
-    got = drop_cards(got)
+    # the out-of-stock banner build.mjs injects into a founder page is an allowed edit
     _OOSB = re.compile(r'<div class="wrap"><div class="oosbox" data-oos="[^"]*">.*?</div></div>', re.S)
+    got = _OOSB.sub('', got)
+    got = drop_cards(got)
     if drop_cards(_OOSB.sub('', strip_injected_ld(raw))) != drop_cards(read(src_p)): bad.append((a, 'dist differs from source page')); continue
     # the card row: eight cards, none of them pointing at a product that has left the catalogue,
     # and every one of them landing on a page that exists
@@ -181,9 +183,10 @@ try:
             if not k.startswith('_')}
 except (OSError, ValueError):
     pass
+# a missing reviewCount is unknown, not zero: the build only judges a product that has one
 _below = {a for a, v in _rat.items()
           if isinstance(v.get('rating'), (int, float))
-          and (v['rating'] < 3.5 or (v.get('reviewCount') if isinstance(v.get('reviewCount'), int) else 0) < 3)}
+          and (v['rating'] < 3.5 or (isinstance(v.get('reviewCount'), int) and v['reviewCount'] < 3))}
 _live = [r for r in _rows if not r.get('hold') and r['asin'] not in _out and r['asin'] not in _blocked
          and r['asin'] not in _price_out and r['asin'] not in _below]
 # The founder count comes from the file, not a fixed 46: a founder page whose product is not on
