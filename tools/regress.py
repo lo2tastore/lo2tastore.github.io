@@ -80,6 +80,14 @@ def expected_crumb(html):
     if typed: c += ' / %s' % typ
     return c + '</div>', dept, typ
 
+# A founder page whose listing is not usable keeps its page but loses its buy button: the
+# «قريبًا» swap build.mjs makes. Both sides of every page comparison put a placeholder where
+# the button was, so the swap reads as the reviewed edit it is instead of drift.
+_CTA = re.compile(r'<a class="cta" href="https://www\.amazon[^"]*"[^>]*>.*?</a>', re.S)
+_SOONCTA = re.compile(r'<span class="soon" data-soon-cta="[^"]*">قريبًا</span>')
+def norm_cta(s):
+    return _CTA.sub('<CTA/>', _SOONCTA.sub('<CTA/>', s))
+
 # 1. founder pages = pack minus the two reviewed edits
 bad, typed_n, dept_n = [], 0, 0
 PACK_OK = os.path.isdir(PACK) and os.path.isfile(os.path.join(PACK, 'data/cta-labels.json'))
@@ -97,11 +105,13 @@ for e in (founder if PACK_OK else []):
     got = re.sub(r'\n?<script>(?:(?!</script>).)*?(?:G-[A-Z0-9]{6,}|amazon_outbound)(?:(?!</script>).)*?</script>', '', got, flags=re.S)
     got = HEAD.sub('<HEADER/>', got)
     got = strip_injected_ld(got)
-    # the out-of-stock banner build.mjs injects into a founder page is an allowed edit
-    _OOSB = re.compile(r'<div class="wrap"><div class="oosbox" data-oos="[^"]*">.*?</div></div>', re.S)
+    # the banner build.mjs injects into a founder page (out of stock, or «قريبًا» while the
+    # listing is not usable) is an allowed edit, and so is the button swap
+    _OOSB = re.compile(r'<div class="wrap"><div class="oosbox" data-(?:oos|soon)="[^"]*">.*?</div></div>', re.S)
     got = _OOSB.sub('', got)
+    got = norm_cta(got)
     got = drop_cards(got)
-    if drop_cards(_OOSB.sub('', strip_injected_ld(raw))) != drop_cards(read(src_p)): bad.append((a, 'dist differs from source page')); continue
+    if drop_cards(_OOSB.sub('', norm_cta(strip_injected_ld(raw)))) != drop_cards(norm_cta(read(src_p))): bad.append((a, 'dist differs from source page')); continue
     # the card row: eight cards, none of them pointing at a product that has left the catalogue,
     # and every one of them landing on a page that exists
     page_cards = CARD_RE.findall(raw)
@@ -119,8 +129,8 @@ for e in (founder if PACK_OK else []):
     want_crumb, dept, typ = expected_crumb(read(pack_p))
     if not want_crumb: bad.append((a, 'unknown dept ' + dept)); continue
     # the out-of-stock banner build.mjs injects into a founder page is an allowed edit too
-    OOSB = re.compile(r'<div class="wrap"><div class="oosbox" data-oos="[^"]*">.*?</div></div>', re.S)
-    base = OOSB.sub('', BOT.sub('', drop_cards(read(pack_p))))
+    OOSB = re.compile(r'<div class="wrap"><div class="oosbox" data-(?:oos|soon)="[^"]*">.*?</div></div>', re.S)
+    base = norm_cta(OOSB.sub('', BOT.sub('', drop_cards(read(pack_p)))))
     base = re.sub(r'<a class="wa" href="https://wa\.me/201038744723"[^>]*>.*?</a>', '', base, flags=re.S)
     base = base.replace('<link rel="preconnect" href="https://m.media-amazon.com">', '')
     base = base.replace('<link rel="preconnect" href="https://m.media-amazon.com" crossorigin>', '')
