@@ -97,7 +97,7 @@
   "type": "bags",
   "titleAr": "شنطة يد أزرق فاتح بمقابض علوية وتفاصيل ذهبية",
   "titleEn": "Light blue top-handle bag with gold hardware",
-  "copyAr": "شنطة يد سوداء بمقابض علوية وتفاصيل ذهبية، مساحة داخلية للاستخدام اليومي.",
+  "copyAr": "شنطة يد أزرق فاتح بمقابض علوية وتفاصيل ذهبية، مساحة داخلية للاستخدام اليومي.",
   "image": "assets/scenes/B0HCP787DD_11.jpg",
   "status": "جاهز — الصفحة على الموقع"
  },
@@ -1027,7 +1027,7 @@
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/scenes/B0CKXWSN1L_11.jpg",
   "amazonTitle": "Puma FZ Hoodie DK B PUMA Black for KIDS Black size 0.",
-  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
+  "status": "غير متاح"
  },
  {
   "asin": "B0F5BDRM7C",
@@ -1038,7 +1038,7 @@
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/scenes/B0F5BDRM7C_11.jpg",
   "amazonTitle": "adidas Unisex T ESS ANK 3P Ankle Socks, black, 8.5-10",
-  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
+  "status": "غير متاح"
  },
  {
   "asin": "B07JPH531T",
@@ -1049,7 +1049,7 @@
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/scenes/B07JPH531T_11.jpg",
   "amazonTitle": "Pandora Open silver ring with white freshwater cultured pearl ,",
-  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
+  "status": "غير متاح"
  },
  {
   "asin": "B0DMVHXGYT",
@@ -1060,7 +1060,7 @@
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/scenes/B0DMVHXGYT_11.jpg",
   "amazonTitle": "adidas Barreda Decode Shoes Kids unisex-child Shoes, Black, 34 EU",
-  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
+  "status": "مستثنى — سعر"
  },
  {
   "asin": "B000J34HN4",
@@ -1093,7 +1093,7 @@
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/scenes/B097T6JR5C_11.jpg",
   "amazonTitle": "Pandora 187083NPRMX-58 Sterling Silver Filigree Flowers Shape Ring for Women - Rose Gold",
-  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
+  "status": "غير متاح"
  },
  {
   "asin": "B0DHZGRZ22",
@@ -1104,7 +1104,7 @@
   "copyAr": "الاسم والقسم من الكتالوج، والتفاصيل والسعر على صفحة أمازون.",
   "image": "assets/scenes/B0DHZGRZ22_11.jpg",
   "amazonTitle": "adidas Unisex Kids Breaknet 3.0 Shoes JuniorSHOES, Ftwr White Core",
-  "status": "جديد — مش جاهز للنشر (محتاج صور ومراجعة)"
+  "status": "مستثنى — سعر"
  },
  {
   "asin": "B0DY6TMLLB",
@@ -2079,9 +2079,9 @@
   "asin": "B0HKT4MS3W",
   "dept": "kids",
   "type": "boys",
-  "titleAr": "تيشيرت رقبة دائرية من إل سي وايكيكي",
-  "titleEn": "LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo",
-  "copyAr": "تيشيرت أطفال برقبة دائرية من إل سي وايكيكي. المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.",
+  "titleAr": "تيشيرت رقبة دائرية من إل سي وايكيكي — بيج (٩–١٠ سنين)",
+  "titleEn": "LC WAIKIKI Crew Neck Short Sleeve Boys' T-Shirt, 9-10 Years, Beige",
+  "copyAr": "تيشيرت أطفال برقبة دائرية وأكمام قصيرة من إل سي وايكيكي، لون بيج، مقاس ٩–١٠ سنين. الخامة والتفاصيل على صفحة أمازون.",
   "image": "assets/scenes/B0HKT4MS3W_11.jpg",
   "amazonTitle": "LC WAIKIKI Crew Neck Boys' T-Shirt 11-12 Years Indigo",
   "status": "جاهز — الصفحة على الموقع"
@@ -2200,9 +2200,9 @@
   "asin": "B0HKT52H16",
   "dept": "kids",
   "type": "girls",
-  "titleAr": "كارديجان محبوك رقبة دائرية — أسود من إل سي وايكيكي",
-  "titleEn": "LC WAIKIKI Crew Neck Girls' Knitwear Cardigan 9-10 Years Black",
-  "copyAr": "كارديجان أطفال محبوك أسود برقبة دائرية من إل سي وايكيكي. المقاس والخامة على صفحة أمازون.",
+  "titleAr": "تيشيرت رجالي رقبة دائرية مطبوع من إل سي وايكيكي — رمادي داكن (XL)",
+  "titleEn": "LC WAIKIKI Crew Neck Printed Jersey Men's T-Shirt, XL, Anthracite",
+  "copyAr": "تيشيرت رجالي من إل سي وايكيكي برقبة دائرية وطبعة، لون رمادي داكن، مقاس XL. الخامة والتفاصيل على صفحة أمازون.",
   "image": "assets/scenes/B0HKT52H16_11.jpg",
   "amazonTitle": "LC WAIKIKI Crew Neck Girls' Knitwear Cardigan 9-10 Years Black",
   "hold": "1",
@@ -2707,9 +2707,9 @@
   "asin": "B0G1MJ2FRK",
   "dept": "kids",
   "type": "trousers",
-  "titleAr": "بنطلون قطيفة واسع ولادي — جملي (٦ سنين)",
-  "titleEn": "Albadi Jeans Boy's Wide Leg Velvet Pants (Camel, 6 Yrs)",
-  "copyAr": "بنطلون قطيفة واسع ولادي بلون جملي، مقاس ٦ سنين. المقاس والخامة على صفحة أمازون.",
+  "titleAr": "بنطلون قطيفة واسع ولادي — جملي (٤ سنين)",
+  "titleEn": "Albadi Jeans Boy's Wide Leg Velvet Pants (Camel, 4 Yrs)",
+  "copyAr": "بنطلون قطيفة واسع ولادي بلون جملي، مقاس ٤ سنين. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0G1MJ2FRK_11.jpg",
   "amazonTitle": "بنطلون قطيفة واسع ولادي — جملي (٦ سنين)",
   "status": "جاهز — الصفحة على الموقع"
@@ -2729,9 +2729,9 @@
   "asin": "B0FQPCQ8P9",
   "dept": "kids",
   "type": "trousers",
-  "titleAr": "بنطلون كارجو أطفال بوسط مطاطي — رمادي (٣ سنين)",
-  "titleEn": "Kids Cargo Pants with Elastic Waist (Grey, 3 Years)",
-  "copyAr": "بنطلون كارجو أطفال رمادي بوسط مطاطي، مقاس ٣ سنين. المقاس والخامة على صفحة أمازون.",
+  "titleAr": "بنطلون كارجو أطفال بوسط مطاطي — رمادي (٤ سنين)",
+  "titleEn": "Kids Cargo Pants with Elastic Waist (Grey, 4 Years)",
+  "copyAr": "بنطلون كارجو أطفال رمادي بوسط مطاطي، مقاس ٤ سنين. المقاس والخامة على صفحة أمازون.",
   "image": "assets/scenes/B0FQPCQ8P9_11.jpg",
   "amazonTitle": "بنطلون كارجو أطفال بوسط مطاطي — رمادي (٣ سنين)",
   "status": "جاهز — الصفحة على الموقع"
@@ -2949,9 +2949,9 @@
   "asin": "B073W882M9",
   "dept": "women",
   "type": "sets",
-  "titleAr": "طقم صوف من Loritta — قبعة ووشاح وقفازات شاشة تاتش",
-  "titleEn": "Loritta 2-Pieces Winter Warm Thick Knit Hat Scarf Set, Hat Scarf",
-  "copyAr": "طقم صوف دافئ من Loritta: قبعة ووشاح وقفازات شاشة تاتش. المقاسات والألوان والخامة معروضة على أمازون.",
+  "titleAr": "طقم شتوي من Loritta ٣ قطع — قبعة ووشاح وقفازات شاشة تاتش",
+  "titleEn": "Loritta Winter Set, 3 Pieces: Beanie, Scarf and Touchscreen Gloves",
+  "copyAr": "طقم شتوي من Loritta من ٣ قطع: قبعة ووشاف وقفازات تدعم شاشة التاتش، خامة صوف دافئة. المقاسات والألوان على صفحة أمازون.",
   "image": "assets/scenes/B073W882M9_11.jpg",
   "amazonTitle": "طقم طاقية وسكارف صوف Loritta — أسود",
   "status": "جاهز — الصفحة على الموقع"
@@ -4736,9 +4736,9 @@
   "asin": "B0CZ41TGVM",
   "dept": "mobile-accessories",
   "type": "cables",
-  "titleAr": "كابل أنكر USB بطول ٦ قدم — شحن سريع",
-  "titleEn": "Anker USB cable, 6 ft, fast charging",
-  "copyAr": "كابل أنكر USB بطول ٦ قدم، متوافق مع الموبايل واللابتوب والتابلت. المقاسات والتفاصيل على صفحة أمازون.",
+  "titleAr": "كابل أنكر USB-C إلى USB-C — ١ متر، ٢٤٠ وات، بنفسجي",
+  "titleEn": "Anker USB-C to USB-C Cable, 3 ft (1 m), 240W, Purple",
+  "copyAr": "كابل أنكر USB-C إلى USB-C بطول ١ متر وقدرة ٢٤٠ وات، لون بنفسجي، مجدول من مواد معاد تدويرها. التفاصيل على صفحة أمازون.",
   "image": "assets/scenes/B0CZ41TGVM_11.jpg",
   "amazonTitle": "Anker USB cable, 6 ft, compatible with smartphones, laptops and tablets",
   "status": "جاهز — الصفحة على الموقع"
@@ -4879,9 +4879,9 @@
   "asin": "B0BTMGWPBG",
   "dept": "kitchen",
   "type": "organizers",
-  "titleAr": "منظم أدراج شفاف — ١٤ قطعة",
-  "titleEn": "Clear drawer organizer set, 14 pieces",
-  "copyAr": "طقم ١٤ قطعة من البلاستيك الشفاف لتنظيم الأدراج، بيتظبط على مقاسات مختلفة. المقاسات والتفاصيل على صفحة أمازون.",
+  "titleAr": "منظم أدراج شفاف — ١٢ قطعة",
+  "titleEn": "Smaziul clear drawer organizer set, 12 pieces, 4 sizes",
+  "copyAr": "طقم ١٢ قطعة من البلاستيك الشفاف لتنظيم الأدراج بأربع مقاسات مختلفة. المقاسات والتفاصيل على صفحة أمازون.",
   "image": "assets/scenes/B0BTMGWPBG_11.jpg",
   "amazonTitle": "Clear plastic drawer organizer set, 14 pieces",
   "status": "جاهز — الصفحة على الموقع"
@@ -5143,9 +5143,9 @@
   "asin": "B095MCYJYB",
   "dept": "kitchen",
   "type": "organizers",
-  "titleAr": "صينية أدوات مائدة ٣٠×٢٦ — عبوة ٢",
-  "titleEn": "Cutlery drawer tray, 30x26, pack of 2",
-  "copyAr": "صينية بلاستيك لأدوات المائدة بخانات مرتبة، مقاس ٣٠×٢٦، عبوة من قطعتين. المقاسات والتفاصيل على صفحة أمازون.",
+  "titleAr": "صينية تنظيم أدوات المائدة IKEA SMÄCKER ٣١×٢٦ سم — رمادي",
+  "titleEn": "IKEA SMÄCKER Cutlery Tray, Grey, 31x26 cm, Pack of One",
+  "copyAr": "صينية بلاستيك لأدوات المائدة بخانات مرتبة من IKEA SMÄCKER، مقاس ٣١×٢٦ سم، لون رمادي، قطعة واحدة. المقاسات والتفاصيل على صفحة أمازون.",
   "image": "assets/scenes/B095MCYJYB_11.jpg",
   "amazonTitle": "Cutlery drawer tray 30x26, pack of 2",
   "status": "جاهز — الصفحة على الموقع"

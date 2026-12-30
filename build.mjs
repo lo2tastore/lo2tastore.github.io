@@ -1896,11 +1896,48 @@ function titleName(name, max) {
   const kept = sp > max * 0.5 ? cut.slice(0, sp) : cut;
   return kept.replace(/[\s—،,\-–|]+$/g, '');
 }
-function shortTitle(p) {
-  return titleName(p.titleAr, 60) + ' — ' + cfg.brand.nameAr;
+// Page title: the product name alone, never the brand (owner rule, 30 Dec 2026). Google cuts
+// a title at about 65 characters, so a long name keeps whole segments split on ، , – — |
+// while the running total stays inside 65; the brand stays in the footer, the logo and the
+// structured data. These ten are the owner's own cuts and win over the rule.
+const SEO_TITLES = {
+  'B0HKDK8WXK': 'بلوفر تريكو هايكول بياقة نصف عالية للرجال والنساء',
+  'B0HKMNX4YM': 'بلوزة غير رسمية بيسيك للنساء بأكمام طويلة وقصة ضيقة من القطن المضلع',
+  'B0HNDCMTVW': 'بلوزة حريمي بأكمام طويلة وتصميم درابيه بكسرات جانبية',
+  'B0GVBVCFXH': 'ميزا فستان ماكسي طويل بحمالات رفيعة، خامة Cy مستوردة',
+  'B0BH1B4KTV': 'بنطلون رياضي بارجل واسعة وبخصر مرتفع',
+  'B09RS48G6X': 'بنطلون شروال رياضي بخصر مرتفع وارجل واسعة',
+  'B08DY3TNJG': 'ميزان مطبخ رقمي Boston Tech، دقة عالية، ستانلس ستيل',
+  'B09814D8HB': 'شنطة مدرسية Mintra مطبوعة، ٣ جيوب، كبيرة، نقشة أمواج زرقاء',
+  'B0CQRDRVND': 'جراب آيفون ١٢ برو من VNT CASE، متوافق مع ماج سيف',
+  'B0HBNLP293': 'ساعة Oraimo OSW-825N Watch 6RN ذكية — شاشة 1.39 بوصة'
+};
+function seoTitle(name, max) {
+  max = max || 65;
+  const s = String(name || '').trim().replace(/\s+/g, ' ');
+  if (s.length <= max) return s;
+  const parts = s.split(/([،,–—|])/);
+  const join = (sep) => (sep === '،' ? '، ' : sep === ',' ? ', ' : ' ' + sep + ' ');
+  let out = (parts[0] || '').trim();
+  for (let i = 1; i + 1 < parts.length; i += 2) {
+    const sep = parts[i];
+    const seg = (parts[i + 1] || '').trim();
+    if (!seg) continue;
+    const next = out + join(sep) + seg;
+    if (next.length <= max) out = next;
+  }
+  if (out === (parts[0] || '').trim() && out.length > max) {
+    const cut = out.slice(0, max);
+    const sp = cut.lastIndexOf(' ');
+    out = sp > max * 0.5 ? cut.slice(0, sp) : cut;
+  }
+  return out.replace(/[\s—،,\-–|]+$/g, '');
 }
-function shortTitleEn(name, brandEn) {
-  return titleName(name, 60) + ' — ' + brandEn;
+function shortTitle(p) {
+  return SEO_TITLES[p.asin] || seoTitle(p.titleAr);
+}
+function shortTitleEn(name) {
+  return seoTitle(name);
 }
 // The description is written from the row's own facts - its name, its type and its department -
 // so every product has its own, 70 to 160 characters, and none of them is a stock line. It
@@ -2014,6 +2051,17 @@ for (const asin of BLOCKED) {
   REDIRECTS[asin] = (d && fs.existsSync(path.join(ROOT, 'dist/c', d + '.html'))) ? 'c/' + d + '.html' : 'index.html';
 }
 let redirects = 0;
+// A product that was published on a channel keeps a way in even after it leaves the site:
+// every ASIN in the channel log with no live page redirects to its shelf, so no post lands on
+// a 404 (owner instruction, 30 Dec 2026). CHANNEL_ONLY holds an ASIN that a post links to but
+// that never entered the catalogue, so it has no shelf and goes to the home page.
+const CHANNEL_PUBLISHED = (() => { try { return read('data/channel-published.json') || {}; } catch (e) { return {}; } })();
+const CHANNEL_ONLY = ['B0HKN28CC2'];
+for (const asin of [...Object.keys(CHANNEL_PUBLISHED), ...CHANNEL_ONLY]) {
+  if (liveAsins.has(asin) || REDIRECTS[asin]) continue;
+  const d = deptByAsin.get(asin);
+  REDIRECTS[asin] = (d && fs.existsSync(path.join(ROOT, 'dist/c', d + '.html'))) ? 'c/' + d + '.html' : 'index.html';
+}
 for (const [asin, target] of Object.entries(REDIRECTS)) {
   const dest = String(target).replace(/^\/+/, '');
   if (!fs.existsSync(path.join(ROOT, 'dist', dest))) {
