@@ -140,3 +140,22 @@ that was wrong: B0HBNZDPM3 (its newest row said «جديد — مستني فيل
 B0FVVPBF2C (column O said «غير متاح» while column W said «متاح» and the page is live), and
 B0DP5FVCHR (a note said the page was broken; the live page is fine). All three now read
 «جاهز — الصفحة على الموقع».
+
+## Publishing goes through one script, never by hand (30 Dec 2026)
+
+The site is published by `publish.sh` (in the agent workspace, not in this repo): it syncs the
+repo to a local copy, builds, runs the gates, pushes the difference to `gh-pages`, and then
+checks the changed pages on the live site byte for byte before it calls the publish done.
+
+- **No manual rsync, no manual commit on `gh-pages`.** On 30 Dec a hand-run `rsync --delete`
+  without the `.nojekyll` exclusion deleted that file from the branch, which is what turns the
+  Pages build into a Jekyll build. The script's own `touch` had been covering it; the manual
+  command was not.
+- **One publish at a time.** The script takes a lock. Three pushes inside one minute got three
+  Pages builds cancelled in a row, and the Pages API reports a cancelled build as
+  «Page build failed.» - which reads like a failure and is not one.
+- **A publish is not done until the live page is checked.** The script compares the changed
+  pages and the home page against the built files, retries once, and fails loudly if they do
+  not match.
+- **Every catalogue product must have a page** before anything is pushed; the script fails if
+  one is missing.
