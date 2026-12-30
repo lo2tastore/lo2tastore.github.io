@@ -1,7 +1,7 @@
 {
  "note": "Short product codes for Lo2ta Store. A code is assigned once and never reused or moved to another product. map: ASIN -> code. next: the next number to hand out.",
  "updated": "2026-12-30",
- "next": 451,
+ "next": 452,
  "map": {
   "B0C48DH2DJ": 1,
   "B0CYNBTSWS": 2,
@@ -452,6 +452,7 @@
   "B0D8HRSCDM": 447,
   "B07C3VTMHF": 448,
   "B00284AG78": 449,
-  "B0007VGT9S": 450
+  "B0007VGT9S": 450,
+  "B09C5RG6KV": 451
  }
 }
