@@ -124,3 +124,25 @@ B0HRSCNMF7
 # B09C5RG6KV — pulled 2026-12-30: Amazon has no buy box or seller for it (reported by main
 # from the production availability scan). The page stays, marked and unlisted, until it returns.
 B09C5RG6KV
+
+# Production availability scan, 30 Dec 2026 (255 ASINs read): 19 with no buy box.
+# They leave the catalogue, the departments, the search and the picks; their pages stay,
+# marked and noindex, and come back by themselves when the ASIN leaves this file.
+B0BCR189Q9
+B0B3S5CSLC
+B0CJ5GBZPC
+B0976FWQDX
+B0GNTGFHDP
+B0CGTQ1XBK
+B0HKV2DC65
+B0FVVPBF2C
+B0BW5YB76V
+B0BVRTPQRN
+B07WSCSMR1
+B0007VGT9S
+B0DT5PV1QM
+B0BNJCBWWR
+B0BN4D3GM2
+B0BN45N96K
+B0HQ3HFG4H
+B0HW23G1D6
