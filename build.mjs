@@ -1794,11 +1794,22 @@ function fitName(name, room) {
 // Owner decision (30 Dec 2026): the title tag carries the product's whole name, exactly like the
 // h1. Cutting the name to fit 60 characters left 161 pages with a half name in the tab and in
 // search results; the name wins over the length.
+// Owner rule (30 Dec 2026): a name under 60 characters goes into the title whole; a longer one
+// is cut at the last whole word before 60 and the brand follows, so Google never cuts a word in
+// half in a result. The h1 always carries the whole name.
+function titleName(name, max) {
+  const s = String(name || '').trim().replace(/\s+/g, ' ');
+  if (s.length < max) return s;
+  const cut = s.slice(0, max);
+  const sp = cut.lastIndexOf(' ');
+  const kept = sp > max * 0.5 ? cut.slice(0, sp) : cut;
+  return kept.replace(/[\s—،,\-–|]+$/g, '');
+}
 function shortTitle(p) {
-  return String(p.titleAr || '').trim() + ' — ' + cfg.brand.nameAr;
+  return titleName(p.titleAr, 60) + ' — ' + cfg.brand.nameAr;
 }
 function shortTitleEn(name, brandEn) {
-  return String(name || '').trim() + ' — ' + brandEn;
+  return titleName(name, 60) + ' — ' + brandEn;
 }
 // The description is written from the row's own facts - its name, its type and its department -
 // so every product has its own, 70 to 160 characters, and none of them is a stock line. It
