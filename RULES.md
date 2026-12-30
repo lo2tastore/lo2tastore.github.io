@@ -128,3 +128,15 @@ duplicate row cannot become a second page or a second reel.
 The status column O still mirrors into `data/products.csv` (see the section above): 63 rows
 were resynced from the sheet on 30 Dec, because the CSV still said «جاهز» for products the
 sheet had already marked «مستثنى — سعر» or «مستثنى — تقييم».
+
+## The sheet is the source for a product's state (30 Dec 2026)
+
+Column O in the catalogue sheet is the truth about where a product stands, and the site
+follows it. When the sheet and the site disagree, the sheet is corrected first - unless the
+page itself is what broke, and then the page is fixed and the sheet is told.
+
+Three rows were corrected in the sheet on 30 Dec, all three because the sheet was the one
+that was wrong: B0HBNZDPM3 (its newest row said «جديد — مستني فيلم» while the product is live),
+B0FVVPBF2C (column O said «غير متاح» while column W said «متاح» and the page is live), and
+B0DP5FVCHR (a note said the page was broken; the live page is fine). All three now read
+«جاهز — الصفحة على الموقع».
