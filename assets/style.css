@@ -2441,3 +2441,8 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
    It sits inside the search wrap, so the hero itself is untouched. */
 .search-hint{margin:0 0 8px;font-size:12.5px;line-height:1.6;text-align:center;color:#B9C6DC}
 @media(max-width:600px){.search-hint{font-size:12px}}
+
+/* Out of stock: the page stays, the buy button goes. The box says why in one glance. */
+.oosbox{display:block;margin:14px 0 6px;padding:14px 16px;border-radius:12px;border:1px solid rgba(240,180,41,.45);background:rgba(240,180,41,.10)}
+.oosbox b{display:block;font-size:15px;margin-bottom:6px;color:#F0B429}
+.oosbox span{display:block;font-size:13px;line-height:1.85;color:#C9D4E6}
