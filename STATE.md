@@ -20,3 +20,19 @@ this is the route that works.
 change (price moved, product unavailable, default variant changed) goes to main the same day.
 An unavailable product moves to `data/out-of-stock.txt` and comes back for a recheck a week
 later.
+
+## Where a product name comes from (owner decision, 30 Dec 2026)
+
+The single source of truth for a product name is **the product page title on the site**
+(`https://lo2tastore.github.io/p/<ASIN>.html`). Any agent that needs a name reads it there.
+
+- `data/codes.json` holds no names at all: it is only `ASIN -> code` (491 codes, no duplicates,
+  `next` is the next number to hand out). A wrong name cannot come from it.
+- The build takes names from `data/products.csv` (`title_ar`, `title_en`, `copy_ar`); the sheet's
+  C/D/E columns mirror those and are what people read.
+- English one-liners live in `data/desc-en.json` and must be corrected whenever a name changes.
+- Names are checked against the live Amazon page, never copied from memory or from an older file:
+  on 30 Dec a sweep of all 305 pages with a product page found eight wrong names (sizes, piece
+  counts, cable length, a colour), all corrected. Amazon's own title is not always usable either:
+  B09236KC7N's title is literally "GAMES" while the page shows 150 wooden pieces.
+- When the Amazon title and the photo disagree on colour, the photo wins (owner rule, 30 Dec).
