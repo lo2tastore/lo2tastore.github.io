@@ -1094,6 +1094,9 @@ const buyBar = (p) => `<div class="buybar"><a class="buybar-a" href="${esc(amazo
 // ---- product ------------------------------------------------------------
 const renderProductPage = (p, oos) => {
   const c = catOf(p.dept), t = typeOf(p.dept, p.type);
+  // A category page only exists while the category has a product on a shelf. An out-of-stock
+  // page whose category just emptied must not link to a page the build no longer writes.
+  const catHref = products.some((x) => x.dept === c.slug) ? u('c/' + c.slug + '.html') : u('');
   const relPool = (pred) => products.filter((x) => x.asin !== p.asin && imgOf(x) && !BLOCKED.has(x.asin) && pred(x));
   const related = [
     ...relPool((x) => x.dept === p.dept && x.type === p.type),
@@ -1117,7 +1120,7 @@ const renderProductPage = (p, oos) => {
     ? `<div class="stars">${starMarkup(p.rating)}<span>${p.rating.toFixed(1)}${p.reviewCount ? ' (' + p.reviewCount + ')' : ''}</span>${ratedOn ? `<span class="rdate">آخر قراءة ${esc(String(ratedOn).slice(0, 10))}</span>` : ''}</div>` : '';
   let html = page(shortTitle(p), oos ? ('مش متاح حاليًا على أمازون. ' + productDesc(p)) : productDesc(p), site + '/p/' + p.asin + '.html', p.dept,
     `<div class="page"><div class="wrap">
-      <div class="crumbs"><a href="${u('')}">الرئيسية</a> / <a class="flink" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a> / ${esc(t ? t.title : '')}</div>
+      <div class="crumbs"><a href="${u('')}">الرئيسية</a> / <a class="flink" href="${catHref}">${esc(c.title)}</a> / ${esc(t ? t.title : '')}</div>
       <div class="pdp">
         <div class="shot">${img}</div>
         <div class="box">
@@ -1141,7 +1144,7 @@ const renderProductPage = (p, oos) => {
           <p class="note">${esc(DISC_AR)} ${esc(cfg.priceStatementAr)}</p>
         </div>
       </div>
-      ${related.length ? `<section style="margin-top:26px"><div class="shead"><h2 style="font-size:16px">من نفس القسم</h2><a class="va" href="${u('c/' + c.slug + '.html')}">القسم كله</a></div><div class="grid">${related.map((x) => card(x)).join('')}</div></section>` : ''}
+      ${related.length ? `<section style="margin-top:26px"><div class="shead"><h2 style="font-size:16px">من نفس القسم</h2><a class="va" href="${catHref}">القسم كله</a></div><div class="grid">${related.map((x) => card(x)).join('')}</div></section>` : ''}
     </div></div>${productLd(p)}${oos ? '' : buyBar(p)}`, imgOf(p) ? BASE + 'assets/share/' + p.asin + '.jpg' : '');
   // An unlisted page is kept for old links and people, not for search results: noindex while
   // the ASIN is out of stock, and it lifts by itself when the ASIN leaves out-of-stock.txt.
