@@ -1,5 +1,5 @@
 {
- "read_at": "2026-12-28",
+ "read_at": "2026-12-30",
  "rating_floor": 3.5,
  "reviews_floor": 3,
  "rows": {
@@ -102,11 +102,6 @@
    "rating": 2.6,
    "reviews": 2,
    "reason": "rating 2.6 is below the 3.5 publishing floor"
-  },
-  "B0FBMDT4R1": {
-   "rating": 3.5,
-   "reviews": 2,
-   "reason": "only 2 review(s), below the 3-review floor"
   },
   "B0HC87D9P3": {
    "rating": 5,
@@ -227,6 +222,11 @@
    "rating": 3.2,
    "reviews": 45,
    "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0FBMDT4R1": {
+   "rating": 3.5,
+   "reviews": 2,
+   "reason": "only 2 review(s), below the 3-review floor"
   }
  }
 }

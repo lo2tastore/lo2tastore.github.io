@@ -13,6 +13,9 @@ Dry run by default: prints what would be added and why rows were skipped.
 """
 import csv, json, os, sys, pathlib
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from sheet_dedupe import dedupe
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APPLY = '--apply' in sys.argv
 LIMIT = None
@@ -62,8 +65,22 @@ def main():
             if h.startswith(name):
                 return i
         raise SystemExit('missing column: ' + name)
+    def soft_col(name):
+        # an older export stops before the code column; that is not an error, it just means
+        # no row can be resolved by its code (sheet_dedupe then keeps the last row)
+        for i, h in enumerate(hdr):
+            if h.startswith(name):
+                return i
+        return None
     C = {k: col(v) for k, v in {'asin': 'ASIN', 'ar': 'الاسم العربي', 'en': 'الاسم الإنجليزي',
                                 'cat': 'القسم', 'link': 'لينك', 'status': 'الحالة'}.items()}
+    C['code'] = soft_col('كود الموقع')
+    # the sheet is the owner's file and is never edited here; two rows for one ASIN are
+    # resolved by the coded row winning, and every ignored row is printed (sheet_dedupe).
+    deduped, dup_warnings = dedupe(rows[1:], C['asin'], C['code'], first_row=2)
+    rows = [hdr] + deduped
+    for w in dup_warnings:
+        print('duplicate sheet row: ' + w)
     path = ROOT / 'data/products.csv'
     with open(path, encoding='utf-8') as f:
         reader = csv.DictReader(f)
@@ -94,7 +111,8 @@ def main():
             continue
         add.append({'asin': asin, 'category': cm[0], 'type': cm[1], 'title_ar': g('ar'),
                     'title_en': g('en'), 'copy_ar': BODY_AR, 'image': img, 'link': g('link'),
-                    'featured': '', 'offer': '', 'amazon_title': g('en'), 'hold': ''})
+                    'featured': '', 'offer': '', 'amazon_title': g('en'), 'hold': '',
+                    'status': g('status')})
     if LIMIT is not None:
         add = add[:LIMIT]
     print('rows in sheet: %d | already in the catalogue: %d' % (len(rows) - 1, dup))

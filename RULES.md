@@ -113,3 +113,18 @@ lost 20% top and bottom - and the fix is mechanical too.
 - The same rule covers the share card (`tools/sharecards.py`): it fits the whole photo inside the
   600x600 frame on white with a 5% margin, never centre-crops. A tall bottle lost its cap and
   base to a square crop on 27 Dec 2026, which is why this is written down.
+
+## Two sheet rows for one product (30 Dec 2026)
+
+The catalogue sheet has carried two rows for the same ASIN: a staging row typed when the
+product was picked (no site code yet) and the row that later got its code. The owner's sheet
+is never edited by a script - his decision on 30 Dec - so the fix sits in the reader:
+`tools/sheet_dedupe.py` keeps one row per ASIN, the last row that carries a code wins (the
+code is what the product page and the search box are keyed on), and when no row has a code
+the last row wins. Every ignored row is printed with its sheet row number, so the duplicate
+stays visible. `tools/import_sheet.py` and `tools/sheet_sync.py` both read through it, so a
+duplicate row cannot become a second page or a second reel.
+
+The status column O still mirrors into `data/products.csv` (see the section above): 63 rows
+were resynced from the sheet on 30 Dec, because the CSV still said «جاهز» for products the
+sheet had already marked «مستثنى — سعر» or «مستثنى — تقييم».

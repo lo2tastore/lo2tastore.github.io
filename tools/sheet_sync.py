@@ -9,6 +9,9 @@ The sheet stays private: this runs here, with the user's own connection, not in 
 """
 import csv, hashlib, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sheet_dedupe import dedupe
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/sheet.json'
 DEVALIAS = {'حريمي': 'women', 'نساء': 'women', 'رجالي': 'men', 'رجال': 'men', 'أطفال': 'kids', 'اطفال': 'kids',
@@ -51,6 +54,11 @@ def describe(asin, title):
 def main():
     data = json.load(open(SRC, encoding='utf-8'))
     values = data['values'] if isinstance(data, dict) else data
+    # two rows for one ASIN: the coded row wins and the ignored row is printed, never dropped
+    # silently. The sheet itself is the owner's file and no script edits it (sheet_dedupe).
+    values, dup_warnings = dedupe(values, 1, 23)
+    for w in dup_warnings:
+        print('  ! duplicate sheet row: ' + w)
     rows = list(csv.DictReader(open('data/products.csv', encoding='utf-8')))
     fields = list(rows[0].keys())
     have = {r['asin'] for r in rows}
@@ -76,7 +84,8 @@ def main():
                      'title_ar': str(r[2]).strip(), 'title_en': str(r[3]).strip() if len(r) > 3 else '',
                      'copy_ar': describe(a, r[2]), 'image': 'assets/scenes/%s_11.jpg' % a,
                      'link': 'https://www.amazon.eg/dp/%s?tag=%s' % (a, TAG),
-                     'featured': '', 'offer': '', 'amazon_title': str(r[3]).strip() if len(r) > 3 else '', 'hold': ''})
+                     'featured': '', 'offer': '', 'amazon_title': str(r[3]).strip() if len(r) > 3 else '', 'hold': '',
+                     'status': str(r[14]).strip() if len(r) > 14 and r[14] is not None else ''})
         added.append(a)
     if added:
         with open('data/products.csv', 'w', encoding='utf-8', newline='') as f:
