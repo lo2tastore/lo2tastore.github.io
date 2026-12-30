@@ -406,7 +406,7 @@
     "title": "لمبات مكتب",
     "titleEn": "Desk lamps"
    }
-  ]
+  , {"slug": "mirror-lights", "title": "إضاءة مرايا", "titleEn": "Mirror lights"}]
  },
  {
   "slug": "wallets",
@@ -507,6 +507,6 @@
     "title": "تنظيم المطبخ",
     "titleEn": "Kitchen organisers"
    }
-  ]
+  , {"slug": "appliances", "title": "أجهزة", "titleEn": "Appliances"}]
  }
 ]

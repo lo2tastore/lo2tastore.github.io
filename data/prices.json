@@ -2018,5 +2018,24 @@
   "amount": 499.99,
   "currency": "EGP",
   "readAt": "2026-12-28 06:55"
- }
+ },
+ "B0HDTC3GFV": {"amount": 299.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0BHWSJ11P": {"amount": 645.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0D47LKKXG": {"amount": 499.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0FV8RHKVZ": {"amount": 180.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0FQJF895T": {"amount": 202.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0CNH57VWS": {"amount": 198.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B09236KC7N": {"amount": 549.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0HRQF73C3": {"amount": 249.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0HM9FXFJ3": {"amount": 420.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0BVVPHB5C": {"amount": 900.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0HD79ZF49": {"amount": 329.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0DSFBM53H": {"amount": 515.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B095MCYJYB": {"amount": 144.69, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0GXMKH4VK": {"amount": 840.0, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B0BL6HJVV9": {"amount": 557.94, "currency": "EGP", "readAt": "2026-12-30 13:30"},
+ "B07NVT6LCN": {"amount": 90.0, "currency": "EGP", "readAt": "2026-12-30 13:50"},
+ "B086KVG72Z": {"amount": 170.0, "currency": "EGP", "readAt": "2026-12-30 13:50"},
+ "B08BLLNV44": {"amount": 544.0, "currency": "EGP", "readAt": "2026-12-30 13:50"},
+ "B093325VNQ": {"amount": 247.0, "currency": "EGP", "readAt": "2026-12-30 13:50"}
 }

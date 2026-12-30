@@ -1795,6 +1795,14 @@ function pageScope(html) {
       const banner = `<div class="wrap"><div class="oosbox" data-oos="${esc(e.asin)}"><b>مش متاح حاليًا على أمازون</b><span>أمازون مش بيعرض المنتج ده للبيع دلوقتي، فشلناه من الأقسام والبحث لحد ما يرجع. صفحته باقية هنا عشان أي لينك قديم يوصل لحاجة مفهومة.</span></div></div>`;
       body = body.replace(/(<body[^>]*>)/, '$1' + banner);
     }
+    // A "soon" founder entry keeps its page too, but the page's own buy button comes off:
+    // the listing is not one the shop can send a visitor to right now (owner decision, 30 Dec).
+    if (fState(e.asin) === 'soon') {
+      const soonBox = `<div class="wrap"><div class="oosbox" data-soon="${esc(e.asin)}"><b>قريبًا</b><span>سعر المنتج على أمازون اتغيّر عن اللي بنشتغل بيه، فشلنا زرار الشراء لحد ما يرجع. صفحته باقية هنا عشان أي لينك قديم يوصل لحاجة مفهومة.</span></div></div>`;
+      body = body.replace(/(<body[^>]*>)/, '$1' + soonBox);
+      body = body.replace(/<a class="cta" href="https:\/\/www\.amazon[^"]*"[^>]*>[\s\S]*?<\/a>/,
+        `<span class="soon" data-soon-cta="${esc(e.asin)}">قريبًا</span>`);
+    }
     let dropped = 0;
     body = body.replace(CARD, (m, asin) => {
       if (!gone.has(asin)) return m;
