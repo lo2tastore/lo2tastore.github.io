@@ -133,7 +133,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .pc .nm{font-family:"Noto Kufi Arabic",sans-serif;font-size:12px;font-weight:700;line-height:1.55;color:#16233C;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;min-height:4.2em}
 .stars{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#8A97AB;font-family:"Noto Kufi Arabic",sans-serif}
 .stars .st{color:var(--gold);letter-spacing:1px;font-size:11px}
-.stars .st.off{color:#8A97AB}
+.stars .st.off{color:#C7D0DD;opacity:.55}
 .prow{display:flex;align-items:baseline;gap:2px 9px;flex-wrap:wrap;margin-top:2px}
 .prow .now{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;font-weight:700;color:#0F1B33;white-space:nowrap}
 .prow .was{font-size:11px;color:#93A0B5;text-decoration:line-through;white-space:nowrap}
