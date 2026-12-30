@@ -1101,6 +1101,50 @@ const codeChip = (asin) => {
 // sticky buy bar for phones: rendered at body level so no ancestor can capture it
 const buyBar = (p) => `<div class="buybar"><a class="buybar-a" href="${esc(amazon(p.asin))}" target="_blank" rel="nofollow sponsored noopener" data-asin="${esc(p.asin)}">شوف السعر الحالي على أمازون ${I.arrow}</a></div>`;
 
+// Page title: the product name alone, never the brand (owner rule, 30 Dec 2026). Google cuts
+// a title at about 65 characters, so a long name keeps whole segments split on ، , – — |
+// while the running total stays inside 65; the brand stays in the footer, the logo and the
+// structured data. These ten are the owner's own cuts and win over the rule.
+const SEO_TITLES = {
+  'B0HKDK8WXK': 'بلوفر تريكو هايكول بياقة نصف عالية للرجال والنساء',
+  'B0HKMNX4YM': 'بلوزة غير رسمية بيسيك للنساء بأكمام طويلة وقصة ضيقة من القطن المضلع',
+  'B0HNDCMTVW': 'بلوزة حريمي بأكمام طويلة وتصميم درابيه بكسرات جانبية',
+  'B0GVBVCFXH': 'ميزا فستان ماكسي طويل بحمالات رفيعة، خامة Cy مستوردة',
+  'B0BH1B4KTV': 'بنطلون رياضي بارجل واسعة وبخصر مرتفع',
+  'B09RS48G6X': 'بنطلون شروال رياضي بخصر مرتفع وارجل واسعة',
+  'B08DY3TNJG': 'ميزان مطبخ رقمي Boston Tech، دقة عالية، ستانلس ستيل',
+  'B09814D8HB': 'شنطة مدرسية Mintra مطبوعة، ٣ جيوب، كبيرة، نقشة أمواج زرقاء',
+  'B0CQRDRVND': 'جراب آيفون ١٢ برو من VNT CASE، متوافق مع ماج سيف',
+  'B0HBNLP293': 'ساعة Oraimo OSW-825N Watch 6RN ذكية — شاشة 1.39 بوصة'
+};
+function seoTitle(name, max) {
+  max = max || 65;
+  const s = String(name || '').trim().replace(/\s+/g, ' ');
+  if (s.length <= max) return s;
+  const parts = s.split(/([،,–—|])/);
+  const join = (sep) => (sep === '،' ? '، ' : sep === ',' ? ', ' : ' ' + sep + ' ');
+  let out = (parts[0] || '').trim();
+  for (let i = 1; i + 1 < parts.length; i += 2) {
+    const sep = parts[i];
+    const seg = (parts[i + 1] || '').trim();
+    if (!seg) continue;
+    const next = out + join(sep) + seg;
+    if (next.length <= max) out = next;
+  }
+  if (out === (parts[0] || '').trim() && out.length > max) {
+    const cut = out.slice(0, max);
+    const sp = cut.lastIndexOf(' ');
+    out = sp > max * 0.5 ? cut.slice(0, sp) : cut;
+  }
+  return out.replace(/[\s—،,\-–|]+$/g, '');
+}
+function shortTitle(p) {
+  return SEO_TITLES[p.asin] || seoTitle(p.titleAr);
+}
+function shortTitleEn(name) {
+  return seoTitle(name);
+}
+
 // ---- product ------------------------------------------------------------
 const renderProductPage = (p, oos) => {
   const c = catOf(p.dept), t = typeOf(p.dept, p.type);
@@ -1895,49 +1939,6 @@ function titleName(name, max) {
   const sp = cut.lastIndexOf(' ');
   const kept = sp > max * 0.5 ? cut.slice(0, sp) : cut;
   return kept.replace(/[\s—،,\-–|]+$/g, '');
-}
-// Page title: the product name alone, never the brand (owner rule, 30 Dec 2026). Google cuts
-// a title at about 65 characters, so a long name keeps whole segments split on ، , – — |
-// while the running total stays inside 65; the brand stays in the footer, the logo and the
-// structured data. These ten are the owner's own cuts and win over the rule.
-const SEO_TITLES = {
-  'B0HKDK8WXK': 'بلوفر تريكو هايكول بياقة نصف عالية للرجال والنساء',
-  'B0HKMNX4YM': 'بلوزة غير رسمية بيسيك للنساء بأكمام طويلة وقصة ضيقة من القطن المضلع',
-  'B0HNDCMTVW': 'بلوزة حريمي بأكمام طويلة وتصميم درابيه بكسرات جانبية',
-  'B0GVBVCFXH': 'ميزا فستان ماكسي طويل بحمالات رفيعة، خامة Cy مستوردة',
-  'B0BH1B4KTV': 'بنطلون رياضي بارجل واسعة وبخصر مرتفع',
-  'B09RS48G6X': 'بنطلون شروال رياضي بخصر مرتفع وارجل واسعة',
-  'B08DY3TNJG': 'ميزان مطبخ رقمي Boston Tech، دقة عالية، ستانلس ستيل',
-  'B09814D8HB': 'شنطة مدرسية Mintra مطبوعة، ٣ جيوب، كبيرة، نقشة أمواج زرقاء',
-  'B0CQRDRVND': 'جراب آيفون ١٢ برو من VNT CASE، متوافق مع ماج سيف',
-  'B0HBNLP293': 'ساعة Oraimo OSW-825N Watch 6RN ذكية — شاشة 1.39 بوصة'
-};
-function seoTitle(name, max) {
-  max = max || 65;
-  const s = String(name || '').trim().replace(/\s+/g, ' ');
-  if (s.length <= max) return s;
-  const parts = s.split(/([،,–—|])/);
-  const join = (sep) => (sep === '،' ? '، ' : sep === ',' ? ', ' : ' ' + sep + ' ');
-  let out = (parts[0] || '').trim();
-  for (let i = 1; i + 1 < parts.length; i += 2) {
-    const sep = parts[i];
-    const seg = (parts[i + 1] || '').trim();
-    if (!seg) continue;
-    const next = out + join(sep) + seg;
-    if (next.length <= max) out = next;
-  }
-  if (out === (parts[0] || '').trim() && out.length > max) {
-    const cut = out.slice(0, max);
-    const sp = cut.lastIndexOf(' ');
-    out = sp > max * 0.5 ? cut.slice(0, sp) : cut;
-  }
-  return out.replace(/[\s—،,\-–|]+$/g, '');
-}
-function shortTitle(p) {
-  return SEO_TITLES[p.asin] || seoTitle(p.titleAr);
-}
-function shortTitleEn(name) {
-  return seoTitle(name);
 }
 // The description is written from the row's own facts - its name, its type and its department -
 // so every product has its own, 70 to 160 characters, and none of them is a stock line. It
