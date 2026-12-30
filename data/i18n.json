@@ -715,7 +715,7 @@
  "الأحدث": "Newest",
  "أبجدي": "A-Z",
  "شوف القسم ←": "See the department →",
- "التفاصيل الكاملة للمقاس والخامة على صفحة أمازون.": "Full size and material details are on the Amazon page.",
+ "التفاصيل الكاملة للمقاس والخامة على صفحة أمازون.": "The full details of size and material are on the Amazon page.",
  "الزيارات والإحصاءات": "Visits and analytics",
  "مختارات من النساء": "Women's picks",
  "مختارات من الرجال": "Men's picks",
@@ -750,5 +750,10 @@
  "إضاءة": "Lighting",
  "إكسسوارات موبايل": "Mobile accessories",
  "مطبخ": "Kitchen",
- "دليل هدايا الكريسماس": "Christmas gift guide"
+ "دليل هدايا الكريسماس": "Christmas gift guide",
+ "المقاس والخامة على صفحة أمازون.": "Size and material are on the Amazon page.",
+ "المقاس والخامة والتفاصيل الكاملة على صفحة أمازون.": "Size, material and the full details are on the Amazon page.",
+ "تلاقي المقاسات والخامة والتفاصيل الكاملة على صفحة أمازون.": "You will find sizes, material and the full details on the Amazon page.",
+ "المقاس والخامة معروضين بالتفصيل على صفحة أمازون.": "Size and material are set out in full on the Amazon page.",
+ "كل تفاصيل المقاس والخامة موجودة على صفحة أمازون.": "Every detail of size and material is on the Amazon page."
 }
