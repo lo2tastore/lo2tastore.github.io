@@ -947,9 +947,13 @@ for (const sh of TYPE_SHELF) {
     </div></div>`));
 }
 
+const DEPT_SLUGS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/categories.json'), 'utf8')).map((c) => c.slug); } catch (e) { return ['women', 'men', 'kids', 'beauty', 'jewelry']; } })();
 // ---- products.html : every piece on the site, one click from home ----------
 {
-  const groups = ['women', 'men', 'kids', 'beauty', 'jewelry']
+  // Every department that has a piece with a photo, read from the catalogue's own department list.
+  // A hardcoded five left kitchen, bags, lighting, wallets and mobile-accessories out of the
+  // shelf: their pages were live and linked from nowhere (7 orphan pages, found 30 Dec 2026).
+  const groups = DEPT_SLUGS
     .map((slug) => {
       const c = catOf(slug);
       const items = products.filter((p) => p.dept === slug && imgOf(p));
@@ -967,7 +971,7 @@ for (const sh of TYPE_SHELF) {
       <h1 class="ptitle">كل المنتجات</h1>
       <p class="psub">${arNum(products.length)} قطعة على الموقع دلوقتي. صورة واسم وقسم لكل قطعة، وبصفحة واحدة توصل لأي حاجة.</p>
       ${tgBand}
-      <div class="catrow catjump">${['women', 'men', 'kids', 'beauty', 'jewelry'].map((slug) => {
+      <div class="catrow catjump">${DEPT_SLUGS.map((slug) => {
         const c = catOf(slug); const n = products.filter((p) => p.dept === slug && imgOf(p)).length;
         return c && n ? `<a href="#${esc(slug)}"><span>${esc(c.title)}</span><b>${arNum(n)}</b></a>` : '';
       }).join('')}</div>
