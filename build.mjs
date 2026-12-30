@@ -1628,11 +1628,32 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
 // An English page must not carry an Arabic name. Where the sheet has no English title, the
 // page is named from its own type and department («T-Shirts · Women») instead of shipping the
 // Arabic string into an English title and heading.
+// English product copy lives in data/desc-en.json, one entry per ASIN. It is the mirror of the
+// sheet's descEn column; the Arabic copy (copyAr) stays exactly as it is and keeps rendering on
+// the Arabic pages, so a reader's language decides which description shows.
+const arRe = /[\u0600-\u06FF]/;
+const DESC_EN = (() => {
+  const f = path.join(ROOT, 'data/desc-en.json');
+  if (!fs.existsSync(f)) return {};
+  try { return JSON.parse(fs.readFileSync(f, 'utf8')) || {}; } catch (e) { return {}; }
+})();
 const enNameOf = (p) => {
   const t = typeOf(p.dept, p.type), c = catOf(p.dept);
   const bits = [t && t.titleEn, c && c.titleEn].filter(Boolean);
   return bits.length ? bits.join(' · ') : 'Selected product';
 };
+// Arabic names that survive in attributes (a related card's data-name, an image alt, an
+// og:image:alt) are invisible to a reader but still read out by a screen reader and picked up by
+// tools, so they are swapped for the same product's English name.
+const EN_NAME = new Map();
+for (const p of products) {
+  const ar = String(p.titleAr || '').trim();
+  if (ar) EN_NAME.set(ar, (p.titleEn || '').trim() || enNameOf(p));
+}
+const swapAttrNames = (h) => h
+  .replace(/(data-name=")([^"]*)(")/g, (m, a, v, b) => (EN_NAME.has(v.trim()) ? a + esc(EN_NAME.get(v.trim())) + b : m))
+  .replace(/(alt=")([^"]*)(")/g, (m, a, v, b) => (EN_NAME.has(v.trim()) ? a + esc(EN_NAME.get(v.trim())) + b : m))
+  .replace(/(og:image:alt" content=")([^"]*)(")/g, (m, a, v, b) => (EN_NAME.has(v.trim()) ? a + esc(EN_NAME.get(v.trim())) + b : m));
 for (const p of products) {
   const f = path.join(ROOT, 'dist/en/p', p.asin + '.html');
   if (!fs.existsSync(f)) continue;
@@ -1644,8 +1665,20 @@ for (const p of products) {
   h = h.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(name, cfg.brand.nameEn)) + '$2');
   h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(name, cfg.brand.nameEn)) + '$2');
   h = h.replace(/<h1>[\s\S]*?<\/h1>/, '<h1>' + esc(name) + '</h1>');
-  h = h.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(productDescEn(p, name)) + '$2');
-  h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(productDescEn(p, name)) + '$2');
+  const enCopy = (DESC_EN[p.asin] || '').trim();
+  if (enCopy) h = h.replace(/(<p class="body" style="margin-top:10px">)[\s\S]*?(<\/p>)/, '$1' + esc(enCopy) + '$2');
+  // The meta description is the English copy too: built from the Arabic name it kept Arabic
+  // glue in the snippet ("— Tees من Women").
+  let metaDesc = enCopy || productDescEn(p, name);
+  if (enCopy && metaDesc.length < 70) metaDesc = metaDesc + ' Photos and details on the Amazon listing.';
+  if (metaDesc.length > 160) metaDesc = metaDesc.slice(0, 157).replace(/[\s,]+$/, '') + '…';
+  h = h.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(metaDesc) + '$2');
+  h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(metaDesc) + '$2');
+  h = h.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + esc(metaDesc) + '$2');
+  h = h.replace(/"description":"[^"]*"/g, '"description":' + JSON.stringify(metaDesc));
+  h = h.replace(/(<span class="gmore">)[^<]*(<\/span>)/, (m, a, b) => (arRe.test(m) ? a + 'More photos on Amazon' + b : m));
+  h = h.replace(/alt="[^"]*الشعار الدائري[^"]*"/, 'alt="Lo2ta Store logo"');
+  h = swapAttrNames(h);
   fs.writeFileSync(f, h);
 }
 
@@ -1758,13 +1791,14 @@ function fitName(name, room) {
   t = t.replace(/\s+(?:من|في|على|مع|إلى|الى|عن|أو|او|و|ب|ل|ال)$/u, '');
   return t.replace(/[\s—،,\-–|]+$/g, '');
 }
+// Owner decision (30 Dec 2026): the title tag carries the product's whole name, exactly like the
+// h1. Cutting the name to fit 60 characters left 161 pages with a half name in the tab and in
+// search results; the name wins over the length.
 function shortTitle(p) {
-  const suffix = ' — ' + cfg.brand.nameAr;
-  return fitName(p.titleAr, 60 - suffix.length) + suffix;
+  return String(p.titleAr || '').trim() + ' — ' + cfg.brand.nameAr;
 }
 function shortTitleEn(name, brandEn) {
-  const suffix = ' — ' + brandEn;
-  return fitName(name, 60 - suffix.length) + suffix;
+  return String(name || '').trim() + ' — ' + brandEn;
 }
 // The description is written from the row's own facts - its name, its type and its department -
 // so every product has its own, 70 to 160 characters, and none of them is a stock line. It
