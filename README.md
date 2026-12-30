@@ -15,3 +15,10 @@ As an Amazon Associate I earn from qualifying purchases.
 ---
 
 Lo2ta Store is an Egyptian storefront that curates clothing, bags, shoes, watches and beauty from Amazon Egypt. Arabic-first, with an English copy under `/en/`; every purchase happens on Amazon.
+
+---
+
+The generated pages used to be committed here as well. They were removed on 30 Dec 2026: the
+site is built by `build.mjs` from `data/` and published to the `gh-pages` branch, so a second
+copy in `main` only went stale - and it kept a phone number that had already been taken off
+the live site.
