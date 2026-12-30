@@ -862,17 +862,23 @@ ${catBand}
 ${(() => {
   // one catalogue row instead of one per shelf: six women + six men, still both reachable
   const half = Math.ceil(12 / 2);
-  const pick = (r, n) => ((r && r.asins) || []).map((a) => asinMap.get(a)).filter((p) => p && imgOf(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin)).slice(0, n);
+  // Owner rule (main, 30 Dec 2026): this row is a featured surface like the picks rail,
+  // so it takes the same 4.0 gate - a card next to a 4.5 with no rating reads as if we do not filter.
+  const usable = (p) => p && imgOf(p) && railOk(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin);
+  const pick = (r, n) => ((r && r.asins) || []).map((a) => asinMap.get(a)).filter(usable).slice(0, n);
   const rows = PICKS.rows || [];
   // winter leads this row too (his note, 23 Dec 2:22 AM): the four women and four men
   // winter pieces come first, then the rotated rows fill the rest of the twelve.
   const WINTERTYPE = new Set(['jackets', 'hoodies', 'trousers', 'knitwear', 'pyjamas', 'scarves', 'gloves', 'hats', 'earmuffs']);
   const winterLead = ['women', 'men'].flatMap((d) => products
-    .filter((p) => p.dept === d && WINTERTYPE.has(p.type) && imgOf(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin) && !WINTER_SET.has(p.asin))
+    .filter((p) => p.dept === d && WINTERTYPE.has(p.type) && usable(p) && !WINTER_SET.has(p.asin))
     .sort((a, b) => shelfRank(a) - shelfRank(b)).slice(0, 4));
-  const cards = [...winterLead, ...pick(rows[0], half), ...pick(rows[1], half)]
-    .filter((p, i, arr) => arr.findIndex((x) => x.asin === p.asin) === i)
-    .slice(0, 12);
+  const chosen = [...winterLead, ...pick(rows[0], half), ...pick(rows[1], half)]
+    .filter((p, i, arr) => arr.findIndex((x) => x.asin === p.asin) === i);
+  // the gate can empty the row, so top it up from the best-rated catalogue instead of shipping five cards
+  const fill = products.filter((p) => usable(p) && !WINTER_SET.has(p.asin) && !chosen.some((c) => c.asin === p.asin))
+    .sort((a, b) => railRating(b) - railRating(a));
+  const cards = chosen.concat(fill).slice(0, 12);
   if (!cards.length) return '';
   return `<section class="driftsec"><div class="wrap"><div class="dhead"><span class="dash"></span><h2>مختارات من الكتالوج</h2><a class="va" href="${u('products.html')}">كل المنتجات ←</a>${playBtn('catalogue')}</div></div>
   <div class="drift" data-drift="catalogue">
