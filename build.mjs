@@ -173,13 +173,10 @@ const DEMO = !PUBLISHABLE.has(env.source);
 // date keeps every page byte-stable on a day when only the picks rotate, which is what
 // lets the daily rotation stay inside its four-file allowlist. Bump the file when the
 // catalogue itself changes.
-const CATALOGUE_UPDATED = (() => {
-  try {
-    const v = fs.readFileSync(path.join(ROOT, 'data/catalogue-updated.txt'), 'utf8').trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
-  } catch (e) {}
-  return new Date().toISOString().slice(0, 10);
-})();
+// Owner instruction 30 Dec 2026: the footer carries the day the site was last built, not the
+// day the sheet file was last touched. A stale date under products added yesterday is a false
+// statement about the page, so it is generated at build time and never read from a file.
+const CATALOGUE_UPDATED = new Date().toISOString().slice(0, 10);
 // price bands: a band exists only where the sheet's price log has a real reading.
 // The exact figure is never published, only the band and the day it was read.
 const BLOCKED = new Set((cfg.blockedAsins || []));
@@ -1628,28 +1625,27 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
 // rewrites the Arabic name inside the title. Writing the product's English title and
 // description after every transform is what keeps one name, one description, and a title
 // that fits a search result.
+// An English page must not carry an Arabic name. Where the sheet has no English title, the
+// page is named from its own type and department («T-Shirts · Women») instead of shipping the
+// Arabic string into an English title and heading.
+const enNameOf = (p) => {
+  const t = typeOf(p.dept, p.type), c = catOf(p.dept);
+  const bits = [t && t.titleEn, c && c.titleEn].filter(Boolean);
+  return bits.length ? bits.join(' · ') : 'Selected product';
+};
 for (const p of products) {
   const f = path.join(ROOT, 'dist/en/p', p.asin + '.html');
   if (!fs.existsSync(f)) continue;
   let h = fs.readFileSync(f, 'utf8');
-  const enTitle = (p.titleEn || '').trim();
-  if (!enTitle) {
-    const m = h.match(/<title>([\s\S]*?)<\/title>/);
-    if (m && m[1].length > 60) {
-      let t = m[1].slice(0, 59);
-      const cut = t.lastIndexOf(' ');
-      if (cut > 30) t = t.slice(0, cut);
-      h = h.replace(/<title>[\s\S]*?<\/title>/, '<title>' + t.replace(/[\s,\-—]+$/, '') + '</title>');
-    }
-  }
-  if (enTitle) {
-    const t = '<title>' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '</title>';
-    h = h.replace(/<title>[\s\S]*?<\/title>/, t);
-    h = h.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '$2');
-    h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(enTitle, cfg.brand.nameEn)) + '$2');
-  }
-  h = h.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(productDescEn(p)) + '$2');
-  h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(productDescEn(p)) + '$2');
+  const given = (p.titleEn || '').trim();
+  const name = given || enNameOf(p);
+  const t = '<title>' + esc(shortTitleEn(name, cfg.brand.nameEn)) + '</title>';
+  h = h.replace(/<title>[\s\S]*?<\/title>/, t);
+  h = h.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(name, cfg.brand.nameEn)) + '$2');
+  h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + esc(shortTitleEn(name, cfg.brand.nameEn)) + '$2');
+  h = h.replace(/<h1>[\s\S]*?<\/h1>/, '<h1>' + esc(name) + '</h1>');
+  h = h.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(productDescEn(p, name)) + '$2');
+  h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + esc(productDescEn(p, name)) + '$2');
   fs.writeFileSync(f, h);
 }
 
@@ -1739,29 +1735,36 @@ console.log(`built ${out.length} pages, ${products.length} products, ${liveDepts
 // A search result cuts the title at about 60 characters, so the title is written to fit: the
 // store suffix plus a product name that still says what the piece is. The full name stays in
 // the H1 and on the page.
+// A name cut for a title must never end mid-word, inside a bracket, or on a dangling
+// connector: «…للنساء (عبوة من» reads as a mistake, not a short name. Cut at a natural
+// boundary first (a bracket, a dash, a comma), then clean whatever is left hanging.
+function fitName(name, room) {
+  let t = String(name || '').trim().replace(/\s+/g, ' ');
+  if (t.length <= room) return t;
+  const cuts = [];
+  for (const mark of [' (', ' — ', ' - ', '، ', ' | ']) {
+    const i = t.lastIndexOf(mark, room);
+    if (i > 12) cuts.push(i);
+  }
+  let cut = cuts.length ? Math.max(...cuts) : -1;
+  if (cut < 0) {
+    const sp = t.lastIndexOf(' ', room);
+    cut = sp > 12 ? sp : room;
+  }
+  t = t.slice(0, cut);
+  const open = t.lastIndexOf('(');
+  if (open > 0 && t.indexOf(')', open) === -1) t = t.slice(0, open);
+  t = t.replace(/[\s—،,\-–|]+$/g, '');
+  t = t.replace(/\s+(?:من|في|على|مع|إلى|الى|عن|أو|او|و|ب|ل|ال)$/u, '');
+  return t.replace(/[\s—،,\-–|]+$/g, '');
+}
 function shortTitle(p) {
   const suffix = ' — ' + cfg.brand.nameAr;
-  const room = 60 - suffix.length;
-  let t = String(p.titleAr || '').trim().replace(/\s+/g, ' ');
-  if (t.length > room) {
-    t = t.slice(0, room - 1);
-    const cut = t.lastIndexOf(' ');
-    if (cut > 20) t = t.slice(0, cut);
-    t = t.replace(/[\s—،,\-]+$/, '');
-  }
-  return t + suffix;
+  return fitName(p.titleAr, 60 - suffix.length) + suffix;
 }
 function shortTitleEn(name, brandEn) {
   const suffix = ' — ' + brandEn;
-  const room = 60 - suffix.length;
-  let t = String(name || '').trim().replace(/\s+/g, ' ');
-  if (t.length > room) {
-    t = t.slice(0, room - 1);
-    const cut = t.lastIndexOf(' ');
-    if (cut > 20) t = t.slice(0, cut);
-    t = t.replace(/[\s,\-—]+$/, '');
-  }
-  return t + suffix;
+  return fitName(name, 60 - suffix.length) + suffix;
 }
 // The description is written from the row's own facts - its name, its type and its department -
 // so every product has its own, 70 to 160 characters, and none of them is a stock line. It
@@ -1785,8 +1788,8 @@ function productDesc(p) {
   if (s.length < 70) s = s + ' قطعة مختارة من الكتالوج على لقطة ستور.';
   return s;
 }
-function productDescEn(p) {
-  const name = String(p.titleEn || p.titleAr || '').trim().replace(/\s+/g, ' ');
+function productDescEn(p, given) {
+  const name = String(given || p.titleEn || p.titleAr || '').trim().replace(/\s+/g, ' ');
   let s = name + ' — photos, sizes and the full details on Lo2ta Store.';
   if (s.length < 70) s = name + ' — a pick from the Lo2ta Store catalogue, with photos, sizes and the full details.';
   if (s.length > 160) s = s.slice(0, 157).replace(/[\s,\-]+$/, '') + '…';
@@ -1899,7 +1902,7 @@ const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html
 const UTILITY = new Set(['saved.html', 'search.html', 'en/saved.html', 'en/search.html']);
 const founderPages = FOUNDER.map((e) => 'p/' + e.asin + '.html').filter((f) => fs.existsSync(path.join(ROOT, 'dist', f)));
 const allFiles = [...new Set([...out, ...founderPages])];
-const urls = allFiles.filter((f) => f.endsWith('.html') && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
+const urls = allFiles.filter((f) => f.endsWith('.html') && !/^en\/?404\.html$/.test(f) && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
 fs.writeFileSync(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
 // ---- SEO audit, printed with every build ---------------------------------
 // Owner decision (28 Dec 2026): the same checks the external audit tool makes, run inside the
