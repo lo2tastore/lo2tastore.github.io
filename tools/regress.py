@@ -337,7 +337,7 @@ notes.append('internal refs checked across %d pages, broken %d' % (len(pages), l
 # Amazon's participation terms let a site show a price only when Amazon serves the link that
 # displays it, or when the data comes from the PA/Creators API. We do neither, so no price and
 # no availability figure may appear anywhere: not in a page, not in a JSON-LD offer.
-untagged, priced, offers = [], [], []
+untagged, priced, offers, unpinned = [], [], [], []
 PRICE = re.compile(r'[\d٠-٩][\d٠-٩,٬.]*\s*(?:ج\.?م|EGP|جنيه)')
 OFFER = re.compile(r'"offers"|priceValidUntil|schema\.org/InStock|"price"\s*:', re.I)
 for p in pages:
@@ -345,15 +345,22 @@ for p in pages:
     rel = os.path.relpath(p, DIST)
     for m in re.finditer(r'https://www\.amazon\.eg[^"\')\s]*', html):
         if 'tag=' + TAG not in m.group(0): untagged.append((rel, m.group(0)[:60]))
+        # Owner instruction, 30 Dec 2026: a /dp/ link must be pinned to the exact ASIN with
+        # psc=1&th=1, or Amazon can open the listing's default variant and a visitor who
+        # clicked one price lands on another.
+        u = m.group(0).replace('&amp;', '&')
+        if '/dp/' in u and not (re.search(r'[?&]psc=1(&|$)', u) and re.search(r'[?&]th=1(&|$)', u)):
+            unpinned.append((rel, u[:70]))
     for m in PRICE.finditer(html):
         priced.append((rel, m.group(0)))
     for m in OFFER.finditer(html):
         offers.append((rel, m.group(0)))
 if untagged: fails.append('%d amazon links without our tag (e.g. %s)' % (len(untagged), untagged[:3]))
+if unpinned: fails.append('%d amazon /dp/ links without psc=1&th=1 (e.g. %s)' % (len(unpinned), unpinned[:3]))
 if priced: fails.append('%d price figures on pages (e.g. %s)' % (len(priced), priced[:3]))
 if offers: fails.append('%d JSON-LD offer/price markers on pages (e.g. %s)' % (len(offers), offers[:3]))
-notes.append('tag on every amazon link: %s · prices on pages %d · JSON-LD offers %d'
-             % ('yes' if not untagged else 'NO', len(priced), len(offers)))
+notes.append('tag on every amazon link: %s · /dp/ links pinned with psc=1&th=1: %s · prices on pages %d · JSON-LD offers %d'
+             % ('yes' if not untagged else 'NO', 'yes' if not unpinned else 'NO (%d)' % len(unpinned), len(priced), len(offers)))
 
 print('\n'.join('  ' + n for n in notes))
 if warns:
