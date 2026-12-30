@@ -638,7 +638,7 @@ function card(p, opts = {}) {
     ? `<img class="pimg${sceneFp(p.asin) ? ' scene' : ''}" src="${esc(u(src))}" alt="${esc(p.titleAr)}" width="600" height="600" loading="lazy" decoding="async">`
     : `<span class="noimg"><span class="ncat">${esc(t ? t.title : '')}</span><span class="nmark" aria-hidden="true">◆</span><span class="nbrand">Lo2ta Store</span></span>`;
   const stars = (typeof p.rating === 'number' && p.rating > 0)
-    ? `<div class="stars"><span class="st">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5 - Math.round(p.rating))}</span><span>${p.rating.toFixed(1)}${p.reviewCount ? ' (' + p.reviewCount + ')' : ''}</span></div>`
+    ? `<div class="stars">${starMarkup(p.rating)}<span>${p.rating.toFixed(1)}${p.reviewCount ? ' (' + p.reviewCount + ')' : ''}</span></div>`
     : '';
   return `<article class="pc" data-card="${esc(p.asin)}" data-type="${esc(p.type)}" data-name="${esc(p.titleAr)}" data-order="${ORDER.get(p.asin) || 0}" style="--sw:${sw}">
     <a class="top" href="${href}">${img}${p.offer ? '<span class="obadge">عرض</span>' : ''}
@@ -1072,7 +1072,7 @@ write('departments.html', page(`جميع الأقسام — ${cfg.brand.nameAr}`
 const codeChip = (asin) => {
   const c = CODE_OF[asin];
   if (!c) return '';
-  return `<div class="pcode" data-code="${c}"><span class="pcode-l">كود المنتج</span> <b class="pcode-n">${c}</b> اكتبه في <a class="pcode-h" href="${u('pages/index.html')}" dir="ltr">${ORIGIN.replace(/^https?:\/\//, '')}/pages</a></div>`;
+  return `<div class="pcode" data-code="${c}"><span class="pcode-l">كود المنتج</span> <b class="pcode-n">${c}</b> اكتبه في <a class="pcode-h" href="${u('')}" dir="ltr">${ORIGIN.replace(/^https?:\/\//, '')}</a></div>`;
 };
 
 // sticky buy bar for phones: rendered at body level so no ancestor can capture it
@@ -1101,7 +1101,7 @@ for (const p of products) {
   // was read, in plain ISO form so it reads the same in both languages.
   const ratedOn = (RATINGS[p.asin] || {}).readAt || '';
   const stars = (typeof p.rating === 'number' && p.rating > 0)
-    ? `<div class="stars"><span class="st">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5 - Math.round(p.rating))}</span><span>${p.rating.toFixed(1)}${p.reviewCount ? ' (' + p.reviewCount + ')' : ''}</span>${ratedOn ? `<span class="rdate">آخر قراءة ${esc(String(ratedOn).slice(0, 10))}</span>` : ''}</div>` : '';
+    ? `<div class="stars">${starMarkup(p.rating)}<span>${p.rating.toFixed(1)}${p.reviewCount ? ' (' + p.reviewCount + ')' : ''}</span>${ratedOn ? `<span class="rdate">آخر قراءة ${esc(String(ratedOn).slice(0, 10))}</span>` : ''}</div>` : '';
   write('p/' + p.asin + '.html', page(shortTitle(p), productDesc(p), site + '/p/' + p.asin + '.html', p.dept,
     `<div class="page"><div class="wrap">
       <div class="crumbs"><a href="${u('')}">الرئيسية</a> / <a class="flink" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a> / ${esc(t ? t.title : '')}</div>
@@ -1646,7 +1646,7 @@ for (const p of products) { if (!catOf(p.dept)) throw new Error('unknown dept ' 
     }
     // the code chip reads in English on the English copy: same number, latin digits
     en = en.replace(/<div class="pcode" data-code="(\d+)">[\s\S]*?<\/div>/, (m, n) =>
-      '<div class="pcode" data-code="' + n + '"><span class="pcode-l">Product code</span> <b class="pcode-n">' + n + '</b> <a class="pcode-h" href="' + ENP + 'pages/index.html" dir="ltr">Type it at ' + ORIGIN.replace(/^https?:\/\//, '') + '/pages</a></div>');
+      '<div class="pcode" data-code="' + n + '"><span class="pcode-l">Product code</span> <b class="pcode-n">' + n + '</b> <a class="pcode-h" href="' + ENP + '" dir="ltr">Type it at ' + ORIGIN.replace(/^https?:\/\//, '') + '</a></div>');
     fs.mkdirSync(path.dirname(path.join(ROOT, 'dist/en', file)), { recursive: true });
     fs.writeFileSync(path.join(ROOT, 'dist/en', file), en);
     out.push('en/' + file);
@@ -1848,6 +1848,13 @@ function shortTitleEn(name, brandEn) {
 // The description is written from the row's own facts - its name, its type and its department -
 // so every product has its own, 70 to 160 characters, and none of them is a stock line. It
 // never states a price and never claims availability.
+// The stars are computed from the rating, and the empty ones are drawn in a muted colour:
+// a gold ★ and a gold ☆ side by side read as five stars, which is a claim the product has
+// not made (owner report, 30 Dec 2026).
+const starMarkup = (rating) => {
+  const full = Math.max(0, Math.min(5, Math.round(rating)));
+  return `<span class="st">${'★'.repeat(full)}</span>` + (full < 5 ? `<span class="st off">${'☆'.repeat(5 - full)}</span>` : '');
+};
 function productDesc(p) {
   const t = typeOf(p.dept, p.type);
   const c = catOf(p.dept);
