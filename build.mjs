@@ -147,6 +147,31 @@ const FOUNDER = (() => { try { return read('data/founder-products.json'); } catc
   const uncoded = [...products.map((p) => p.asin), ...FOUNDER.map((f) => f.asin)].filter((a) => CODE_OF[a] == null);
   if (uncoded.length) throw new Error(uncoded.length + ' product(s) on the site have no code in data/codes.json (e.g. ' + uncoded.slice(0, 6).join(', ') + '); run: python3 tools/codes_sync.py --assign');
 }
+// Owner rule (30 Dec 2026): a product that reaches the sheet with everything a page needs - a
+// usable price, a rating, and a photo on disk - but has no page is a caption scheduled against
+// a 404. The build stops and names them instead of letting the gap ship silently. A row still
+// missing its price, rating or photo is not this gate's business: it cannot become a page yet.
+{
+  const catAsins = new Set([...products.map((p) => p.asin), ...FOUNDER.map((f) => f.asin), ...allRows.map((r) => r.asin)]);
+  const sheetRows = (() => { try { return read('data/prices-sheet.json').rows || {}; } catch (e) { return {}; } })();
+  const ratingsAll = (() => { try { const r = read('data/ratings.json'); return r.rows || r; } catch (e) { return {}; } })();
+  const hasPhoto = (asin) => ['assets/scenes/' + asin + '_11.jpg', 'assets/products/' + asin + '.jpg'].some((p) => fs.existsSync(path.join(ROOT, p)));
+  const orphanRows = Object.keys(sheetRows).filter((asin) => {
+    if (catAsins.has(asin)) return false;
+    const price = (sheetRows[asin] || {}).price;
+    const rating = (ratingsAll[asin] || {}).rating;
+    return typeof price === 'number' && price > 0 && price < 1000 && typeof rating === 'number' && rating > 0 && hasPhoto(asin);
+  });
+  // A row the sheet has already given a code to is a catalogue row: it must have a page, and a
+  // missing page stops the build. A row that only has a price reading so far is printed as a
+  // warning, because it cannot become a page until its name and category reach the catalogue.
+  const codedRows = (() => { try { return Object.keys(read('data/sheet-codes.json').codes || {}); } catch (e) { return []; } })();
+  const codedSet = new Set(codedRows);
+  const blocking = orphanRows.filter((a) => codedSet.has(a));
+  const waiting = orphanRows.filter((a) => !codedSet.has(a));
+  if (waiting.length) console.log('sheet rows with price, rating and photo but no page yet: ' + waiting.join(', '));
+  if (blocking.length) throw new Error(blocking.length + ' sheet row(s) have a code, a price, a rating and a photo but no page: ' + blocking.slice(0, 10).join(', ') + ' - add them to data/products.csv so the page is built in the same cycle');
+}
 // A scene only counts as ready when its three files are on disk and the row records the
 // photo it was built from. Anything short of that falls back to the product photo and is
 // named on the build log, so a half-wired batch can never reach a page.
