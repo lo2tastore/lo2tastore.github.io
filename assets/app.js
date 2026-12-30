@@ -94,6 +94,33 @@
     var q = norm(new URLSearchParams(location.search).get('q'));
     var EN = location.pathname.indexOf('/en/') === 0 || document.documentElement.lang === 'en';
     var raw = (new URLSearchParams(location.search).get('q') || '').trim().toUpperCase();
+    // A code is the number a post says out loud ("اطلب بكود ٥٩"). Typed into the search box it
+    // has to land on the product - an empty results page loses the visitor the post sent.
+    var typed = (new URLSearchParams(location.search).get('q') || '').trim()
+      .replace(/[\u0660-\u0669]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x0660 + 48); })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x06F0 + 48); })
+      .replace(/^0+(?=\d)/, '');
+    if (/^\d{1,4}$/.test(typed)) {
+      var qtc = document.querySelector('[data-qtext]');
+      if (qtc) qtc.textContent = EN ? 'Looking up code ' + typed : 'بندوّر على كود ' + typed;
+      fetch(BASE + 'data/codes.json').then(function (r) { return r.json(); }).then(function (m) {
+        var asin = (m.byCode || {})[typed];
+        if (asin) { location.replace((EN ? '/en/p/' : '/p/') + asin + '.html'); return; }
+        var bx = document.querySelector('[data-results]');
+        var nr = document.querySelector('[data-noresults]');
+        if (bx) bx.innerHTML = '';
+        if (nr) {
+          nr.hidden = false;
+          var b = nr.querySelector('b');
+          if (b) b.textContent = EN ? 'This code does not exist' : 'الكود ده مش موجود';
+          var p2 = nr.querySelector('p');
+          if (p2) p2.innerHTML = (EN ? 'Check the number, or ' : 'اتأكد من الرقم، أو ') +
+            '<a href="' + (EN ? '/en/products.html' : '/products.html') + '">' +
+            (EN ? 'browse every product' : 'شوف كل المنتجات') + '</a>';
+        }
+      });
+      return;
+    }
     if (/^[A-Z0-9]{10}$/.test(raw) && /[0-9]/.test(raw) && /[A-Z]/.test(raw)) {
       location.replace((EN ? '/en/p/' : '/p/') + raw + '.html');
       return;
