@@ -120,3 +120,7 @@ B0CN2N33SX
 B0FHP6TDRS
 B0CJW8LQZC
 B0HRSCNMF7
+
+# B09C5RG6KV — pulled 2026-12-30: Amazon has no buy box or seller for it (reported by main
+# from the production availability scan). The page stays, marked and unlisted, until it returns.
+B09C5RG6KV

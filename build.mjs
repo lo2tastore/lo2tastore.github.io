@@ -93,6 +93,14 @@ const products = allRows
     }
     return !p.hold && !OOS.has(p.asin) && !PRICE_OUT.has(p.asin);
   });
+// Owner instruction, 30 Dec 2026: a product Amazon has no buy box for leaves every shelf -
+// the catalogue, the department pages, the search index, the picks and the sitemap - but keeps
+// its page, plainly marked, until the ASIN comes back. Nothing is deleted, so an old link still
+// lands somewhere that explains itself.
+const oosProducts = allRows
+  .map((p) => (RATINGS[p.asin] ? { ...p, rating: RATINGS[p.asin].rating, reviewCount: RATINGS[p.asin].reviewCount } : p))
+  .filter((p) => !p.hold && OOS.has(p.asin) && !PRICE_OUT.has(p.asin) && !BELOW_FLOOR.has(p.asin));
+if (oosProducts.length) console.log('out of stock: ' + oosProducts.length + ' page(s) kept, marked and unlisted');
 if (BELOW_FLOOR.size) {
   console.log('rating floor: ' + BELOW_FLOOR.size + ' product(s) below the floor blocked (' + [...BELOW_FLOOR.keys()].join(', ') + ')');
   fs.writeFileSync(path.join(ROOT, 'data/rating-blocked.json'),
@@ -1079,7 +1087,7 @@ const codeChip = (asin) => {
 const buyBar = (p) => `<div class="buybar"><a class="buybar-a" href="${esc(amazon(p.asin))}" target="_blank" rel="nofollow sponsored noopener" data-asin="${esc(p.asin)}">شوف السعر الحالي على أمازون ${I.arrow}</a></div>`;
 
 // ---- product ------------------------------------------------------------
-for (const p of products) {
+const renderProductPage = (p, oos) => {
   const c = catOf(p.dept), t = typeOf(p.dept, p.type);
   const relPool = (pred) => products.filter((x) => x.asin !== p.asin && imgOf(x) && !BLOCKED.has(x.asin) && pred(x));
   const related = [
@@ -1102,7 +1110,7 @@ for (const p of products) {
   const ratedOn = (RATINGS[p.asin] || {}).readAt || '';
   const stars = (typeof p.rating === 'number' && p.rating > 0)
     ? `<div class="stars">${starMarkup(p.rating)}<span>${p.rating.toFixed(1)}${p.reviewCount ? ' (' + p.reviewCount + ')' : ''}</span>${ratedOn ? `<span class="rdate">آخر قراءة ${esc(String(ratedOn).slice(0, 10))}</span>` : ''}</div>` : '';
-  write('p/' + p.asin + '.html', page(shortTitle(p), productDesc(p), site + '/p/' + p.asin + '.html', p.dept,
+  let html = page(shortTitle(p), oos ? ('مش متاح حاليًا على أمازون. ' + productDesc(p)) : productDesc(p), site + '/p/' + p.asin + '.html', p.dept,
     `<div class="page"><div class="wrap">
       <div class="crumbs"><a href="${u('')}">الرئيسية</a> / <a class="flink" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a> / ${esc(t ? t.title : '')}</div>
       <div class="pdp">
@@ -1113,22 +1121,31 @@ for (const p of products) {
           ${codeChip(p.asin)}
           ${stars}
           <p class="body" style="margin-top:10px">${esc(p.copyAr)}</p>
-          ${priceBlock(p)}
-          <a class="cta" href="${esc(amazon(p.asin))}" target="_blank" rel="nofollow sponsored noopener" data-asin="${esc(p.asin)}" data-title="${esc(p.titleAr)}">شوف السعر الحالي على أمازون ${I.arrow}</a>
-          <div class="pdpbar"><span>الدفع على أمازون</span><span>الشحن من أمازون</span><span>الإرجاع حسب سياستهم</span></div>
+          ${oos ? '' : priceBlock(p)}
+          ${oos
+            ? `<div class="oosbox"><b>مش متاح حاليًا على أمازون</b><span>أمازون مش بيعرض المنتج ده للبيع دلوقتي، فشلناه من الأقسام والبحث والمختارات لحد ما يرجع. صفحته باقية هنا عشان أي لينك قديم يوصل لحاجة مفهومة.</span></div>`
+            : `<a class="cta" href="${esc(amazon(p.asin))}" target="_blank" rel="nofollow sponsored noopener" data-asin="${esc(p.asin)}" data-title="${esc(p.titleAr)}">شوف السعر الحالي على أمازون ${I.arrow}</a>
+          <div class="pdpbar"><span>الدفع على أمازون</span><span>الشحن من أمازون</span><span>الإرجاع حسب سياستهم</span></div>`}
           <div class="share" data-share><button class="sbtn" type="button" data-sharebtn data-share-url="${esc(site + '/p/' + p.asin + '.html')}" data-share-title="${esc(p.titleAr)}">شارك المنتج</button><button class="sbtn ghost" type="button" data-copybtn data-share-url="${esc(site + '/p/' + p.asin + '.html')}">انسخ الرابط</button></div>
-          <p class="hint">المقاسات والألوان والتوافر على صفحة أمازون. نحن لسنا البائع.</p>
-          <div class="prebuy"><h3>قبل الشراء</h3><ul>
+          <p class="hint">${oos ? 'المنتج مش معروض للبيع على أمازون دلوقتي. نحن لسنا البائع.' : 'المقاسات والألوان والتوافر على صفحة أمازون. نحن لسنا البائع.'}</p>
+          ${oos ? '' : `<div class="prebuy"><h3>قبل الشراء</h3><ul>
             <li>السعر اللي بتدفعه هو سعر أمازون وقت الشراء، وإحنا بناخد عمولة من أمازون مش منك.</li>
             <li>الدفع والشحن والاسترجاع كلهم على أمازون ووفق شروطها.</li>
-            <li>لو الرابط فتح صفحة تانية، غالبًا المقاس ده خلص؛ جرّب مقاس أو لون تاني.</li></ul></div>
+            <li>لو الرابط فتح صفحة تانية، غالبًا المقاس ده خلص؛ جرّب مقاس أو لون تاني.</li></ul></div>`}
           <p class="en">${esc(p.titleEn)}</p>
           <p class="note">${esc(DISC_AR)} ${esc(cfg.priceStatementAr)}</p>
         </div>
       </div>
       ${related.length ? `<section style="margin-top:26px"><div class="shead"><h2 style="font-size:16px">من نفس القسم</h2><a class="va" href="${u('c/' + c.slug + '.html')}">القسم كله</a></div><div class="grid">${related.map((x) => card(x)).join('')}</div></section>` : ''}
-    </div></div>${productLd(p)}${buyBar(p)}`, imgOf(p) ? BASE + 'assets/share/' + p.asin + '.jpg' : ''));
-}
+    </div></div>${productLd(p)}${oos ? '' : buyBar(p)}`, imgOf(p) ? BASE + 'assets/share/' + p.asin + '.jpg' : '');
+  // An unlisted page is kept for old links and people, not for search results: noindex while
+  // the ASIN is out of stock, and it lifts by itself when the ASIN leaves out-of-stock.txt.
+  if (oos) html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
+  write('p/' + p.asin + '.html', html);
+};
+
+for (const p of products) renderProductPage(p, false);
+for (const p of oosProducts) renderProductPage(p, true);
 
 // ---- edits / articles / policy / search / saved -------------------------
 write('edits.html', page(`تعديلات — ${cfg.brand.nameAr}`, 'لوكات جاهزة من قطع أمازون.', site + '/edits.html', 'edits',
