@@ -98,7 +98,8 @@ for e in (founder if PACK_OK else []):
     got = HEAD.sub('<HEADER/>', got)
     got = strip_injected_ld(got)
     got = drop_cards(got)
-    if drop_cards(strip_injected_ld(raw)) != drop_cards(read(src_p)): bad.append((a, 'dist differs from source page')); continue
+    _OOSB = re.compile(r'<div class="wrap"><div class="oosbox" data-oos="[^"]*">.*?</div></div>', re.S)
+    if drop_cards(_OOSB.sub('', strip_injected_ld(raw))) != drop_cards(read(src_p)): bad.append((a, 'dist differs from source page')); continue
     # the card row: eight cards, none of them pointing at a product that has left the catalogue,
     # and every one of them landing on a page that exists
     page_cards = CARD_RE.findall(raw)
@@ -188,9 +189,16 @@ _live = [r for r in _rows if not r.get('hold') and r['asin'] not in _out and r['
 # The founder count comes from the file, not a fixed 46: a founder page whose product is not on
 # Amazon any more is redirected to a real catalogue product and leaves this list (27 Dec 2026).
 try:
-    _fnd_n = len(json.load(open(os.path.join(ROOT, 'data/founder-products.json'), encoding='utf-8')))
+    _fnd_all = json.load(open(os.path.join(ROOT, 'data/founder-products.json'), encoding='utf-8'))
 except (OSError, ValueError):
-    _fnd_n = 0
+    _fnd_all = []
+# A founder entry marked out-of-stock keeps its page but leaves catalog.json, so the count
+# follows data/founder-status.json (owner decision, 30 Dec 2026).
+try:
+    _fst = json.load(open(os.path.join(ROOT, 'data/founder-status.json'), encoding='utf-8'))
+except (OSError, ValueError):
+    _fst = {}
+_fnd_n = len([e for e in _fnd_all if (_fst.get(e.get('asin'), {}) or {}).get('state') != 'out-of-stock'])
 EXPECT = len(_live) + _fnd_n
 if len(cat) != EXPECT: fails.append('catalog.json has %d entries, expected %d' % (len(cat), EXPECT))
 if len(fnd) != _fnd_n: fails.append('catalog.json has %d founder entries, expected %d' % (len(fnd), _fnd_n))
