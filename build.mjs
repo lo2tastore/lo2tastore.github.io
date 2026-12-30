@@ -1851,10 +1851,10 @@ function shortTitleEn(name, brandEn) {
 // The stars are computed from the rating, and the empty ones are drawn in a muted colour:
 // a gold ★ and a gold ☆ side by side read as five stars, which is a claim the product has
 // not made (owner report, 30 Dec 2026).
-const starMarkup = (rating) => {
+function starMarkup(rating) {
   const full = Math.max(0, Math.min(5, Math.round(rating)));
   return `<span class="st">${'★'.repeat(full)}</span>` + (full < 5 ? `<span class="st off">${'☆'.repeat(5 - full)}</span>` : '');
-};
+}
 function productDesc(p) {
   const t = typeOf(p.dept, p.type);
   const c = catOf(p.dept);
