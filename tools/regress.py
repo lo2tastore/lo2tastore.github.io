@@ -115,7 +115,9 @@ for e in (founder if PACK_OK else []):
         continue
     want_crumb, dept, typ = expected_crumb(read(pack_p))
     if not want_crumb: bad.append((a, 'unknown dept ' + dept)); continue
-    base = BOT.sub('', drop_cards(read(pack_p)))
+    # the out-of-stock banner build.mjs injects into a founder page is an allowed edit too
+    OOSB = re.compile(r'<div class="wrap"><div class="oosbox" data-oos="[^"]*">.*?</div></div>', re.S)
+    base = OOSB.sub('', BOT.sub('', drop_cards(read(pack_p))))
     base = re.sub(r'<a class="wa" href="https://wa\.me/201038744723"[^>]*>.*?</a>', '', base, flags=re.S)
     base = base.replace('<link rel="preconnect" href="https://m.media-amazon.com">', '')
     base = base.replace('<link rel="preconnect" href="https://m.media-amazon.com" crossorigin>', '')

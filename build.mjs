@@ -147,6 +147,11 @@ const localCard = (p) => {
 // came in as a verified pack and are copied through byte for byte; these catalogue
 // entries only drive the cards that link to them and the sitemap entries.
 const FOUNDER = (() => { try { return read('data/founder-products.json'); } catch (e) { return []; } })();
+// Owner decisions on individual founder entries, 30 Dec 2026 (data/founder-status.json):
+// "soon" keeps the page and the code but hides the buy button; "out-of-stock" keeps the page
+// with a notice and drops the card from every listing. Both are reversible by editing the file.
+const FOUNDER_STATUS = (() => { try { return read('data/founder-status.json'); } catch (e) { return {}; } })();
+const fState = (id) => ((FOUNDER_STATUS[id] || {}).state || '');
 // A product on the site with no code is a product a post cannot name, and a caption that
 // says «كود ٤٧» for a page that shows nothing is the drift this gate exists to stop. The
 // registry is the only place a number is handed out, so a new row without one stops the
@@ -668,12 +673,17 @@ function card(p, opts = {}) {
 // pack recorded: the 40 search-destination pages say "similar products", the 6 exact
 // pages say "see the price".
 function founderCard(e) {
-  const isSearch = /\/s\?k=/.test(e.amz);
+  const st = fState(e.asin);
+  if (st === 'out-of-stock') return '';
+  const isSearch = /\/s\?k=/.test(e.amz || '');
   const label = isSearch ? 'شوف منتجات مشابهة على أمازون' : 'شوف السعر الحالي على أمازون';
+  const cta = st === 'soon'
+    ? '<span class="soon">قريبًا</span>'
+    : `<a class="amz${isSearch ? ' amz--long' : ''}" href="${esc(e.amz)}" target="_blank" rel="nofollow sponsored noopener" data-amz>${label} ${I.arrow}</a>`;
   return `<article class="pc" data-card="${esc(e.asin)}" data-type="picks">
     <a class="top" href="${esc(e.url)}"><img class="pimg scene" src="${esc(u(e.img + '?v=7'))}" alt="${esc(e.t)}" width="600" height="600" loading="lazy" decoding="async"></a>
     <a href="${esc(e.url)}"><h3 class="nm">${esc(e.t)}</h3></a>
-    <div class="cfoot"><a class="amz${isSearch ? ' amz--long' : ''}" href="${esc(e.amz)}" target="_blank" rel="nofollow sponsored noopener" data-amz>${label} ${I.arrow}</a></div>
+    <div class="cfoot">${cta}</div>
   </article>`;
 }
 
@@ -1474,7 +1484,10 @@ const catalog = products.map((p) => ({ asin: p.asin, t: p.titleAr, te: p.titleEn
 fs.mkdirSync(path.join(ROOT, 'dist/data'), { recursive: true });
 // the 46 recovered founder products are real catalogue entries too, not only pages:
 // they go into the same JSON so anything reading it sees the full 149
-const founderCatalog = FOUNDER.map((e) => ({ asin: e.asin, t: e.t, img: e.img, dept: e.dept || 'founder', type: e.type || 'picks', tags: e.tags || e.t, url: e.url, amz: e.amz, rating: null, reviews: 0 }));
+const founderCatalog = FOUNDER.filter((e) => fState(e.asin) !== 'out-of-stock').map((e) => {
+  const soon = fState(e.asin) === 'soon';
+  return { asin: e.asin, t: e.t, img: e.img, dept: e.dept || 'founder', type: e.type || 'picks', tags: e.tags || e.t, url: e.url, amz: soon ? null : e.amz, ...(soon ? { soon: true } : {}), rating: null, reviews: 0 };
+});
 fs.writeFileSync(path.join(ROOT, 'dist/data/catalog.json'), JSON.stringify(catalog.concat(founderCatalog)));
 // the code map, published next to the catalogue: code -> ASIN, so a post, a caption or
 // another tool can resolve «كود ٤٧» without scraping the links page.
@@ -1777,6 +1790,11 @@ function pageScope(html) {
     // as the catalogue drops that product. The rest of the page is untouched, and the card
     // comes back by itself the moment the ASIN leaves data/out-of-stock.txt again.
     let body = fs.readFileSync(src, 'utf8');
+    // An out-of-stock founder entry keeps its page and says why, exactly like a catalogue page.
+    if (fState(e.asin) === 'out-of-stock') {
+      const banner = `<div class="wrap"><div class="oosbox" data-oos="${esc(e.asin)}"><b>مش متاح حاليًا على أمازون</b><span>أمازون مش بيعرض المنتج ده للبيع دلوقتي، فشلناه من الأقسام والبحث لحد ما يرجع. صفحته باقية هنا عشان أي لينك قديم يوصل لحاجة مفهومة.</span></div></div>`;
+      body = body.replace(/(<body[^>]*>)/, '$1' + banner);
+    }
     let dropped = 0;
     body = body.replace(CARD, (m, asin) => {
       if (!gone.has(asin)) return m;

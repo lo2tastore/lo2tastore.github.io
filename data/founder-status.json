@@ -1,0 +1,11 @@
+{
+ "note": "Owner decisions from the production live read, 30 Dec 2026. soon: keep the page and the code, hide the buy button until the listing is usable. out-of-stock: keep the page with a notice, drop the card from every listing. The founder ids (f04, f07 ...) are not ASINs; each entry's own amazon link carries the real ASIN.",
+ "f27": {
+  "state": "soon",
+  "why": "the listing reads 1050 EGP, over the 1000 EGP ceiling the site works to"
+ },
+ "f33": {
+  "state": "out-of-stock",
+  "why": "Amazon has no buy box for B0DWXT6C2L in the 30 Dec production read"
+ }
+}
