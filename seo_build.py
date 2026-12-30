@@ -23,7 +23,10 @@ import subprocess
 
 SITE = "https://lo2tastore.github.io"
 _HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = _HERE if os.path.exists(os.path.join(_HERE, "index.html")) else os.path.dirname(_HERE)
+# The script sits at the repo root. It used to fall back to the parent directory when
+# index.html was missing, which pointed one level above the checkout once the generated
+# pages stopped being committed (30 Dec 2026).
+ROOT = _HERE
 CAIRO = datetime.timezone(datetime.timedelta(hours=2))
 NOW = datetime.datetime.now(CAIRO)
 
@@ -580,9 +583,13 @@ def main():
              "pages": 0, "dup_names": duplicate_names()}
     stats["title_dups"] = duplicate_titles(stats["dup_names"])
 
-    for fn in sorted(os.listdir(os.path.join(ROOT, "p"))):
-        if not fn.endswith(".html"):
-            continue
+    pdir = os.path.join(ROOT, "p")
+    pages = sorted(f for f in os.listdir(pdir) if f.endswith(".html")) if os.path.isdir(pdir) else []
+    if not pages:
+        print("seo build: no committed pages in p/ - the pages are built by build.mjs and "
+              "published to gh-pages, so there is nothing to rewrite here")
+        return 0
+    for fn in pages:
         rel = "p/" + fn
         twin = SITE + "/en/p/" + fn if os.path.exists(os.path.join(ROOT, "en", "p", fn)) else None
         new = process_product(os.path.join(ROOT, rel), fn[:-5], "ar", prices, twin, stats, rel)
