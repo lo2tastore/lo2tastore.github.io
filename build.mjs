@@ -1852,7 +1852,9 @@ function shortTitleEn(name, brandEn) {
 // a gold ★ and a gold ☆ side by side read as five stars, which is a claim the product has
 // not made (owner report, 30 Dec 2026).
 function starMarkup(rating) {
-  const full = Math.max(0, Math.min(5, Math.round(rating)));
+  // floor, never round: 4.5 filled five stars would claim a 5 the product does not have;
+  // the exact number sits next to the stars anyway.
+  const full = Math.max(0, Math.min(5, Math.floor(rating)));
   return `<span class="st">${'★'.repeat(full)}</span>` + (full < 5 ? `<span class="st off">${'☆'.repeat(5 - full)}</span>` : '');
 }
 function productDesc(p) {
