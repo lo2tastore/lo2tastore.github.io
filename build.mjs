@@ -1566,6 +1566,30 @@ try {
   console.log('thumbs: ' + ((t2.stdout || '').trim().split('\n').pop() || t2.stderr || 'no output'));
 } catch (e) { console.log('sharecards skipped: ' + e.message); }
 
+// ---- forbidden phone number gate ------------------------------------------
+// Owner instruction (18 Dec 2026, re-confirmed 30 Dec): 01038744723 must never appear on the
+// site. This gate stops a publish that carries it, in either digit form or inside a wa.me/tel
+// link, so a stale footer restored from an old pack cannot put it back on the live site.
+{
+  const FORBIDDEN = [/01038744723/, /\u0660\u0661\u0660\u0663\u0668\u0667\u0664\u0664\u0667\u0662\u0663/, /201038744723/];
+  const hits = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!/\.(html|json|xml|txt|css|js)$/i.test(e.name)) continue;
+      const body = fs.readFileSync(p, 'utf8');
+      if (FORBIDDEN.some((r) => r.test(body))) hits.push(path.relative(path.join(ROOT, 'dist'), p));
+    }
+  };
+  walk(path.join(ROOT, 'dist'));
+  if (hits.length) {
+    console.error('BLOCKING: the removed phone number 01038744723 appears in ' + hits.length + ' built file(s): ' + hits.slice(0, 8).join(', '));
+    process.exit(1);
+  }
+  console.log('phone gate: PASS - the removed number 01038744723 appears in no built file');
+}
+
 // ---- guards --------------------------------------------------------------
 let bad = [];
 for (const f of out) {
