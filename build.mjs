@@ -1309,7 +1309,8 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
     [STORE_URL, 'store', 'متجرنا على أمازون', 'صفحتنا على أمازون', 'amzstore', ' target="_blank" rel="nofollow sponsored noopener"'],
     ['https://t.me/Lo2ta_Store26', 'telegram', 'Telegram', '@Lo2ta_Store26', '', ' target="_blank" rel="noopener me"'],
     ['https://www.tiktok.com/@lo2tastore_eg', 'tiktok', 'TikTok', '@lo2tastore_eg', '', ' target="_blank" rel="noopener me"'],
-    ['https://www.instagram.com/lo2tastore26/', 'instagram', 'Instagram', '@lo2tastore26', '', ' target="_blank" rel="noopener me"'],
+    // Instagram stays out until there is a live account: a link to a disabled profile costs
+    // more than it earns (owner decision, 30 Dec 2026).
     ['https://www.facebook.com/Lo2taStore26/', 'facebook', 'Facebook', 'صفحة لقطة ستور', '', ' target="_blank" rel="noopener me"'],
     ['https://www.facebook.com/profile.php?id=61587705186262', 'facebook', 'Facebook', 'مؤسس لقطة ستور', '', ' target="_blank" rel="noopener me"'],
     ['https://www.youtube.com/@lo2tastore_eg', 'youtube', 'YouTube', '@lo2tastore_eg', '', ' target="_blank" rel="noopener me"'],
@@ -1337,7 +1338,7 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
   const liveByCode = {}, offsiteByCode = {};
   for (const [a, c] of Object.entries(CODE_OF)) (onSite.has(a) ? liveByCode : offsiteByCode)[c] = a;
   const linksHtml = head(`روابط لقطة ستور - ${cfg.brand.nameEn}`,
-    'كل روابط لقطة ستور في مكان واحد: الموقع، متجرنا على أمازون، فيسبوك، تليجرام، تيك توك، إنستجرام، يوتيوب، واتساب، والإيميل.',
+    'كل روابط لقطة ستور في مكان واحد: الموقع، متجرنا على أمازون، فيسبوك، تليجرام، تيك توك، يوتيوب، واتساب، والإيميل.',
     site + '/links/', 'links') + `
 <main class="lb"><div class="lb-in">
   <div class="lb-top">
