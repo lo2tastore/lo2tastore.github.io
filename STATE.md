@@ -36,3 +36,11 @@ The single source of truth for a product name is **the product page title on the
   counts, cable length, a colour), all corrected. Amazon's own title is not always usable either:
   B09236KC7N's title is literally "GAMES" while the page shows 150 wooden pieces.
 - When the Amazon title and the photo disagree on colour, the photo wins (owner rule, 30 Dec).
+
+## Studio scene images (30 Dec 2026)
+
+Twenty 1600x1600 studio shots live in `assets/scenes/studio_<ASIN>.jpg`, with
+`assets/scenes/studio-index.json` listing ASIN, name, category, file and absolute URL for each.
+They are for posts and reels only: the product card keeps the Amazon photo (or the `<ASIN>_11.jpg`
+scene), and no card, price or page is wired to a studio file. The publishing agent and the
+telegram agent read the index at `https://lo2tastore.github.io/assets/scenes/studio-index.json`.
