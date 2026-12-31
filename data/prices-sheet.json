@@ -1,5 +1,5 @@
 {
- "read_at": "2026-12-28 07:07",
+ "read_at": "2026-12-31 05:56",
  "stale_after_days": 3,
  "rows": {
   "B00I7PK3GQ": {
@@ -9,10 +9,10 @@
    "source": "أكثر من 3000"
   },
   "B0C48DH2DJ": {
-   "price": 395.75,
-   "raw": 395.75,
-   "readAt": "2026-12-23 09:35",
-   "source": "أقل من 700"
+   "price": 320.56,
+   "raw": 320.56,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0CYNBTSWS": {
    "price": 530.0,
@@ -27,22 +27,22 @@
    "source": "700–1500"
   },
   "B0C65FWJD9": {
-   "price": 3818.0,
-   "raw": 3818,
-   "readAt": "2026-12-23 09:35",
-   "source": "أكثر من 3000"
+   "price": 7797.51,
+   "raw": 7797.51,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0DF7YWKL3": {
-   "price": 3029.0,
-   "raw": 3029,
-   "readAt": "2026-12-23 09:35",
-   "source": "700–1500"
+   "price": 5941.67,
+   "raw": 5941.67,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0FT42WXZV": {
-   "price": 2991.0,
-   "raw": 2991,
-   "readAt": "2026-12-23 09:35",
-   "source": "1500–3000"
+   "price": 3999.0,
+   "raw": 3999.0,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0H5KQ6SJ7": {
    "price": 299.0,
@@ -57,10 +57,10 @@
    "source": "أقل من 700"
   },
   "B0HCP787DD": {
-   "price": 361.25,
-   "raw": 361.25,
-   "readAt": "2026-12-23 09:35",
-   "source": "أقل من 700"
+   "price": 425.0,
+   "raw": 425.0,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0BR5F4K6W": {
    "price": 3403.55,
@@ -81,10 +81,10 @@
    "source": "غير متاح"
   },
   "B0FJMGFZ79": {
-   "price": 2605.0,
-   "raw": 2605,
-   "readAt": "2026-12-23 09:35",
-   "source": "700–1500"
+   "price": 3064.37,
+   "raw": 3064.37,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0F53PHHWL": {
    "price": 1215.0,
@@ -93,16 +93,16 @@
    "source": "700–1500"
   },
   "B0F5NBLN21": {
-   "price": 314.99,
-   "raw": 314.99,
-   "readAt": "2026-12-23 09:35",
-   "source": "أقل من 700"
+   "price": 349.99,
+   "raw": 349.99,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0DT5DRMGX": {
-   "price": 339.0,
-   "raw": 339,
-   "readAt": "2026-12-23 09:35",
-   "source": "أقل من 700"
+   "price": 629.0,
+   "raw": 629.0,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B085TLLZRN": {
    "price": 1865.0,
@@ -111,10 +111,10 @@
    "source": "1500–3000"
   },
   "B0BRVRJQJM": {
-   "price": 1222.86,
-   "raw": 1222.86,
-   "readAt": "2026-12-23 09:35",
-   "source": "700–1500"
+   "price": 950.0,
+   "raw": 950.0,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0C6NNH2MY": {
    "price": 7590.0,
@@ -135,10 +135,10 @@
    "source": "700–1500"
   },
   "B0HNH7T7NX": {
-   "price": 629.0,
-   "raw": 629,
-   "readAt": "2026-12-23 09:35",
-   "source": "أقل من 700"
+   "price": 566.1,
+   "raw": 566.1,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0HSRVD7ZM": {
    "price": null,
@@ -171,10 +171,10 @@
    "source": "700–1500"
   },
   "B0BD5H5CJK": {
-   "price": 405.0,
-   "raw": 405,
-   "readAt": "2026-12-23 09:35",
-   "source": "أقل من 700"
+   "price": 450.0,
+   "raw": 450.0,
+   "readAt": "2026-12-31 05:56",
+   "source": "sweep 31 Dec 2026, live page"
   },
   "B0HV84QGTQ": {
    "price": 899.99,
