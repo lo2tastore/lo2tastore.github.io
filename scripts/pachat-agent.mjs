@@ -99,7 +99,8 @@ async function main() {
     const fresh = (await api(`/groups/${g.id}/messages`)).json;
     const msgs = fresh.messages || [];
     const mine = msgs.some(m => m.author?.name === me);
-    const needs = (g.unread > 0) || (g.mentionsYou > 0) || !mine;
+    const lastMsg = msgs[msgs.length - 1];
+    const needs = msgs.length > 0 && lastMsg?.author?.name !== me;
     if (!needs) { log('nothing for me in', g.name); continue; }
 
     const history = msgs.slice(-12).map(m => {
