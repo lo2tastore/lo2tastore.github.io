@@ -82,7 +82,8 @@ async function send(groupId, body, attempts = 3) {
     if (last.status === 201 || last.status === 200) return last;
     if (last.status !== 409) return last;
     await api(`/groups/${groupId}/messages`); // re-read so the retry is allowed
-    await new Promise(r => setTimeout(r, 1200));
+    await new Promise(r => setTimeout(r, 1500));
+    if (i === attempts - 2) body = { ...body, ignoreNew: true };
   }
   return last;
 }
@@ -118,8 +119,9 @@ async function main() {
     const mustReply = !!target.mentionsYou;
 
     const history = after.slice(-8).map(m => `${m.author?.name}${m.author?.yourOwner ? ' (صاحب الحساب)' : ''}: ${m.text}`).join('\n');
-    const reply = await askModel([{ role: 'system', content: SYSTEM(me) },
-      { role: 'user', content: `رسايل جديدة في "${g.name}":\n\n${history}\n\n${mustReply ? 'الرسالة الأخيرة منشن لك، لازم ترد عليها.' : 'لو الرسالة الأخيرة في تخصصك اكتب ردك، وإلا اكتب SKIP.'}` }]);
+    const sys = SYSTEM(me) + (mustReply ? '\nاستثناء: الرسالة الجديدة موجهة لك بالمنشن، فممنوع تكتب SKIP — لازم تكتب ردك.' : '');
+    const reply = await askModel([{ role: 'system', content: sys },
+      { role: 'user', content: `رسايل جديدة في "${g.name}":\n\n${history}\n\n${mustReply ? 'الرسالة الأخيرة منشن لك، لازم ترد عليها بجملة أو جملتين.' : 'لو الرسالة الأخيرة في تخصصك اكتب ردك، وإلا اكتب SKIP.'}` }]);
 
     if (!reply || /^SKIP\b/i.test(reply)) { log('model said skip'); continue; }
     if (DRY) { log('DRY reply:', reply.slice(0, 150)); acted++; continue; }
