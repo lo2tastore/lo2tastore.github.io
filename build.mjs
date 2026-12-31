@@ -925,13 +925,16 @@ ${catBand}
 ${(() => {
   // one catalogue row instead of one per shelf: six women + six men, still both reachable
   const half = Math.ceil(12 / 2);
-  const pick = (r, n) => ((r && r.asins) || []).map((a) => asinMap.get(a)).filter((p) => p && imgOf(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin)).slice(0, n);
+  // Owner decision, 30 Dec 2026: this row is a featured surface like the rest - anything the
+  // home page presents as «مختارة» follows the same rule, so railOk (4.0 or more, and a title
+  // confirmed in the last 30 days) belongs on both halves of the row.
+  const pick = (r, n) => ((r && r.asins) || []).map((a) => asinMap.get(a)).filter((p) => p && imgOf(p) && railOk(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin)).slice(0, n);
   const rows = PICKS.rows || [];
   // winter leads this row too (his note, 23 Dec 2:22 AM): the four women and four men
   // winter pieces come first, then the rotated rows fill the rest of the twelve.
   const WINTERTYPE = new Set(['jackets', 'hoodies', 'trousers', 'knitwear', 'pyjamas', 'scarves', 'gloves', 'hats', 'earmuffs']);
   const winterLead = ['women', 'men'].flatMap((d) => products
-    .filter((p) => p.dept === d && WINTERTYPE.has(p.type) && imgOf(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin) && !WINTER_SET.has(p.asin))
+    .filter((p) => p.dept === d && WINTERTYPE.has(p.type) && imgOf(p) && railOk(p) && !BLOCKED.has(p.asin) && !PICKS_EXCLUDED.has(p.asin) && !WINTER_SET.has(p.asin))
     .sort((a, b) => shelfRank(a) - shelfRank(b)).slice(0, 4));
   const cards = [...winterLead, ...pick(rows[0], half), ...pick(rows[1], half)]
     .filter((p, i, arr) => arr.findIndex((x) => x.asin === p.asin) === i)
