@@ -2177,9 +2177,9 @@ const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html
 // copies them from their pack instead of writing them from the catalogue.
 // A founder page whose product left the shelves is kept for old links but is not a page the
 // shop offers, so it does not belong in the sitemap (owner rule, 31 Dec 2026).
-const offShelfFounder = new RegExp('^(en/)?p/(' + FOUNDER.filter((e) => fState(e.asin) === 'out-of-stock' || fState(e.asin) === 'soon').map((e) => e.asin).join('|') + ')\\.html$');
+const offShelfFounder = new RegExp('^(en/)?p/(' + FOUNDER.filter((e) => fState(e.asin) === 'out-of-stock').map((e) => e.asin).join('|') + ')\\.html$');
 const UTILITY = new Set(['saved.html', 'search.html', 'en/saved.html', 'en/search.html']);
-const founderPages = FOUNDER.filter((e) => fState(e.asin) !== 'out-of-stock' && fState(e.asin) !== 'soon')
+const founderPages = FOUNDER.filter((e) => fState(e.asin) !== 'out-of-stock')
   .map((e) => 'p/' + e.asin + '.html').filter((f) => fs.existsSync(path.join(ROOT, 'dist', f)));
 const allFiles = [...new Set([...out, ...founderPages])];
 // Owner rule, 31 Dec 2026: a page the catalogue does not carry must not be in the sitemap.
