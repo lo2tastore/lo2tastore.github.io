@@ -2176,5 +2176,12 @@
   "note": "photo shows the black printed tote with its matching pouch on white; the listing main image is a text infographic, so the real product shot (81zVon8YA8L) is the one used",
   "titleChecked": "2026-12-31",
   "titleSource": "task agent, eyeball check of the product image 31 Dec 2026"
+ },
+ "B0GYJR36JT": {
+  "checked": "2026-12-31",
+  "verdict": "ok",
+  "note": "photo shows a model in a plain black heavyweight cotton t-shirt on white; matches the black heavyweight tee title",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
  }
 }
