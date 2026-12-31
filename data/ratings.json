@@ -7,17 +7,15 @@
  },
  "B0CSBYVW9V": {
   "rating": 4.4,
-  "reviewCount": null,
-  "note": "review count not shown on the Amazon page, 31 Dec 2026",
+  "reviewCount": 35,
   "readAt": "2026-12-31",
-  "source": "live Amazon page, 31 Dec 2026"
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0GRR282NL": {
   "rating": 5.0,
-  "reviewCount": null,
-  "note": "review count not shown on the Amazon page, 31 Dec 2026",
+  "reviewCount": 1,
   "readAt": "2026-12-31",
-  "source": "live Amazon page, 31 Dec 2026"
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0F8P1Z7FC": {
   "rating": 4.6,
@@ -27,9 +25,9 @@
  },
  "B0C7QD8KJM": {
   "rating": 5.0,
-  "readAt": "2026-12-31",
   "reviewCount": 1,
-  "source": "live Amazon page, 31 Dec 2026"
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0FHG1VLY1": {
   "rating": 4.4,
@@ -206,9 +204,10 @@
  "B007BOKAH6": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B012AIU89C": {
   "rating": 4.6,
@@ -243,9 +242,10 @@
  "B078BMWXN4": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B07CY4K6VT": {
   "noRating": true,
@@ -280,11 +280,10 @@
   "source": "production agent live page, relayed by main 27 Dec 2026"
  },
  "B08ND2N34F": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B091BS8QB8": {
   "rating": 3.5,
@@ -357,11 +356,10 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B09QZTSCBR": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 3.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0B27PVJFY": {
   "rating": 4.0,
@@ -402,9 +400,10 @@
  "B0B9S882CP": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0B9XS12WH": {
   "rating": 4.4,
@@ -449,11 +448,10 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B0BJTLZWKH": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0BKZMN6BX": {
   "rating": 3.6,
@@ -645,9 +643,10 @@
  "B0CQGH2X5B": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0CR5HLZBW": {
   "rating": 4.1,
@@ -769,9 +768,10 @@
  "B0DDQ1RZ55": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0DF99LNFD": {
   "rating": 3.2,
@@ -830,9 +830,10 @@
  "B0DQPZRNJP": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0DRG9NF3P": {
   "rating": 3.2,
@@ -886,11 +887,10 @@
   "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0DWX8B9FD": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0DXD8Z54S": {
   "rating": 3.5,
@@ -901,9 +901,10 @@
  "B0DY6TMLLB": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0DY82N34S": {
   "rating": 1.4,
@@ -930,18 +931,18 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B0F2RZMJXH": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 1.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0F3SH34PT": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0F44C6QFD": {
   "rating": 3.2,
@@ -994,16 +995,18 @@
  "B0F817P9TF": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0F8QW288D": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0F9FT1TP9": {
   "rating": 4.2,
@@ -1078,11 +1081,10 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B0FK7ZGYSK": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 3.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0FKNNY9S9": {
   "rating": 4.1,
@@ -1216,23 +1218,22 @@
  "B0G1MJ2FRK": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0G1Z68DWZ": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0G1Z8QZZT": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0G1ZKLRGB": {
   "rating": 3.8,
@@ -1243,9 +1244,10 @@
  "B0G2H8DLF2": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0G2T21CLX": {
   "rating": 5.0,
@@ -1298,11 +1300,10 @@
   "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0G543542S": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0G5LJPXQL": {
   "rating": 4.1,
@@ -1331,16 +1332,18 @@
  "B0GCXNK56V": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0GCXWB1FC": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0GD6DLNZ1": {
   "rating": 4.5,
@@ -1369,9 +1372,10 @@
  "B0GHKYCMB3": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0GMJH2SMV": {
   "rating": 4.4,
@@ -1407,16 +1411,16 @@
  "B0GQVNRNM7": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0GRZNFG5M": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 3.0,
+  "reviewCount": 2,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0GRZZ9CDS": {
   "rating": 3.0,
@@ -1449,11 +1453,10 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B0GX6W22V7": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 2,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0GX6WNWKM": {
   "rating": 4.0,
@@ -1475,11 +1478,10 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B0GZ4BSGZF": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0GZF1YLV8": {
   "rating": 2.9,
@@ -1523,9 +1525,10 @@
  "B0H4FX9MQT": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0H4GLH5NF": {
   "rating": 1.7,
@@ -1564,9 +1567,10 @@
  "B0H67183B9": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0H6K3WZMN": {
   "rating": 4.2,
@@ -1617,9 +1621,10 @@
  "B0HBN7FCVN": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HBNLP293": {
   "rating": 4.0,
@@ -1726,9 +1731,10 @@
  "B0HKSSB5NX": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HKSVYZQP": {
   "noRating": true,
@@ -1740,9 +1746,10 @@
  "B0HKT4MS3W": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HKT52H16": {
   "noRating": true,
@@ -1776,16 +1783,16 @@
  "B0HKTD94T9": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HKTDQY6C": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 2.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0HKTFXLKL": {
   "noRating": true,
@@ -1798,37 +1805,42 @@
  "B0HKTKVD6W": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HKTMVHMD": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HKTS28KR": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HKTVTP11": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HKTWC4VX": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HKV2DC65": {
   "noRating": true,
@@ -1840,9 +1852,10 @@
  "B0HKV3DPKM": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HL5V4DMW": {
   "noRating": true,
@@ -1882,9 +1895,10 @@
  "B0HLZMMCVC": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HM2RTSMS": {
   "noRating": true,
@@ -1896,9 +1910,10 @@
  "B0HM5CB4Z3": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HMSMD2HW": {
   "rating": 4.6,
@@ -1907,11 +1922,10 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B0HN567TY3": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 5.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0HND1NRPN": {
   "noRating": true,
@@ -1923,9 +1937,10 @@
  "B0HNDCMTVW": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HNDGLMVK": {
   "noRating": true,
@@ -1937,9 +1952,10 @@
  "B0HNGCPQG5": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HNH7T7NX": {
   "rating": 2.8,
@@ -1957,23 +1973,26 @@
  "B0HNPN68DB": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HNPWQL6W": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HNR3HXDH": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HNY4HDH4": {
   "noRating": true,
@@ -1983,11 +2002,10 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B0HPP2X9R7": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 4.0,
+  "reviewCount": 1,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0HPYL388N": {
   "rating": 5.0,
@@ -2032,9 +2050,10 @@
  "B0HQS993FV": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HQY2VBPQ": {
   "noRating": true,
@@ -2052,9 +2071,10 @@
  "B0HTFVR3PH": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HTFYD69W": {
   "rating": 3.7,
@@ -2130,9 +2150,10 @@
  "B0HVD5Q46V": {
   "noRating": true,
   "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": null,
+  "source": "task agent, live amazon.eg page, 31 Dec 2026",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026"
  },
  "B0HVVFTBYL": {
   "noRating": true,
@@ -2278,9 +2299,9 @@
  },
  "B0HM9FXFJ3": {
   "rating": 4.0,
-  "readAt": "2026-12-31",
   "reviewCount": 1,
-  "source": "live Amazon page, 31 Dec 2026"
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B0BVVPHB5C": {
   "rating": 4.3,
@@ -2296,9 +2317,9 @@
  },
  "B0DSFBM53H": {
   "rating": 4.0,
-  "readAt": "2026-12-31",
   "reviewCount": 2,
-  "source": "live Amazon page, 31 Dec 2026"
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B095MCYJYB": {
   "rating": 4.3,
@@ -2314,9 +2335,9 @@
  },
  "B0BL6HJVV9": {
   "rating": 5.0,
-  "readAt": "2026-12-31",
   "reviewCount": 2,
-  "source": "live Amazon page, 31 Dec 2026"
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
  },
  "B07NVT6LCN": {
   "rating": 4.0,
@@ -2351,6 +2372,128 @@
   "rating": 4.6,
   "reviewCount": 601,
   "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B08C9B3C2X": {
+  "rating": 4.6,
+  "reviewCount": 450,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0BDLHRWY3": {
+  "rating": 3.6,
+  "reviewCount": 94,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B08QGGDXDB": {
+  "rating": 3.6,
+  "reviewCount": 57,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0FF2KJ3HP": {
+  "rating": 3.7,
+  "reviewCount": 219,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0GHCDZ7KV": {
+  "rating": 3.5,
+  "reviewCount": 45,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B07TXN8PNF": {
+  "rating": 3.7,
+  "reviewCount": 7752,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B093BD5299": {
+  "rating": 4.6,
+  "reviewCount": 1580,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B08K8Q12R1": {
+  "rating": 4.3,
+  "reviewCount": 616,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0G2MH3CYL": {
+  "rating": 3.8,
+  "reviewCount": 41,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B07CB1T496": {
+  "rating": 3.8,
+  "reviewCount": 433,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0CQJTFJW4": {
+  "rating": 3.7,
+  "reviewCount": 61,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B089M87F3N": {
+  "rating": 4.8,
+  "reviewCount": 392,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0CRZ2D7ZZ": {
+  "rating": 4.6,
+  "reviewCount": 309,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0FL7ZXCNK": {
+  "rating": 4.3,
+  "reviewCount": 359,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0DXG191HB": {
+  "rating": 4.3,
+  "reviewCount": 344,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0BK8MVX46": {
+  "rating": 4.0,
+  "reviewCount": 360,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0FKZNDLWK": {
+  "rating": 3.9,
+  "reviewCount": 1231,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0H7XX6TYW": {
+  "rating": 3.8,
+  "reviewCount": 17,
+  "readAt": "2026-12-31",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0GZVRHQ2X": {
+  "rating": null,
+  "reviewCount": null,
+  "readAt": "2026-12-31",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026",
+  "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0DDTVBG36": {
+  "rating": null,
+  "reviewCount": null,
+  "readAt": "2026-12-31",
+  "note": "no star rating on the Amazon page at all, read 31 Dec 2026",
   "source": "task agent, live amazon.eg page, 31 Dec 2026"
  }
 }
