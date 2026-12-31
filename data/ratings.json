@@ -1398,9 +1398,9 @@
  },
  "B0GPRDXJ89": {
   "rating": 4.4,
-  "readAt": "2026-12-26",
-  "reviewCount": 45,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "reviewCount": 46,
+  "readAt": "2026-12-31",
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0GQTPR4VS": {
   "rating": 3.8,
@@ -2495,5 +2495,11 @@
   "readAt": "2026-12-31",
   "note": "no star rating on the Amazon page at all, read 31 Dec 2026",
   "source": "task agent, live amazon.eg page, 31 Dec 2026"
+ },
+ "B0GF36J866": {
+  "rating": 4.0,
+  "reviewCount": 15,
+  "readAt": "2026-12-31",
+  "source": "live Amazon page, 31 Dec 2026"
  }
 }

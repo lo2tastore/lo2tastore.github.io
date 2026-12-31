@@ -2162,5 +2162,19 @@
   "titleChecked": "2026-12-29",
   "titleSource": "live read recorded 2026-12-29",
   "verdict": "ok"
+ },
+ "B0GPRDXJ89": {
+  "checked": "2026-12-31",
+  "verdict": "ok",
+  "note": "photo shows a black wrap skirt over white leggings on a white background; matches the black sport hip-cover skirt title",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
+ },
+ "B0GF36J866": {
+  "checked": "2026-12-31",
+  "verdict": "ok",
+  "note": "photo shows the black printed tote with its matching pouch on white; the listing main image is a text infographic, so the real product shot (81zVon8YA8L) is the one used",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the product image 31 Dec 2026"
  }
 }
