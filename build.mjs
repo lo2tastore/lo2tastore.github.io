@@ -1555,7 +1555,7 @@ fs.writeFileSync(path.join(ROOT, 'dist/data/catalog.json'), JSON.stringify(catal
 // another tool can resolve «كود ٤٧» without scraping the links page.
 // Only a code that has a /go/ page is published: a code the shop cannot honour is a 404 for a
 // customer, and a number in this file is an invitation to hand it out (owner rule, 31 Dec 2026).
-const HOPPED = new Set([...products.map((p) => p.asin), ...FOUNDER.map((e) => e.asin)]);
+const HOPPED = new Set(products.map((p) => p.asin));
 const PUB_CODES = Object.fromEntries(Object.entries(CODE_OF).filter(([a]) => HOPPED.has(a)));
 fs.writeFileSync(path.join(ROOT, 'dist/data/codes.json'), JSON.stringify({ updated: CODES.updated || '', next: CODES.next || null, byCode: Object.fromEntries(Object.entries(PUB_CODES).map(([a, c]) => [c, a])), byAsin: PUB_CODES }));
 
