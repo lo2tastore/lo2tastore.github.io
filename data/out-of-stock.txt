@@ -5,6 +5,11 @@
 # It comes back by itself when the daily availability probe sees a buy box again.
 # --- 2026-12-23 14:31 — synced from sheet column W «التوافر» (read 09:35 today). ---
 # Added: 24 ASINs whose cell says غير متاح and were not in this file.
+# B09C5RG6KV — pulled 2026-12-30: Amazon has no buy box or seller for it (reported by main
+# from the production availability scan). The page stays, marked and unlisted, until it returns.
+# Production availability scan, 30 Dec 2026 (255 ASINs read): 19 with no buy box.
+# They leave the catalogue, the departments, the search and the picks; their pages stay,
+# marked and noindex, and come back by themselves when the ASIN leaves this file.
 B005J8HTWU
 B00WM0OTWQ
 B01AR3VBC0
@@ -120,14 +125,7 @@ B0CN2N33SX
 B0FHP6TDRS
 B0CJW8LQZC
 B0HRSCNMF7
-
-# B09C5RG6KV — pulled 2026-12-30: Amazon has no buy box or seller for it (reported by main
-# from the production availability scan). The page stays, marked and unlisted, until it returns.
 B09C5RG6KV
-
-# Production availability scan, 30 Dec 2026 (255 ASINs read): 19 with no buy box.
-# They leave the catalogue, the departments, the search and the picks; their pages stay,
-# marked and noindex, and come back by themselves when the ASIN leaves this file.
 B0BCR189Q9
 B0B3S5CSLC
 B0CJ5GBZPC

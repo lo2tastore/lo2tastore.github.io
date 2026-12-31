@@ -1,8 +1,80 @@
 {
+ "B0007VGT9S": {
+  "note": "two readings on 30 Dec disagree: the production availability scan found no buy box on the live page, while sheet column W says متاح at 2026-12-30 12:30. Held out rather than flipped on either reading; it comes back when a reading later than 31 Dec says متاح.",
+  "readAt": "2026-12-31",
+  "source": "conflict hold (agent, 31 Dec)",
+  "state": "غير متاح"
+ },
  "B07CHPWFXK": {
   "note": "production agent read the live page 10:26-10:27: «غير متوفر حالياً», no cart button and no price; control products B0GVBVCFXH and B0B853W4GM read in the same minute showed cart + price. Conflicts with the 10:24 reading that said available - held out until verified.",
   "readAt": "2026-12-25 10:27",
   "source": "main",
+  "state": "غير متاح"
+ },
+ "B07WSCSMR1": {
+  "note": "two readings on 30 Dec disagree: the production availability scan found no buy box on the live page, while sheet column W says متاح at 2026-12-30 09:40. Held out rather than flipped on either reading; it comes back when a reading later than 31 Dec says متاح.",
+  "readAt": "2026-12-31",
+  "source": "conflict hold (agent, 31 Dec)",
+  "state": "غير متاح"
+ },
+ "B0976FWQDX": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B09C5RG6KV": {
+  "note": "two readings on 30 Dec disagree: the production availability scan found no buy box on the live page, while sheet column W says متاح at 2026-12-30 13:00. Held out rather than flipped on either reading; it comes back when a reading later than 31 Dec says متاح.",
+  "readAt": "2026-12-31",
+  "source": "conflict hold (agent, 31 Dec)",
+  "state": "غير متاح"
+ },
+ "B0B3S5CSLC": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0BCR189Q9": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0BN45N96K": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0BN4D3GM2": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0BNJCBWWR": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0BVRTPQRN": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0CGTQ1XBK": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0CJ5GBZPC": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
   "state": "غير متاح"
  },
  "B0CJW8LQZC": {
@@ -17,10 +89,22 @@
   "source": "main",
   "state": "غير متاح"
  },
+ "B0DT5PV1QM": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
  "B0FHP6TDRS": {
   "note": "production agent read the live page 10:26-10:27: «غير متوفر حالياً», no cart button and no price; control products B0GVBVCFXH and B0B853W4GM read in the same minute showed cart + price. Conflicts with the 10:24 reading that said available - held out until verified.",
   "readAt": "2026-12-25 10:27",
   "source": "main",
+  "state": "غير متاح"
+ },
+ "B0FVVPBF2C": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
   "state": "غير متاح"
  },
  "B0G5LJPXQL": {
@@ -29,10 +113,34 @@
   "source": "main",
   "state": "غير متاح"
  },
+ "B0GNTGFHDP": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0HKV2DC65": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
+ "B0HQ3HFG4H": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
+  "state": "غير متاح"
+ },
  "B0HRSCNMF7": {
   "note": "production agent read the live page 10:26-10:27: «غير متوفر حالياً», no cart button and no price; control products B0GVBVCFXH and B0B853W4GM read in the same minute showed cart + price. Conflicts with the 10:24 reading that said available - held out until verified.",
   "readAt": "2026-12-25 10:27",
   "source": "main",
+  "state": "غير متاح"
+ },
+ "B0HW23G1D6": {
+  "note": "conflict: the production scan of 30 Dec 2026 read no buy box on the live page, while the sheet column W still carries a 23-25 Dec reading saying متاح. The scan is the newer reading, so the product stays out until a fresh reading says otherwise.",
+  "readAt": "2026-12-30",
+  "source": "production availability scan",
   "state": "غير متاح"
  }
 }
