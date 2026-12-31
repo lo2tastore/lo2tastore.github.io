@@ -2196,7 +2196,9 @@ if (goPages) console.log('go links: ' + goPages + ' counted hops to Amazon');
   let retiredPages = 0;
   for (const [asin, code] of Object.entries(CODES.retired || {})) {
     const dept = deptOf.get(asin);
-    const shelf = dept && liveDepts.some((d) => (d.maps || [d.slug]).includes(dept)) ? u('c/' + (liveDepts.find((d) => (d.maps || [d.slug]).includes(dept)).slug) + '.html') : u('index.html');
+    const deptEntry = dept && liveDepts.find((d) => (d.maps || [d.slug]).includes(dept));
+    const deptPage = deptEntry && fs.existsSync(path.join(ROOT, 'dist/c/' + deptEntry.slug + '.html')) ? u('c/' + deptEntry.slug + '.html') : '';
+    const shelf = deptPage || u('index.html');
     const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
