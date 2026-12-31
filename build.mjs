@@ -2178,7 +2178,11 @@ const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html
 const UTILITY = new Set(['saved.html', 'search.html', 'en/saved.html', 'en/search.html']);
 const founderPages = FOUNDER.map((e) => 'p/' + e.asin + '.html').filter((f) => fs.existsSync(path.join(ROOT, 'dist', f)));
 const allFiles = [...new Set([...out, ...founderPages])];
-const urls = allFiles.filter((f) => f.endsWith('.html') && !/^en\/?404\.html$/.test(f) && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
+// Owner rule, 31 Dec 2026: a page the catalogue does not carry must not be in the sitemap.
+// Every unlisted page - an out-of-stock product, a leftover, a notice - carries noindex, so the
+// sitemap is built from the pages that are actually indexable and nothing else.
+const isIndexable = (f) => { try { const h = fs.readFileSync(path.join(ROOT, 'dist', f), 'utf8'); return !/<meta name="robots"[^>]*noindex/i.test(h); } catch (e) { return false; } };
+const urls = allFiles.filter((f) => f.endsWith('.html') && !/^en\/?404\.html$/.test(f) && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f) && isIndexable(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
 fs.writeFileSync(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
 // ---- SEO audit, printed with every build ---------------------------------
 // Owner decision (28 Dec 2026): the same checks the external audit tool makes, run inside the
