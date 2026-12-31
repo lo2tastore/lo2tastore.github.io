@@ -2118,6 +2118,33 @@ for (const [asin, target] of Object.entries(REDIRECTS)) {
 }
 if (redirects) console.log('redirects: ' + redirects + ' page(s) that left the site now point at a shelf');
 
+// ---- /go/<code>: one counted hop to Amazon -------------------------------
+// Owner instruction (31 Dec 2026): every code gets /go/<code>, which redirects to that
+// product's tagged Amazon page. GitHub Pages is static, so the hop is a zero-second refresh
+// plus location.replace; the GoatCounter path is pinned to /go/<code> so the dashboard counts
+// clicks per code, which is what the publishing decisions need. These pages are noindex and
+// never enter the sitemap: they are a door, not a page.
+let goPages = 0;
+for (const [asin, code] of Object.entries(CODE_OF)) {
+  const url = amazon(asin);
+  const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url=${esc(url)}">
+<title>لقطة ستور</title>
+<script>window.goatcounter={path:'/go/${code}'}</script>
+<script data-goatcounter="https://lo2ta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>location.replace(${JSON.stringify(url)});</script>
+</head><body style="font-family:system-ui,Arial;padding:40px;text-align:center">
+<p>بنوديك على أمازون…</p><p><a href="${esc(url)}" rel="nofollow sponsored noopener">اضغط هنا لو ماوصلتش</a></p>
+</body></html>\n`;
+  const dir = path.join(ROOT, 'dist/go/' + code);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  goPages += 1;
+}
+if (goPages) console.log('go links: ' + goPages + ' counted hops to Amazon');
+
 // ---- sitemap + robots (written after staging so every page is listed) ----
 const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html$');
 // saved.html and search.html are tools, not pages: both are noindex and neither belongs in a
