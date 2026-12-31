@@ -72,6 +72,18 @@ async function askModel(messages) {
       log('openrouter no content', t.slice(0, 200));
     } catch { log('openrouter non-json', r.status, t.slice(0, 120)); }
   }
+  // 3) Pollinations: free, no key
+  try {
+    const r = await fetch('https://text.pollinations.ai/openai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'openai', messages, max_tokens: 700 }),
+    });
+    const j = await r.json();
+    const c = j?.choices?.[0]?.message?.content;
+    if (c) { log('model: pollinations', j.model || 'openai'); return c.trim(); }
+    log('pollinations no content', JSON.stringify(j).slice(0, 200));
+  } catch (e) { log('pollinations failed', e.message); }
   return null;
 }
 
