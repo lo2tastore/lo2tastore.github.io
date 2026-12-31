@@ -38,7 +38,7 @@ def main():
     ratings = json.loads(RATINGS.read_text(encoding='utf-8'))
     today = datetime.date.today().isoformat()
 
-    accepted, unrated, refused = [], [], []
+    accepted, unrated, refused, needs_count = [], [], [], []
     for r in rows:
         asin = str(r.get('asin', '')).strip()
         if not asin or 'rating' not in r:
@@ -56,19 +56,25 @@ def main():
         if not isinstance(rating, (int, float)) or not 0 < float(rating) <= 5:
             refused.append(r)
             continue
-        if not isinstance(reviews, int) or reviews < 0:
-            refused.append(r)
-            continue
-        ratings[asin] = {'rating': float(rating), 'reviewCount': int(reviews),
-                         'readAt': read_at, 'source': source}
-        accepted.append((asin, float(rating), int(reviews)))
+        # A rating with no review count is still a real reading (owner instruction, 31 Dec 2026):
+        # the count is recorded as unknown, never as zero, and the row goes on a re-read list.
+        if isinstance(reviews, int) and reviews >= 0:
+            ratings[asin] = {'rating': float(rating), 'reviewCount': int(reviews),
+                             'readAt': read_at, 'source': source}
+            accepted.append((asin, float(rating), int(reviews)))
+        else:
+            ratings[asin] = {'rating': float(rating), 'reviewCount': None,
+                             'readAt': read_at, 'source': source}
+            needs_count.append(asin)
 
     if not dry:
         RATINGS.write_text(json.dumps(ratings, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print('%s%d rated row(s) recorded, %d read with no rating, %d refused'
-          % ('[dry-run] ' if dry else '', len(accepted), len(unrated), len(refused)))
+    print('%s%d rated row(s) recorded, %d read with no rating, %d rating with no review count, %d refused'
+          % ('[dry-run] ' if dry else '', len(accepted), len(unrated), len(needs_count), len(refused)))
     for a in accepted:
         print('  + %s %s (%d)' % a)
+    if needs_count:
+        print('  ~ rating recorded, review count unknown - re-read the page: %s' % ', '.join(needs_count))
     for r in refused:
         print('  ! refused: %s' % json.dumps(r, ensure_ascii=False))
     if not dry:

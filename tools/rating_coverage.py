@@ -156,9 +156,18 @@ def main():
     if batches:
         print('next batch: %s' % ', '.join(batches[0]['asins']))
     live_set = {p['asin'] for p in live}
+    # A missing review count is unknown, not zero (owner instruction, 31 Dec 2026): the empty
+    # cell means the reading has to be done again, and the product keeps its place on the site
+    # until that reading says otherwise.
     below = [a for a, v in rated.items()
-             if a in live_set and (v['rating'] < 3.5 or (v.get('reviewCount') or 0) < 3)]
+             if a in live_set and isinstance(v.get('rating'), (int, float))
+             and (v['rating'] < 3.5 or (isinstance(v.get('reviewCount'), int) and v['reviewCount'] < 3))]
+    needs_count = [a for a, v in rated.items()
+                   if a in live_set and isinstance(v.get('rating'), (int, float))
+                   and not isinstance(v.get('reviewCount'), int)]
     print('below the floor right now: %d%s' % (len(below), (' (' + ', '.join(below) + ')') if below else ''))
+    if needs_count:
+        print('review count unknown, re-read the page: %d (%s)' % (len(needs_count), ', '.join(needs_count)))
 
 
 if __name__ == '__main__':

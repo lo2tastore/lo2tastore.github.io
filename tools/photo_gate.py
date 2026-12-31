@@ -64,8 +64,10 @@ def main():
             if (r.get('hold') or '').strip() or a in blocked or a in oos or a in price:
                 continue
             e = ratings.get(a) or {}
-            rating, reviews = e.get('rating'), e.get('reviewCount') or 0
-            if isinstance(rating, (int, float)) and (rating < 3.5 or reviews < 3):
+            rating, reviews = e.get('rating'), e.get('reviewCount')
+            # A missing review count is unknown, not zero (owner instruction, 31 Dec 2026):
+            # an empty count means read the page again, never hide the product.
+            if isinstance(rating, (int, float)) and (rating < 3.5 or (isinstance(reviews, int) and reviews < 3)):
                 continue
             published.append(a)
 
