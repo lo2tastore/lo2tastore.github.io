@@ -109,9 +109,13 @@ for e in (founder if PACK_OK else []):
     # listing is not usable) is an allowed edit, and so is the button swap
     _OOSB = re.compile(r'<div class="wrap"><div class="oosbox" data-(?:oos|soon)="[^"]*">.*?</div></div>', re.S)
     got = _OOSB.sub('', got)
+    # the noindex build.mjs puts on a founder page whose product has left the shelves is an
+    # allowed edit too: the page stays for old links but must not be indexed (31 Dec 2026)
+    _ROB = re.compile(r'<meta name="robots" content="noindex,follow">\s*', re.I)
+    got = _ROB.sub('', got)
     got = norm_cta(got)
     got = drop_cards(got)
-    if drop_cards(_OOSB.sub('', norm_cta(strip_injected_ld(raw)))) != drop_cards(norm_cta(read(src_p))): bad.append((a, 'dist differs from source page')); continue
+    if drop_cards(_ROB.sub('', _OOSB.sub('', norm_cta(strip_injected_ld(raw))))) != drop_cards(norm_cta(read(src_p))): bad.append((a, 'dist differs from source page')); continue
     # the card row: eight cards, none of them pointing at a product that has left the catalogue,
     # and every one of them landing on a page that exists
     page_cards = CARD_RE.findall(raw)
