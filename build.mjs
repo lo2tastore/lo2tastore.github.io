@@ -2125,7 +2125,10 @@ if (redirects) console.log('redirects: ' + redirects + ' page(s) that left the s
 // clicks per code, which is what the publishing decisions need. These pages are noindex and
 // never enter the sitemap: they are a door, not a page.
 let goPages = 0;
-for (const [asin, code] of Object.entries(CODE_OF)) {
+for (const p of products) {
+  const asin = p.asin;
+  const code = CODE_OF[asin];
+  if (!code) continue;
   const url = amazon(asin);
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
