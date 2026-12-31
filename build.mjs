@@ -1553,7 +1553,11 @@ const founderCatalog = FOUNDER.filter((e) => fState(e.asin) !== 'out-of-stock').
 fs.writeFileSync(path.join(ROOT, 'dist/data/catalog.json'), JSON.stringify(catalog.concat(founderCatalog)));
 // the code map, published next to the catalogue: code -> ASIN, so a post, a caption or
 // another tool can resolve «كود ٤٧» without scraping the links page.
-fs.writeFileSync(path.join(ROOT, 'dist/data/codes.json'), JSON.stringify({ updated: CODES.updated || '', next: CODES.next || null, byCode: Object.fromEntries(Object.entries(CODE_OF).map(([a, c]) => [c, a])), byAsin: CODE_OF }));
+// Only a code that has a /go/ page is published: a code the shop cannot honour is a 404 for a
+// customer, and a number in this file is an invitation to hand it out (owner rule, 31 Dec 2026).
+const HOPPED = new Set([...products.map((p) => p.asin), ...FOUNDER.map((e) => e.asin)]);
+const PUB_CODES = Object.fromEntries(Object.entries(CODE_OF).filter(([a]) => HOPPED.has(a)));
+fs.writeFileSync(path.join(ROOT, 'dist/data/codes.json'), JSON.stringify({ updated: CODES.updated || '', next: CODES.next || null, byCode: Object.fromEntries(Object.entries(PUB_CODES).map(([a, c]) => [c, a])), byAsin: PUB_CODES }));
 
 // No price file is published: the SEO job reads data/prices.json to build JSON-LD offers,
 // and offers are exactly what the participation terms forbid us to publish. Leaving the file
