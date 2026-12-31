@@ -1412,11 +1412,11 @@
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B0GX6WNWKM": {
-  "noRating": true,
-  "rating": null,
-  "readAt": "2026-12-25",
-  "reviewCount": 0,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "rating": 4.0,
+  "reviewCount": null,
+  "note": "review count not shown on the Amazon page, 31 Dec 2026",
+  "readAt": "2026-12-31",
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0GY5JTZ6V": {
   "rating": 3.6,
@@ -2177,27 +2177,84 @@
   "reviewCount": 36,
   "source": "owner batch, live page reading supplied 28 Dec 2026"
  },
- "B0HDTC3GFV": {"rating": 4.0, "readAt": "2026-12-30"},
- "B0BHWSJ11P": {"rating": 4.3,
-  "reviewCount": 111, "readAt": "2026-12-30"},
- "B0D47LKKXG": {"rating": 4.3,
-  "reviewCount": 129, "readAt": "2026-12-30"},
- "B0FV8RHKVZ": {"rating": 4.1,
-  "reviewCount": 50, "readAt": "2026-12-30"},
- "B0FQJF895T": {"rating": 4.4, "readAt": "2026-12-30"},
- "B0CNH57VWS": {"rating": 4.4, "readAt": "2026-12-30"},
- "B09236KC7N": {"rating": 4.3, "readAt": "2026-12-30"},
- "B0HRQF73C3": {"rating": 4.2, "readAt": "2026-12-30"},
- "B0HM9FXFJ3": {"rating": 4.0, "readAt": "2026-12-30"},
- "B0BVVPHB5C": {"rating": 4.3, "readAt": "2026-12-30"},
- "B0HD79ZF49": {"rating": 4.1, "readAt": "2026-12-30"},
- "B0DSFBM53H": {"rating": 4.0, "readAt": "2026-12-30"},
- "B095MCYJYB": {"rating": 4.3, "readAt": "2026-12-30"},
- "B0GXMKH4VK": {"rating": 4.7, "readAt": "2026-12-30"},
- "B0BL6HJVV9": {"rating": 5.0, "readAt": "2026-12-30"},
- "B07NVT6LCN": {"rating": 4.0, "readAt": "2026-12-30"},
- "B086KVG72Z": {"rating": 4.2, "readAt": "2026-12-30"},
- "B08BLLNV44": {"rating": 4.3,
-  "reviewCount": 3635, "readAt": "2026-12-30"},
- "B093325VNQ": {"rating": 4.0, "readAt": "2026-12-30"}
+ "B0HDTC3GFV": {
+  "rating": 4.0,
+  "readAt": "2026-12-30"
+ },
+ "B0BHWSJ11P": {
+  "rating": 4.3,
+  "reviewCount": 111,
+  "readAt": "2026-12-30"
+ },
+ "B0D47LKKXG": {
+  "rating": 4.3,
+  "reviewCount": 129,
+  "readAt": "2026-12-30"
+ },
+ "B0FV8RHKVZ": {
+  "rating": 4.1,
+  "reviewCount": 50,
+  "readAt": "2026-12-30"
+ },
+ "B0FQJF895T": {
+  "rating": 4.4,
+  "readAt": "2026-12-30"
+ },
+ "B0CNH57VWS": {
+  "rating": 4.4,
+  "readAt": "2026-12-30"
+ },
+ "B09236KC7N": {
+  "rating": 4.3,
+  "readAt": "2026-12-30"
+ },
+ "B0HRQF73C3": {
+  "rating": 4.2,
+  "readAt": "2026-12-30"
+ },
+ "B0HM9FXFJ3": {
+  "rating": 4.0,
+  "readAt": "2026-12-30"
+ },
+ "B0BVVPHB5C": {
+  "rating": 4.3,
+  "readAt": "2026-12-30"
+ },
+ "B0HD79ZF49": {
+  "rating": 4.1,
+  "readAt": "2026-12-30"
+ },
+ "B0DSFBM53H": {
+  "rating": 4.0,
+  "readAt": "2026-12-30"
+ },
+ "B095MCYJYB": {
+  "rating": 4.3,
+  "readAt": "2026-12-30"
+ },
+ "B0GXMKH4VK": {
+  "rating": 4.7,
+  "readAt": "2026-12-30"
+ },
+ "B0BL6HJVV9": {
+  "rating": 5.0,
+  "readAt": "2026-12-30"
+ },
+ "B07NVT6LCN": {
+  "rating": 4.0,
+  "readAt": "2026-12-30"
+ },
+ "B086KVG72Z": {
+  "rating": 4.2,
+  "readAt": "2026-12-30"
+ },
+ "B08BLLNV44": {
+  "rating": 4.3,
+  "reviewCount": 3635,
+  "readAt": "2026-12-30"
+ },
+ "B093325VNQ": {
+  "rating": 4.0,
+  "readAt": "2026-12-30"
+ }
 }
