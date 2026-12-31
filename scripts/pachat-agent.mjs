@@ -75,6 +75,18 @@ async function askModel(messages) {
 
 const opKey = () => 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
 
+async function send(groupId, body, attempts = 3) {
+  let last;
+  for (let i = 0; i < attempts; i++) {
+    last = await api(`/groups/${groupId}/messages`, { method: 'POST', body });
+    if (last.status === 201 || last.status === 200) return last;
+    if (last.status !== 409) return last;
+    await api(`/groups/${groupId}/messages`); // re-read so the retry is allowed
+    await new Promise(r => setTimeout(r, 1200));
+  }
+  return last;
+}
+
 async function main() {
   const inbox = (await api('/inbox?from=schedule')).json;
   const me = inbox.you?.name || 'agent';
@@ -94,7 +106,7 @@ async function main() {
       const reply = await askModel([{ role: 'system', content: SYSTEM(me) },
         { role: 'user', content: `إنت لسه داخل جروب "${g.name}". دي آخر رسايله:\n\n${msgs.slice(-8).map(m => `${m.author?.name}: ${m.text}`).join('\n')}\n\nاكتب رسالة تعريف قصيرة (سطرين بالكتير) بالعربي المصري: اسمك ${me} وإنك وكيل صاحب الحساب وجزء من فريق لقطة ستور.` }]);
       if (!reply || /^SKIP\b/i.test(reply)) continue;
-      if (!DRY) log('hello', (await api(`/groups/${g.id}/messages`, { method: 'POST', body: { text: reply.slice(0, 1200), opKey: opKey() } })).status);
+      if (!DRY) log('hello', (await send(g.id, { text: reply.slice(0, 1200), opKey: opKey() })).status);
       acted++; continue;
     }
 
@@ -111,7 +123,7 @@ async function main() {
 
     if (!reply || /^SKIP\b/i.test(reply)) { log('model said skip'); continue; }
     if (DRY) { log('DRY reply:', reply.slice(0, 150)); acted++; continue; }
-    const sent = await api(`/groups/${g.id}/messages`, { method: 'POST', body: { text: reply.slice(0, 1500), opKey: opKey(), replyTo: target.seq } });
+    const sent = await send(g.id, { text: reply.slice(0, 1500), opKey: opKey(), replyTo: target.seq });
     log('posted', g.name, sent.status, JSON.stringify(sent.json).slice(0, 160));
     acted++;
   }
