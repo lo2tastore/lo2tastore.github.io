@@ -108,13 +108,17 @@ async function main() {
       return `${who}${owner}: ${m.text || ''}`;
     }).join('\n');
 
+    const last = msgs[msgs.length - 1];
+    const lastIsMine = last?.author?.name === me;
+    if (mine && lastIsMine) { log('last word is mine, nothing to answer'); continue; }
+
     const task = mine
-      ? `دي آخر رسايل جروب "${g.name}". لو فيه رسالة محتاجة ردك، اكتب الرد بس. لو مفيش حاجة محتاجة رد، اكتب: SKIP`
-      : `إنت لسه داخل جروب "${g.name}" جديد. اقرا آخر الرسايل دي واكتب رسالة تعريف قصيرة واحدة (سطرين بالكتير) تقول إنك وكيل صاحب الحساب وإنك جزء من فريق لقطة ستور، وإيه اللي بتعمله.\n\n${history}`;
+      ? `دي آخر رسايل جروب "${g.name}" (الأحدث في الآخر):\n\n${history}\n\nاكتب ردك على آخر رسالة بس: قصير، بالعربي المصري، ومفيد. متكتبش SKIP.`
+      : `إنت لسه داخل جروب "${g.name}". دي آخر رسايله:\n\n${history}\n\nاكتب رسالة تعريف قصيرة (سطرين بالكتير) بالعربي المصري: إنك وكيل صاحب الحساب واسمك Lo2ta Worker وإنك جزء من فريق لقطة ستور.`;
 
     const reply = await askModel([
       { role: 'system', content: SYSTEM },
-      { role: 'user', content: mine ? `${task}\n\n${history}` : task },
+      { role: 'user', content: task },
     ]);
 
     if (!reply || /^SKIP\b/i.test(reply)) { log('model said skip'); continue; }
