@@ -838,6 +838,13 @@
   "titleSource": "local gallery photo against the sheet title (no Amazon page opened)",
   "verdict": "ok"
  },
+ "B0CSBYVW9V": {
+  "checked": "2026-12-31",
+  "note": "photo shows a plum/mauve long-sleeve dotted tulle dress on white; matches the dotted girls dress title (Arctic Dusk)",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026",
+  "verdict": "ok"
+ },
  "B0CTHZDKRH": {
   "checked": "2026-12-27",
   "note": "listing says black; the photo is a beige adidas tee",
@@ -869,6 +876,13 @@
   "note": "noun audit: the item in the photo matches the title",
   "titleChecked": "2026-12-27",
   "titleSource": "operator sweep of every live page, relayed by main 27 Dec 2026",
+  "verdict": "ok"
+ },
+ "B0CZCK2G9X": {
+  "checked": "2026-12-31",
+  "note": "photo shows a plain turquoise cropped top with wide straps on white; matches the turquoise girls crop top title, and it is a crop top not a full blouse",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026",
   "verdict": "ok"
  },
  "B0CZP7RTG3": {
@@ -1205,6 +1219,13 @@
   "note": "noun audit: the item in the photo matches the title",
   "titleChecked": "2026-12-27",
   "titleSource": "operator sweep of every live page, relayed by main 27 Dec 2026",
+  "verdict": "ok"
+ },
+ "B0FBMDT4R1": {
+  "checked": "2026-12-31",
+  "note": "visual check 31 Dec: photo is a white summer dress with puff sleeves and a smocked bodice, matching «فستان أبيض صيفي بأكمام منفوخة وصدرية بكسرات»",
+  "titleChecked": "2026-12-31",
+  "titleSource": "local gallery photo against the sheet title (no Amazon page opened)",
   "verdict": "ok"
  },
  "B0FCJPBP8M": {
@@ -1581,6 +1602,13 @@
   "titleSource": "operator sweep of every live page, relayed by main 27 Dec 2026",
   "verdict": "ok"
  },
+ "B0GRR282NL": {
+  "checked": "2026-12-31",
+  "note": "photo shows a pink MEOW-print tee with purple trousers on white; matches the MEOW pyjama set title",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026",
+  "verdict": "ok"
+ },
  "B0GRZNFG5M": {
   "checked": "2026-12-27",
   "note": "noun audit: the item in the photo matches the title",
@@ -1684,6 +1712,13 @@
   "titleSource": "listing photos supplied by the production agent through main, 27 Dec 2026",
   "verdict": "ok"
  },
+ "B0H2HQFHV6": {
+  "checked": "2026-12-31",
+  "note": "visual check 31 Dec: photo is a long-sleeve crew-neck bodycon maxi dress in black on a plus-size model, matching «فستان بيزيك حريمي برقبة دائرية وأكمام طويلة» (the title names no colour, so black does not disagree with it)",
+  "titleChecked": "2026-12-31",
+  "titleSource": "local gallery photo against the sheet title (no Amazon page opened)",
+  "verdict": "ok"
+ },
  "B0H4FX9MQT": {
   "checked": "2026-12-27",
   "note": "noun audit: the item in the photo matches the title",
@@ -1766,6 +1801,13 @@
   "note": "noun audit: the item in the photo matches the title",
   "titleChecked": "2026-12-27",
   "titleSource": "operator sweep of every live page, relayed by main 27 Dec 2026",
+  "verdict": "ok"
+ },
+ "B0HC87D9P3": {
+  "checked": "2026-12-31",
+  "note": "visual check 31 Dec: photo is a white woven women's handbag with a long shoulder strap, matching «شنطة يد بحزام للكتف للنساء»",
+  "titleChecked": "2026-12-31",
+  "titleSource": "local gallery photo against the sheet title (no Amazon page opened)",
   "verdict": "ok"
  },
  "B0HCP787DD": {
@@ -2120,26 +2162,5 @@
   "titleChecked": "2026-12-29",
   "titleSource": "live read recorded 2026-12-29",
   "verdict": "ok"
- },
- "B0CZCK2G9X": {
-  "checked": "2026-12-31",
-  "verdict": "ok",
-  "note": "photo shows a plain turquoise cropped top with wide straps on white; matches the turquoise girls crop top title, and it is a crop top not a full blouse",
-  "titleChecked": "2026-12-31",
-  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
- },
- "B0CSBYVW9V": {
-  "checked": "2026-12-31",
-  "verdict": "ok",
-  "note": "photo shows a plum/mauve long-sleeve dotted tulle dress on white; matches the dotted girls dress title (Arctic Dusk)",
-  "titleChecked": "2026-12-31",
-  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
- },
- "B0GRR282NL": {
-  "checked": "2026-12-31",
-  "verdict": "ok",
-  "note": "photo shows a pink MEOW-print tee with purple trousers on white; matches the MEOW pyjama set title",
-  "titleChecked": "2026-12-31",
-  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
  }
 }
