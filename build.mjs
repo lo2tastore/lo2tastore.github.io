@@ -1334,6 +1334,20 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
    <p style="margin-top:18px">${cats.filter((c) => c.nav && products.some((p) => p.dept === c.slug)).map((c) => `<a class="chip" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join(' ')} <a class="chip" href="${u('articles.html')}">مقالات</a> <a class="chip" href="${u('')}">الرئيسية</a></p>
    <p class="note">${esc(DISC_AR)}</p></div></div>`));
 
+// An unknown /go/<code> lands on 404.html: it says what actually happened rather than
+// "page not found", so a printed code from an old post still reads as a shop answer.
+{
+  const f = path.join(ROOT, 'dist/404.html');
+  if (fs.existsSync(f)) {
+    const js = `<script>(function(){var m=location.pathname.match(/^\/go\/([^\/]+)/);if(!m)return;var h=document.querySelector('h1.ptitle');var s=document.querySelector('p.psub');if(h)h.textContent='المنتج ده مش متاح حاليًا';if(s)s.textContent='الكود ده كان لمنتج مش معروض في المتجر دلوقتي. تقدر تكمّل من الأقسام تحت أو تبحث.';})();</script>`;
+    let h = fs.readFileSync(f, 'utf8');
+    if (!h.includes('المنتج ده مش متاح حاليًا')) {
+      h = h.replace('</body>', js + '</body>');
+      fs.writeFileSync(f, h);
+    }
+  }
+}
+
 // ---- /sizes : size guide, assembled from the size articles' own text ----
 {
   const pick = (slug) => articles.find((a) => a.slug === slug);
@@ -2173,6 +2187,39 @@ for (const p of products) {
   goPages += 1;
 }
 if (goPages) console.log('go links: ' + goPages + ' counted hops to Amazon');
+// Owner rule, 31 Dec 2026: a code that is printed in an old post must never land on "page not
+// found". A retired code - its product left the shelves - gets one clear page instead: the
+// product is not available now, and here is the way back into the shop. One page serves every
+// retired code, and it is noindex like the hop pages.
+{
+  const deptOf = new Map(allRows.map((r) => [r.asin, r.dept]));
+  let retiredPages = 0;
+  for (const [asin, code] of Object.entries(CODES.retired || {})) {
+    const dept = deptOf.get(asin);
+    const shelf = dept && liveDepts.some((d) => (d.maps || [d.slug]).includes(dept)) ? u('c/' + (liveDepts.find((d) => (d.maps || [d.slug]).includes(dept)).slug) + '.html') : u('index.html');
+    const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>المنتج مش متاح حاليًا — لقطة ستور</title>
+<style>body{font-family:system-ui,Arial;background:#0b1020;color:#f2f5ff;margin:0;padding:48px 20px;text-align:center}
+h1{font-size:22px;margin:0 0 12px}p{color:#b9c2d8;line-height:1.9;margin:0 0 22px}
+a.btn{display:inline-block;margin:6px;padding:12px 20px;border-radius:12px;background:#f0b429;color:#0b1020;text-decoration:none;font-weight:700}
+a.alt{background:transparent;color:#f0b429;border:1px solid #f0b429}</style>
+</head><body>
+<h1>المنتج ده مش متاح حاليًا</h1>
+<p>الكود ده كان لمنتج مش معروض في المتجر دلوقتي.<br>تقدر تكمّل من هنا وتشوف اللي متاح فعلًا.</p>
+<a class="btn" href="${shelf}">شوف منتجات القسم</a>
+<a class="btn alt" href="${u('search.html')}">ابحث في المتجر</a>
+</body></html>
+`;
+    const dir = path.join(ROOT, 'dist/go/' + code);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), html);
+    retiredPages += 1;
+  }
+  if (retiredPages) console.log('go links: ' + retiredPages + ' retired code(s) land on the not-available page');
+}
+
 
 // ---- sitemap + robots (written after staging so every page is listed) ----
 const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html$');
