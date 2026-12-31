@@ -65,28 +65,30 @@ const PRICE_OUT = new Set((() => {
 })());
 if (PRICE_OUT.size) console.log('price rule: ' + PRICE_OUT.size + ' ASINs excluded (1000 EGP or more, or no usable price)');
 // Owner rule, 26 Dec 2026: 3.5 is the publishing floor for every product, old and new - a
-// product rated below it leaves the site. The 10-review minimum is a selection rule for new
-// products and lives with the production agent, not here: applying it to the whole catalogue
-// would empty it. A product with no rating is unaffected - most of the catalogue has none.
+// product rated below it leaves the site. A product with no rating is unaffected - most of the
+// catalogue has none.
+//
+// Owner instruction, 31 Dec 2026: the review count is not a display gate. A product rated 3.5
+// or more stays in the catalogue whether its count is 2, 40 or unread - the fewer-than-five
+// rule is a SOCIAL PUBLISHING rule, not a catalogue rule, and an empty count is missing data,
+// never a zero, and never a reason to hide or raise a product.
 const RATING_FLOOR = 3.5;
-const REVIEWS_FLOOR = 3;
-// A product with no reading yet carries rating:null, reviews:0 in catalog.json so an unknown
-// product is visibly unknown and not silently blank. The floor only judges a product that has a
-// rating: an unread product is tracked in data/rating-unknown.json, not blocked, or the whole
-// catalogue would vanish the day the reviews floor went in.
+const SOCIAL_REVIEWS_FLOOR = 5;
 const BELOW_FLOOR = new Map();
+const REVIEWS_NOT_SOCIAL = new Map();
 const products = allRows
   .map((p) => (RATINGS[p.asin] ? { ...p, rating: RATINGS[p.asin].rating, reviewCount: RATINGS[p.asin].reviewCount } : p))
   .filter((p) => {
     if (typeof p.rating === 'number' && p.rating > 0) {
       const reviews = typeof p.reviewCount === 'number' ? p.reviewCount : null;
-      if (p.rating < RATING_FLOOR || (reviews !== null && reviews < REVIEWS_FLOOR)) {
+      if (reviews !== null && reviews < SOCIAL_REVIEWS_FLOOR) {
+        REVIEWS_NOT_SOCIAL.set(p.asin, { rating: p.rating, reviews });
+      }
+      if (p.rating < RATING_FLOOR) {
         BELOW_FLOOR.set(p.asin, {
           rating: p.rating,
           reviews,
-          reason: p.rating < RATING_FLOOR
-            ? 'rating ' + p.rating + ' is below the ' + RATING_FLOOR + ' publishing floor'
-            : 'only ' + reviews + ' review(s), below the ' + REVIEWS_FLOOR + '-review floor',
+          reason: 'rating ' + p.rating + ' is below the ' + RATING_FLOOR + ' publishing floor',
         });
         return false;
       }
@@ -104,7 +106,14 @@ if (oosProducts.length) console.log('out of stock: ' + oosProducts.length + ' pa
 if (BELOW_FLOOR.size) {
   console.log('rating floor: ' + BELOW_FLOOR.size + ' product(s) below the floor blocked (' + [...BELOW_FLOOR.keys()].join(', ') + ')');
   fs.writeFileSync(path.join(ROOT, 'data/rating-blocked.json'),
-    JSON.stringify({ read_at: new Date().toISOString().slice(0, 10), rating_floor: RATING_FLOOR, reviews_floor: REVIEWS_FLOOR, rows: Object.fromEntries(BELOW_FLOOR) }, null, 1) + '\n');
+    JSON.stringify({ read_at: new Date().toISOString().slice(0, 10), rating_floor: RATING_FLOOR, social_reviews_floor: SOCIAL_REVIEWS_FLOOR, rows: Object.fromEntries(BELOW_FLOOR) }, null, 1) + '\n');
+}
+if (REVIEWS_NOT_SOCIAL.size) {
+  // Stays on the site: this list only says where the social rule applies.
+  fs.writeFileSync(path.join(ROOT, 'data/reviews-floor.json'),
+    JSON.stringify({ read_at: new Date().toISOString().slice(0, 10), social_reviews_floor: SOCIAL_REVIEWS_FLOOR,
+      note: 'A known review count below 5 keeps a product out of social publishing only. It stays in the catalogue.',
+      rows: Object.fromEntries(REVIEWS_NOT_SOCIAL) }, null, 1) + '\n');
 }
 const PRICES = (() => { try { return read('data/prices.json'); } catch (e) { return {}; } })();
 const edits = read('data/edits.json');
@@ -1530,13 +1539,13 @@ const NOINDEX = '<meta name="robots" content="noindex,follow"></head>';
 // unavailable - the visitor lands on the right shelf instead. The redirect stubs are written
 // further down (see REDIRECTS), so this loop is gone on purpose.
 
-const catalog = products.map((p) => ({ asin: p.asin, t: p.titleAr, te: p.titleEn || '', img: (SCENE_CATALOG.has(p.asin) ? sceneFp(p.asin) : imgOf(p)), dept: p.dept, type: p.type, tags: (p.titleEn || '') + ' ' + ((typeOf(p.dept, p.type) || {}).titleEn || ''), url: u('p/' + p.asin + '.html'), amz: amazon(p.asin), rating: (typeof p.rating === 'number' ? p.rating : null), reviews: (typeof p.reviewCount === 'number' ? p.reviewCount : 0) }));
+const catalog = products.map((p) => ({ asin: p.asin, t: p.titleAr, te: p.titleEn || '', img: (SCENE_CATALOG.has(p.asin) ? sceneFp(p.asin) : imgOf(p)), dept: p.dept, type: p.type, tags: (p.titleEn || '') + ' ' + ((typeOf(p.dept, p.type) || {}).titleEn || ''), url: u('p/' + p.asin + '.html'), amz: amazon(p.asin), rating: (typeof p.rating === 'number' ? p.rating : null), reviews: (typeof p.reviewCount === 'number' ? p.reviewCount : null) }));
 fs.mkdirSync(path.join(ROOT, 'dist/data'), { recursive: true });
 // the 46 recovered founder products are real catalogue entries too, not only pages:
 // they go into the same JSON so anything reading it sees the full 149
 const founderCatalog = FOUNDER.filter((e) => fState(e.asin) !== 'out-of-stock').map((e) => {
   const soon = fState(e.asin) === 'soon';
-  return { asin: e.asin, t: e.t, img: e.img, dept: e.dept || 'founder', type: e.type || 'picks', tags: e.tags || e.t, url: e.url, amz: soon ? null : e.amz, ...(soon ? { soon: true } : {}), rating: null, reviews: 0 };
+  return { asin: e.asin, t: e.t, img: e.img, dept: e.dept || 'founder', type: e.type || 'picks', tags: e.tags || e.t, url: e.url, amz: soon ? null : e.amz, ...(soon ? { soon: true } : {}), rating: null, reviews: null };
 });
 fs.writeFileSync(path.join(ROOT, 'dist/data/catalog.json'), JSON.stringify(catalog.concat(founderCatalog)));
 // the code map, published next to the catalogue: code -> ASIN, so a post, a caption or
