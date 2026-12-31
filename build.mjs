@@ -418,7 +418,7 @@ function head(title, desc, canonical, active, ogimg) {
   const ogtype = /\.png$/i.test(ogimage) ? 'image/png' : /\.webp$/i.test(ogimage) ? 'image/webp' : 'image/jpeg';
   const ogcard = ogimage === OG_CARD;
   return `<!doctype html><html lang="ar" dir="rtl"><head>
-<meta name="p:domain_verify" content="979a80eb548ee87ce01a34f977343305"/><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="979a80eb548ee87ce01a34f977343305"/><meta name="msvalidate.01" content="1D0957F3981D41E81D85F1FF7FFEB589"/><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(abs(canonical))}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
