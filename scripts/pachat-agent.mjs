@@ -47,6 +47,20 @@ async function api(path, { method = 'GET', body } = {}) {
 
 async function askModel(messages) {
   if (STUB) return STUB;
+  // 0) Google AI Studio (free tier), Gemini flash lite
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${process.env.GEMINI_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', messages, max_tokens: 800 }),
+      });
+      const j = JSON.parse(await r.text());
+      const c = j?.choices?.[0]?.message?.content;
+      if (c) { log('model: gemini', process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'); return c.trim(); }
+      log('gemini no content', JSON.stringify(j).slice(0, 200));
+    } catch (e) { log('gemini failed', e.message); }
+  }
   if (process.env.OPENROUTER_API_KEY) {
     try {
       const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
