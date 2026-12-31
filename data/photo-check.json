@@ -2120,5 +2120,26 @@
   "titleChecked": "2026-12-29",
   "titleSource": "live read recorded 2026-12-29",
   "verdict": "ok"
+ },
+ "B0CZCK2G9X": {
+  "checked": "2026-12-31",
+  "verdict": "ok",
+  "note": "photo shows a plain turquoise cropped top with wide straps on white; matches the turquoise girls crop top title, and it is a crop top not a full blouse",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
+ },
+ "B0CSBYVW9V": {
+  "checked": "2026-12-31",
+  "verdict": "ok",
+  "note": "photo shows a plum/mauve long-sleeve dotted tulle dress on white; matches the dotted girls dress title (Arctic Dusk)",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
+ },
+ "B0GRR282NL": {
+  "checked": "2026-12-31",
+  "verdict": "ok",
+  "note": "photo shows a pink MEOW-print tee with purple trousers on white; matches the MEOW pyjama set title",
+  "titleChecked": "2026-12-31",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
  }
 }
