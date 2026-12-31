@@ -1,7 +1,24 @@
 {
-  "B0CZCK2G9X": {"rating": 4.8, "reviewCount": 6, "readAt": "2026-12-31", "source": "live Amazon page, 31 Dec 2026"},
-  "B0CSBYVW9V": {"rating": 4.4, "reviewCount": null, "note": "review count not shown on the Amazon page, 31 Dec 2026", "readAt": "2026-12-31", "source": "live Amazon page, 31 Dec 2026"},
-  "B0GRR282NL": {"rating": 5.0, "reviewCount": null, "note": "review count not shown on the Amazon page, 31 Dec 2026", "readAt": "2026-12-31", "source": "live Amazon page, 31 Dec 2026"},
+ "B0CZCK2G9X": {
+  "rating": 4.8,
+  "reviewCount": 6,
+  "readAt": "2026-12-31",
+  "source": "live Amazon page, 31 Dec 2026"
+ },
+ "B0CSBYVW9V": {
+  "rating": 4.4,
+  "reviewCount": null,
+  "note": "review count not shown on the Amazon page, 31 Dec 2026",
+  "readAt": "2026-12-31",
+  "source": "live Amazon page, 31 Dec 2026"
+ },
+ "B0GRR282NL": {
+  "rating": 5.0,
+  "reviewCount": null,
+  "note": "review count not shown on the Amazon page, 31 Dec 2026",
+  "readAt": "2026-12-31",
+  "source": "live Amazon page, 31 Dec 2026"
+ },
  "B0F8P1Z7FC": {
   "rating": 4.6,
   "reviewCount": 49,
@@ -10,43 +27,63 @@
  },
  "B0C7QD8KJM": {
   "rating": 5.0,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 1,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0FHG1VLY1": {
   "rating": 4.4,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 17,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0C4T3HKYC": {
   "rating": 4.2,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 48,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0C4Y5X9QB": {
   "rating": 4.6,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 2071,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0CRVW877R": {
   "rating": 4.6,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 4,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0CGCFYGLK": {
   "rating": 4.4,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 5868,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B09ZKX7WG3": {
   "rating": 4.0,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 2544,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0DRC27SDT": {
   "rating": 4.4,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 87,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0GX2NTLV5": {
   "rating": 4.7,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 9,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0CKY7Y5Q1": {
   "rating": 4.5,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 12,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B094D42LRN": {
   "rating": 4.3,
@@ -80,7 +117,9 @@
  },
  "B0BTMGWPBG": {
   "rating": 4.6,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 431,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B09P17BRW3": {
   "rating": 4.1,
@@ -379,9 +418,9 @@
  },
  "B0BCR189Q9": {
   "rating": 4.2,
-  "readAt": "2026-12-25",
-  "reviewCount": 2581,
-  "source": "production agent, live page, 25-26 Dec 2026"
+  "readAt": "2026-12-31",
+  "reviewCount": 2586,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0BD5H5CJK": {
   "rating": 4.2,
@@ -1417,7 +1456,7 @@
  "B0GX6WNWKM": {
   "rating": 4.0,
   "reviewCount": null,
-  "note": "review count not shown on the Amazon page, 31 Dec 2026",
+  "note": "the page shows 4.0 out of 5 stars (1) on 31 Dec 2026; the owner keeps it live as a one-product exception because a film drops for it, so no count is recorded",
   "readAt": "2026-12-31",
   "source": "live Amazon page, 31 Dec 2026"
  },
@@ -2163,10 +2202,10 @@
   "source": "production agent, live page, 28 Dec 2026"
  },
  "B0BVRTPQRN": {
-  "rating": 4.1,
-  "readAt": "2026-12-28",
-  "reviewCount": 304,
-  "source": "production agent, live page, 28 Dec 2026"
+  "rating": 4.2,
+  "readAt": "2026-12-31",
+  "reviewCount": 306,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0CD9SX8F2": {
   "rating": 4.2,
@@ -2182,7 +2221,9 @@
  },
  "B0HDTC3GFV": {
   "rating": 4.0,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 28,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0BHWSJ11P": {
   "rating": 4.3,
@@ -2201,55 +2242,81 @@
  },
  "B0FQJF895T": {
   "rating": 4.4,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 69,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0CNH57VWS": {
   "rating": 4.4,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 66,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B09236KC7N": {
   "rating": 4.3,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 8,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0HRQF73C3": {
   "rating": 4.2,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 7,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0HM9FXFJ3": {
   "rating": 4.0,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 1,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0BVVPHB5C": {
   "rating": 4.3,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 133,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0HD79ZF49": {
   "rating": 4.1,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 26,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0DSFBM53H": {
   "rating": 4.0,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 2,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B095MCYJYB": {
   "rating": 4.3,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 21,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0GXMKH4VK": {
   "rating": 4.7,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 7,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B0BL6HJVV9": {
   "rating": 5.0,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 2,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B07NVT6LCN": {
   "rating": 4.0,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 12,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B086KVG72Z": {
   "rating": 4.2,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 457,
+  "source": "live Amazon page, 31 Dec 2026"
  },
  "B08BLLNV44": {
   "rating": 4.3,
@@ -2258,6 +2325,14 @@
  },
  "B093325VNQ": {
   "rating": 4.0,
-  "readAt": "2026-12-30"
+  "readAt": "2026-12-31",
+  "reviewCount": 413,
+  "source": "live Amazon page, 31 Dec 2026"
+ },
+ "B07WSCSMR1": {
+  "rating": 4.2,
+  "reviewCount": 50138,
+  "readAt": "2026-12-31",
+  "source": "live Amazon page, 31 Dec 2026"
  }
 }
