@@ -2133,11 +2133,21 @@ for (const p of products) {
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="refresh" content="0; url=${esc(url)}">
 <title>لقطة ستور</title>
-<script>window.goatcounter={path:'/go/${code}'}</script>
+<script>window.goatcounter={no_onload:true,path:'/go/${code}'}</script>
 <script data-goatcounter="https://lo2ta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>location.replace(${JSON.stringify(url)});</script>
+<script>
+(function(){
+  var url = ${JSON.stringify(url)};
+  var went = false;
+  function go(){ if (went) return; went = true; location.replace(url); }
+  function hop(){
+    try { window.goatcounter.count({path:'/go/${code}', event:true, callback:go}); } catch (e) {}
+    setTimeout(go, 700);
+  }
+  if (document.readyState === 'complete') hop(); else window.addEventListener('load', hop);
+})();
+</script>
 </head><body style="font-family:system-ui,Arial;padding:40px;text-align:center">
 <p>بنوديك على أمازون…</p><p><a href="${esc(url)}" rel="nofollow sponsored noopener">اضغط هنا لو ماوصلتش</a></p>
 </body></html>\n`;
