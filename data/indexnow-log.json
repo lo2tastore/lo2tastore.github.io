@@ -1,0 +1,16 @@
+[
+ {
+  "at": "2026-12-31 09:51 EET",
+  "kind": "bulk",
+  "host": "lo2tastore.github.io",
+  "count": 50,
+  "http_status": 200,
+  "result": "accepted by api.indexnow.org (bulk POST)",
+  "why": "first 50 catalogue product pages after the 12-link batch of 29 Dec",
+  "sample": [
+   "https://lo2tastore.github.io/p/B0C48DH2DJ.html",
+   "https://lo2tastore.github.io/p/B0CYNBTSWS.html",
+   "https://lo2tastore.github.io/p/B0GMR3J9JH.html"
+  ]
+ }
+]
