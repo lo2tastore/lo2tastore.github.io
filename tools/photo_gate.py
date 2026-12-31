@@ -64,10 +64,11 @@ def main():
             if (r.get('hold') or '').strip() or a in blocked or a in oos or a in price:
                 continue
             e = ratings.get(a) or {}
-            rating, reviews = e.get('rating'), e.get('reviewCount')
-            # A missing review count is unknown, not zero (owner instruction, 31 Dec 2026):
-            # an empty count means read the page again, never hide the product.
-            if isinstance(rating, (int, float)) and (rating < 3.5 or (isinstance(reviews, int) and reviews < 3)):
+            rating = e.get('rating')
+            # The review count is not a display gate (owner instruction, 31 Dec 2026): a known
+            # count below five only keeps a product out of social publishing, and a missing
+            # count is missing data. Only the rating floor takes a product off the site.
+            if isinstance(rating, (int, float)) and rating < 3.5:
                 continue
             published.append(a)
 
