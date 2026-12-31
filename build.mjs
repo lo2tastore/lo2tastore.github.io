@@ -1881,16 +1881,6 @@ function pageScope(html) {
       const banner = `<div class="wrap"><div class="oosbox" data-oos="${esc(e.asin)}"><b>مش متاح حاليًا على أمازون</b><span>أمازون مش بيعرض المنتج ده للبيع دلوقتي، فشلناه من الأقسام والبحث لحد ما يرجع. صفحته باقية هنا عشان أي لينك قديم يوصل لحاجة مفهومة.</span></div></div>`;
       body = body.replace(/(<body[^>]*>)/, '$1' + banner);
     }
-    // A founder page whose product is off the shelves is kept for old links but must not be
-    // indexed: noindex keeps it out of the sitemap and out of search, exactly like a catalogue
-    // out-of-stock page. Owner rule, 31 Dec 2026: no live page outside the catalogue is indexed.
-    if (fState(e.asin) === 'out-of-stock' || fState(e.asin) === 'soon') {
-      if (/<meta name="robots"[^>]*>/i.test(body)) {
-        body = body.replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="noindex,follow">');
-      } else {
-        body = body.replace(/<head([^>]*)>/i, '<head$1><meta name="robots" content="noindex,follow">');
-      }
-    }
     // A "soon" founder entry keeps its page too, but the page's own buy button comes off:
     // the listing is not one the shop can send a visitor to right now (owner decision, 30 Dec).
     if (fState(e.asin) === 'soon') {
@@ -2186,7 +2176,8 @@ const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html
 // sitemap. The founder product pages are real pages and belong in it even though the build
 // copies them from their pack instead of writing them from the catalogue.
 const UTILITY = new Set(['saved.html', 'search.html', 'en/saved.html', 'en/search.html']);
-const founderPages = FOUNDER.map((e) => 'p/' + e.asin + '.html').filter((f) => fs.existsSync(path.join(ROOT, 'dist', f)));
+const founderPages = FOUNDER.filter((e) => fState(e.asin) !== 'out-of-stock' && fState(e.asin) !== 'soon')
+  .map((e) => 'p/' + e.asin + '.html').filter((f) => fs.existsSync(path.join(ROOT, 'dist', f)));
 const allFiles = [...new Set([...out, ...founderPages])];
 // Owner rule, 31 Dec 2026: a page the catalogue does not carry must not be in the sitemap.
 // Every unlisted page - an out-of-stock product, a leftover, a notice - carries noindex, so the
