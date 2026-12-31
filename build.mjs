@@ -2175,6 +2175,9 @@ const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html
 // saved.html and search.html are tools, not pages: both are noindex and neither belongs in a
 // sitemap. The founder product pages are real pages and belong in it even though the build
 // copies them from their pack instead of writing them from the catalogue.
+// A founder page whose product left the shelves is kept for old links but is not a page the
+// shop offers, so it does not belong in the sitemap (owner rule, 31 Dec 2026).
+const offShelfFounder = new RegExp('^(en/)?p/(' + FOUNDER.filter((e) => fState(e.asin) === 'out-of-stock' || fState(e.asin) === 'soon').map((e) => e.asin).join('|') + ')\\.html$');
 const UTILITY = new Set(['saved.html', 'search.html', 'en/saved.html', 'en/search.html']);
 const founderPages = FOUNDER.filter((e) => fState(e.asin) !== 'out-of-stock' && fState(e.asin) !== 'soon')
   .map((e) => 'p/' + e.asin + '.html').filter((f) => fs.existsSync(path.join(ROOT, 'dist', f)));
@@ -2183,7 +2186,7 @@ const allFiles = [...new Set([...out, ...founderPages])];
 // Every unlisted page - an out-of-stock product, a leftover, a notice - carries noindex, so the
 // sitemap is built from the pages that are actually indexable and nothing else.
 const isIndexable = (f) => { try { const h = fs.readFileSync(path.join(ROOT, 'dist', f), 'utf8'); return !/<meta name="robots"[^>]*noindex/i.test(h); } catch (e) { return false; } };
-const urls = allFiles.filter((f) => f.endsWith('.html') && !/^en\/?404\.html$/.test(f) && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f) && isIndexable(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
+const urls = allFiles.filter((f) => f.endsWith('.html') && !/^en\/?404\.html$/.test(f) && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f) && !offShelfFounder.test(f) && isIndexable(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
 fs.writeFileSync(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
 // ---- SEO audit, printed with every build ---------------------------------
 // Owner decision (28 Dec 2026): the same checks the external audit tool makes, run inside the
