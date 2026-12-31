@@ -2243,6 +2243,12 @@ const allFiles = [...new Set([...out, ...founderPages])];
 const isIndexable = (f) => { try { const h = fs.readFileSync(path.join(ROOT, 'dist', f), 'utf8'); return !/<meta name="robots"[^>]*noindex/i.test(h); } catch (e) { return false; } };
 const urls = allFiles.filter((f) => f.endsWith('.html') && !/^en\/?404\.html$/.test(f) && f !== '404.html' && !UTILITY.has(f) && !blockedPage.test(f) && !offShelfFounder.test(f) && isIndexable(f)).sort().map((f) => `  <url><loc>${esc(ORIGIN + '/' + f)}</loc><lastmod>${lastmod(pageSource(f))}</lastmod></url>`).join('\n');
 fs.writeFileSync(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
+// A one-line sitemap index over the sitemap itself. Search Console has refused the urlset with
+// "Couldn't fetch" since 28 Dec while the file answers 200 to Googlebot, so there is a second,
+// much smaller file to submit: an index is what Google is most used to reading here.
+fs.writeFileSync(path.join(ROOT, 'dist/sitemap-index.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${ORIGIN}/sitemap.xml</loc></sitemap>\n</sitemapindex>`);
+
 // ---- SEO audit, printed with every build ---------------------------------
 // Owner decision (28 Dec 2026): the same checks the external audit tool makes, run inside the
 // build so every publish prints them. Warnings only: this never fails a build.
