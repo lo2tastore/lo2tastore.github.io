@@ -1334,19 +1334,6 @@ write('404.html', page(`الصفحة مش موجودة — ${cfg.brand.nameAr}`,
    <p style="margin-top:18px">${cats.filter((c) => c.nav && products.some((p) => p.dept === c.slug)).map((c) => `<a class="chip" href="${u('c/' + c.slug + '.html')}">${esc(c.title)}</a>`).join(' ')} <a class="chip" href="${u('articles.html')}">مقالات</a> <a class="chip" href="${u('')}">الرئيسية</a></p>
    <p class="note">${esc(DISC_AR)}</p></div></div>`));
 
-// An unknown /go/<code> lands on 404.html: it says what actually happened rather than
-// "page not found", so a printed code from an old post still reads as a shop answer.
-{
-  const f = path.join(ROOT, 'dist/404.html');
-  if (fs.existsSync(f)) {
-    const js = `<script>(function(){var m=location.pathname.match(/^\/go\/([^\/]+)/);if(!m)return;var h=document.querySelector('h1.ptitle');var s=document.querySelector('p.psub');if(h)h.textContent='المنتج ده مش متاح حاليًا';if(s)s.textContent='الكود ده كان لمنتج مش معروض في المتجر دلوقتي. تقدر تكمّل من الأقسام تحت أو تبحث.';})();</script>`;
-    let h = fs.readFileSync(f, 'utf8');
-    if (!h.includes('المنتج ده مش متاح حاليًا')) {
-      h = h.replace('</body>', js + '</body>');
-      fs.writeFileSync(f, h);
-    }
-  }
-}
 
 // ---- /sizes : size guide, assembled from the size articles' own text ----
 {
@@ -2222,6 +2209,21 @@ a.alt{background:transparent;color:#f0b429;border:1px solid #f0b429}</style>
   if (retiredPages) console.log('go links: ' + retiredPages + ' retired code(s) land on the not-available page');
 }
 
+
+// An unknown /go/<code> lands on 404.html: it says what actually happened rather than
+// "page not found", so a printed code from an old post still reads as a shop answer.
+{
+  const f404 = path.join(ROOT, 'dist/404.html');
+  if (fs.existsSync(f404)) {
+    const js = `<script>(function(){var m=location.pathname.match(/^\\/go\\/([^\\/]+)/);if(!m)return;var h=document.querySelector('h1.ptitle');var s=document.querySelector('p.psub');if(h)h.textContent='المنتج ده مش متاح حاليًا';if(s)s.textContent='الكود ده كان لمنتج مش معروض في المتجر دلوقتي. تقدر تكمّل من الأقسام تحت أو تبحث.';})();</script>`;
+    let h = fs.readFileSync(f404, 'utf8');
+    if (!h.includes('المنتج ده مش متاح حاليًا')) {
+      h = h.replace('</body>', js + '</body>');
+      fs.writeFileSync(f404, h);
+      console.log('404: an unknown /go/ code says the product is not available');
+    }
+  }
+}
 
 // ---- sitemap + robots (written after staging so every page is listed) ----
 const blockedPage = new RegExp('^(en/)?p/(' + [...BLOCKED].join('|') + ')\\.html$');
