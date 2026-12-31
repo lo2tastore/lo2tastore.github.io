@@ -1,6 +1,7 @@
 {
  "B0F8P1Z7FC": {
   "rating": 4.6,
+  "reviewCount": 49,
   "readAt": "2026-12-31",
   "source": "main, live page, 31 Dec 2026"
  },
@@ -170,7 +171,7 @@
  "B012AIU89C": {
   "rating": 4.6,
   "readAt": "2026-12-25",
-  "reviewCount": 977,
+  "reviewCount": 983,
   "source": "production agent, live page, 25-26 Dec 2026"
  },
  "B01N32WEAC": {
@@ -2177,9 +2178,12 @@
   "source": "owner batch, live page reading supplied 28 Dec 2026"
  },
  "B0HDTC3GFV": {"rating": 4.0, "readAt": "2026-12-30"},
- "B0BHWSJ11P": {"rating": 4.3, "readAt": "2026-12-30"},
- "B0D47LKKXG": {"rating": 4.3, "readAt": "2026-12-30"},
- "B0FV8RHKVZ": {"rating": 4.1, "readAt": "2026-12-30"},
+ "B0BHWSJ11P": {"rating": 4.3,
+  "reviewCount": 111, "readAt": "2026-12-30"},
+ "B0D47LKKXG": {"rating": 4.3,
+  "reviewCount": 129, "readAt": "2026-12-30"},
+ "B0FV8RHKVZ": {"rating": 4.1,
+  "reviewCount": 50, "readAt": "2026-12-30"},
  "B0FQJF895T": {"rating": 4.4, "readAt": "2026-12-30"},
  "B0CNH57VWS": {"rating": 4.4, "readAt": "2026-12-30"},
  "B09236KC7N": {"rating": 4.3, "readAt": "2026-12-30"},
@@ -2193,6 +2197,7 @@
  "B0BL6HJVV9": {"rating": 5.0, "readAt": "2026-12-30"},
  "B07NVT6LCN": {"rating": 4.0, "readAt": "2026-12-30"},
  "B086KVG72Z": {"rating": 4.2, "readAt": "2026-12-30"},
- "B08BLLNV44": {"rating": 4.3, "readAt": "2026-12-30"},
+ "B08BLLNV44": {"rating": 4.3,
+  "reviewCount": 3635, "readAt": "2026-12-30"},
  "B093325VNQ": {"rating": 4.0, "readAt": "2026-12-30"}
 }
