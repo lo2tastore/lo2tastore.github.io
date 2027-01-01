@@ -2158,5 +2158,45 @@
   "amount": 800.0,
   "currency": "EGP",
   "readAt": "2027-01-01 03:13"
+ },
+ "B0DJTBZL4F": {
+  "amount": 550.99,
+  "currency": "EGP",
+  "readAt": "2027-01-01 05:29"
+ },
+ "B0F12PM97X": {
+  "amount": 629.1,
+  "currency": "EGP",
+  "readAt": "2027-01-01 05:29"
+ },
+ "B0F54QBG98": {
+  "amount": 770.0,
+  "currency": "EGP",
+  "readAt": "2027-01-01 05:29"
+ },
+ "B0HDYWZPBN": {
+  "amount": 799.0,
+  "currency": "EGP",
+  "readAt": "2027-01-01 05:29"
+ },
+ "B0GJ6692SW": {
+  "amount": 537.0,
+  "currency": "EGP",
+  "readAt": "2027-01-01 05:29"
+ },
+ "B0FNWWXDBJ": {
+  "amount": 518.7,
+  "currency": "EGP",
+  "readAt": "2027-01-01 05:29"
+ },
+ "B0DDLCYW4R": {
+  "amount": 431.1,
+  "currency": "EGP",
+  "readAt": "2027-01-01 05:29"
+ },
+ "B0FCYJ5GV4": {
+  "amount": 799.0,
+  "currency": "EGP",
+  "readAt": "2027-01-01 05:29"
  }
 }
