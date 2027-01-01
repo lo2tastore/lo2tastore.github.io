@@ -39,3 +39,10 @@ product is live on the site and its price and rating pass the gates**. A code wr
 is a code that lands on "the product is not available now", which is worse than no code at all.
 The same rule for the sheet: a row is marked ready only when its page answers 200 and its code
 answers with a hop to Amazon.
+
+## Where a size, a colour or a sleeve length may come from
+
+Owner rule, 1 Jan 2027: a title that states a size, a colour or a sleeve type takes it from
+`Product information` or from the photo - never from the seller's own title, which is often
+wrong or belongs to another variant. When neither can confirm it, the title states none of it:
+a title without a size is better than a title with a size nobody is sure of.
