@@ -2174,39 +2174,73 @@ for (const p of products) {
   goPages += 1;
 }
 if (goPages) console.log('go links: ' + goPages + ' counted hops to Amazon');
-// Owner rule, 31 Dec 2026: a code that is printed in an old post must never land on "page not
-// found". A retired code - its product left the shelves - gets one clear page instead: the
-// product is not available now, and here is the way back into the shop. One page serves every
-// retired code, and it is noindex like the hop pages.
+// Owner rule, 31 Dec 2026 and 1 Jan 2027: a code printed in an old post must never land on
+// "page not found", and it must not be a dead end either. A retired code gets a rescue page:
+// what happened, then eight live products from the same shelf with their own codes, a search box
+// and the way back to the department. One page serves every retired code; it is noindex.
 {
   const deptOf = new Map(allRows.map((r) => [r.asin, r.dept]));
+  const byDept = new Map();
+  for (const p of products) {
+    if (!CODE_OF[p.asin]) continue;
+    if (!byDept.has(p.dept)) byDept.set(p.dept, []);
+    byDept.get(p.dept).push(p);
+  }
+  const ALL_LIVE = products.filter((p) => CODE_OF[p.asin]);
+  const esc2 = (x) => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const cardFor = (p) => {
+    const img = (SCENE_CATALOG.has(p.asin) ? sceneFp(p.asin) : imgOf(p));
+    return `<a class="rc" href="${u('p/' + p.asin + '.html')}"><span class="rcimg"><img src="${esc2(img)}" alt="${esc2(p.titleAr)}" loading="lazy" width="200" height="250"></span><span class="rct">${esc2(p.titleAr)}</span><span class="rcc">كود ${esc2(CODE_OF[p.asin])}</span></a>`;
+  };
   let retiredPages = 0;
   for (const [asin, code] of Object.entries(CODES.retired || {})) {
     const dept = deptOf.get(asin);
     const deptEntry = dept && liveDepts.find((d) => (d.maps || [d.slug]).includes(dept));
     const deptPage = deptEntry && fs.existsSync(path.join(ROOT, 'dist/c/' + deptEntry.slug + '.html')) ? u('c/' + deptEntry.slug + '.html') : '';
     const shelf = deptPage || u('index.html');
+    // eight live products from the same shelf, then the rest of the catalogue if that shelf is thin
+    const same = (dept && byDept.get(dept)) || [];
+    const picks = [];
+    for (const p of same) { if (picks.length >= 8) break; if (p.asin !== asin) picks.push(p); }
+    for (const p of ALL_LIVE) { if (picks.length >= 8) break; if (p.asin !== asin && !picks.includes(p)) picks.push(p); }
+    const cards = picks.map(cardFor).join('');
     const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>المنتج مش متاح حاليًا — لقطة ستور</title>
-<style>body{font-family:system-ui,Arial;background:#0b1020;color:#f2f5ff;margin:0;padding:48px 20px;text-align:center}
-h1{font-size:22px;margin:0 0 12px}p{color:#b9c2d8;line-height:1.9;margin:0 0 22px}
+<style>
+body{font-family:system-ui,Arial;background:#0b1020;color:#f2f5ff;margin:0;padding:36px 18px 60px}
+.wrap{max-width:960px;margin:0 auto;text-align:center}
+h1{font-size:22px;margin:0 0 12px}p{color:#b9c2d8;line-height:1.9;margin:0 0 18px}
 a.btn{display:inline-block;margin:6px;padding:12px 20px;border-radius:12px;background:#f0b429;color:#0b1020;text-decoration:none;font-weight:700}
-a.alt{background:transparent;color:#f0b429;border:1px solid #f0b429}</style>
-</head><body>
+a.alt{background:transparent;color:#f0b429;border:1px solid #f0b429}
+form.s{display:flex;gap:8px;max-width:420px;margin:14px auto 26px}
+form.s input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid #2a3350;background:#121a2f;color:#f2f5ff}
+form.s button{padding:12px 18px;border-radius:12px;border:0;background:#f0b429;color:#0b1020;font-weight:700}
+h2{font-size:16px;color:#f0b429;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rc{display:block;background:#121a2f;border:1px solid #222c47;border-radius:14px;padding:8px;text-decoration:none;color:#f2f5ff}
+.rcimg{display:block;background:#fff;border-radius:10px;overflow:hidden;aspect-ratio:4/5}
+.rcimg img{width:100%;height:100%;object-fit:contain}
+.rct{display:block;font-size:12px;line-height:1.6;margin:8px 0 6px;min-height:38px}
+.rcc{display:inline-block;font-size:11px;background:#f0b429;color:#0b1020;border-radius:999px;padding:3px 9px;font-weight:700}
+</style>
+</head><body><div class="wrap">
 <h1>المنتج ده مش متاح حاليًا</h1>
-<p>الكود ده كان لمنتج مش معروض في المتجر دلوقتي.<br>تقدر تكمّل من هنا وتشوف اللي متاح فعلًا.</p>
-<a class="btn" href="${shelf}">شوف منتجات القسم</a>
-<a class="btn alt" href="${u('search.html')}">ابحث في المتجر</a>
-</body></html>
+<p>الكود ده كان لمنتج مش معروض في المتجر دلوقتي.<br>بس عندنا حاجات تانية زيها متاحة — اختار من تحت أو ابحث.</p>
+<a class="btn" href="${shelf}">شوف القسم كله</a>
+<a class="btn alt" href="${u('index.html')}">الرئيسية</a>
+<form class="s" action="${u('search.html')}" method="get" role="search"><input type="search" name="q" placeholder="ابحث عن منتج…" aria-label="بحث"><button type="submit">ابحث</button></form>
+<h2>منتجات متاحة من نفس القسم</h2>
+<div class="grid">${cards}</div>
+</div></body></html>
 `;
     const dir = path.join(ROOT, 'dist/go/' + code);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html);
     retiredPages += 1;
   }
-  if (retiredPages) console.log('go links: ' + retiredPages + ' retired code(s) land on the not-available page');
+  if (retiredPages) console.log('go links: ' + retiredPages + ' retired code(s) land on the rescue page');
 }
 
 
