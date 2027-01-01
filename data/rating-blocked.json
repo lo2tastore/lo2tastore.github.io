@@ -1,7 +1,7 @@
 {
- "read_at": "2026-12-30",
+ "read_at": "2027-01-01",
  "rating_floor": 3.5,
- "reviews_floor": 3,
+ "social_reviews_floor": 5,
  "rows": {
   "B0H5KQ6SJ7": {
    "rating": 3.4,
@@ -103,11 +103,6 @@
    "reviews": 2,
    "reason": "rating 2.6 is below the 3.5 publishing floor"
   },
-  "B0HC87D9P3": {
-   "rating": 5,
-   "reviews": 2,
-   "reason": "only 2 review(s), below the 3-review floor"
-  },
   "B0FVG6FRYL": {
    "rating": 2.2,
    "reviews": 4,
@@ -178,20 +173,10 @@
    "reviews": 2,
    "reason": "rating 1.9 is below the 3.5 publishing floor"
   },
-  "B0HPYL388N": {
-   "rating": 5,
-   "reviews": 2,
-   "reason": "only 2 review(s), below the 3-review floor"
-  },
   "B0GV1N3HSB": {
    "rating": 3.2,
    "reviews": 15,
    "reason": "rating 3.2 is below the 3.5 publishing floor"
-  },
-  "B0H2HQFHV6": {
-   "rating": 4.5,
-   "reviews": 2,
-   "reason": "only 2 review(s), below the 3-review floor"
   },
   "B0G4SF18JQ": {
    "rating": 3.4,
@@ -222,11 +207,6 @@
    "rating": 3.2,
    "reviews": 45,
    "reason": "rating 3.2 is below the 3.5 publishing floor"
-  },
-  "B0FBMDT4R1": {
-   "rating": 3.5,
-   "reviews": 2,
-   "reason": "only 2 review(s), below the 3-review floor"
   }
  }
 }
