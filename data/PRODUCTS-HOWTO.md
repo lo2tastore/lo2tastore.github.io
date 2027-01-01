@@ -31,3 +31,11 @@ renders anything. There is no other step.
 ## Export the CSV back out of the JSON
 
     node tools/import_products.mjs --export
+
+## When a code may be printed
+
+Owner rule, 1 Jan 2027: a code goes into a video, a caption or any other content **only after the
+product is live on the site and its price and rating pass the gates**. A code written before that
+is a code that lands on "the product is not available now", which is worse than no code at all.
+The same rule for the sheet: a row is marked ready only when its page answers 200 and its code
+answers with a hop to Amazon.
