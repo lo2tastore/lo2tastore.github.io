@@ -1,94 +1,94 @@
 {
- "intro": "ثلاث قوائم من القطع اللي على الموقع دلوقتي، كل واحدة ليها سبب واضح. السعر والتوفر بيتعرضوا على أمازون وقت الشراء.",
- "lists": [
-  {
-   "slug": "best-value",
-   "title": "الأفضل قيمة مقابل السعر",
-   "line": "قطع من ماركات معروفة بأساسيات بتتلبس وتتعاشر كتير. قارن السعر على أمازون قبل ما تشتري.",
-   "asins": [
-    "B0GMR3J9JH",
-    "B0D2DTR7WK",
-    "B0DCW4Y99V",
-    "B0FVS247GT",
-    "B0CNH57VWS",
-    "B0CZ41TGVM",
-    "B0BYJTXWJD",
-    "B0FV8RHKVZ"
-   ]
-  },
-  {
-   "slug": "daily-use",
-   "title": "الأفضل للاستخدام اليومي المكثف",
-   "line": "قطع معمولة للاستخدام المتكرر كل يوم، مش للمناسبات.",
-   "asins": [
-    "B0F1DKJ1QS",
-    "B0G5LJPXQL",
-    "B0GHGVNX3B",
-    "B0GYJK476J",
-    "B0B8TMPJS2",
-    "B0B4P87PR5",
-    "B012AIU89C",
-    "B077SMDM9S"
-   ]
-  },
-  {
-   "slug": "budget",
-   "title": "خيار اقتصادي بشروط واضحة",
-   "line": "اختيارات بسيطة، والشروط واضحة قبل الشراء: المقاس والخامة والتوفر على صفحة أمازون.",
-   "asins": [
-    "B07C3VTMHF",
-    "B0CR8PD6H7",
-    "B001GNBVRQ",
-    "B08C2DZ4FR",
-    "B0B6H7R1QY",
-    "B0DP5FVCHR",
-    "B07DD8JCNY",
-    "B086KVG72Z"
-   ]
-  }
- ],
- "rows": [
-  {
-   "slug": "row-women",
-   "title": "مختارات من النساء",
-   "asins": [
-    "B0HC87D9P3",
-    "B0B8J17NSX",
-    "B0B9XS12WH",
-    "B0DDKY9H8M",
-    "B0FY4B83WX",
-    "B073W882M9",
-    "B09MV1FL9C",
-    "B0FHHSN3J7",
-    "B0BZ7K3PS7",
-    "B0CD9SX8F2",
-    "B0C1WCQQ9B",
-    "B0H2HQFHV6",
-    "B0F9X3KWYS",
-    "B0DMF39Q72",
-    "B0D4MP7M7B"
-   ]
-  },
-  {
-   "slug": "row-men",
-   "title": "مختارات من الرجال",
-   "asins": [
-    "B0BD5H5CJK",
-    "B0BFFVF2YW",
-    "B08ZRTJ1QV",
-    "B0DG2WQMRD",
-    "B0CJXV8Y11",
-    "B0DRC27SDT",
-    "B084D7691M",
-    "B0FPBTDDWR",
-    "B0HM9FXFJ3",
-    "B0DSFBM53H",
-    "B00284AG78",
-    "B0CCSHR1DF",
-    "B07NVT6LCN",
-    "B08DY3TNJG",
-    "B0BTMGWPBG"
-   ]
-  }
- ]
+  "intro": "ثلاث قوائم من القطع اللي على الموقع دلوقتي، كل واحدة ليها سبب واضح. السعر والتوفر بيتعرضوا على أمازون وقت الشراء.",
+  "lists": [
+    {
+      "slug": "best-value",
+      "title": "الأفضل قيمة مقابل السعر",
+      "line": "قطع من ماركات معروفة بأساسيات بتتلبس وتتعاشر كتير. قارن السعر على أمازون قبل ما تشتري.",
+      "asins": [
+        "B0C48DH2DJ",
+        "B0GMR3J9JH",
+        "B0D2DTR7WK",
+        "B0DCW4Y99V",
+        "B0GXMKH4VK",
+        "B084D7691M",
+        "B0BHWSJ11P",
+        "B0CQRDRVND"
+      ]
+    },
+    {
+      "slug": "daily-use",
+      "title": "الأفضل للاستخدام اليومي المكثف",
+      "line": "قطع معمولة للاستخدام المتكرر كل يوم، مش للمناسبات.",
+      "asins": [
+        "B0BRVRJQJM",
+        "B0GYJK476J",
+        "B0B8TMPJS2",
+        "B0F1DKJ1QS",
+        "B0GYJR36JT",
+        "B0G5LJPXQL",
+        "B077SMDM9S",
+        "B012AIU89C"
+      ]
+    },
+    {
+      "slug": "budget",
+      "title": "خيار اقتصادي بشروط واضحة",
+      "line": "اختيارات بسيطة، والشروط واضحة قبل الشراء: المقاس والخامة والتوفر على صفحة أمازون.",
+      "asins": [
+        "B07C3VTMHF",
+        "B0G5R8382B",
+        "B0C85BBCYG",
+        "B001GNBVRQ",
+        "B0CR8PD6H7",
+        "B0B27PVJFY",
+        "B0DP5FVCHR",
+        "B08C2DZ4FR"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "slug": "row-women",
+      "title": "مختارات من النساء",
+      "asins": [
+        "B09MV1FL9C",
+        "B0FY4B83WX",
+        "B0CYNBTSWS",
+        "B0GF36J866",
+        "B0B8J17NSX",
+        "B0BZ7K3PS7",
+        "B073W882M9",
+        "B0HCP787DD",
+        "B0FHHSN3J7",
+        "B0GD6DLNZ1",
+        "B0H2HQFHV6",
+        "B0CD9SX8F2",
+        "B0HC87D9P3",
+        "B0HN567TY3",
+        "B0BVRTPQRN"
+      ]
+    },
+    {
+      "slug": "row-men",
+      "title": "مختارات من الرجال",
+      "asins": [
+        "B0BFFVF2YW",
+        "B0BD5H5CJK",
+        "B0H9HJQJCG",
+        "B0BYJTXWJD",
+        "B0CRVW877R",
+        "B0HM9FXFJ3",
+        "B0D47LKKXG",
+        "B093BD5299",
+        "B08DY3TNJG",
+        "B0FQJF895T",
+        "B0CJXV8Y11",
+        "B0DPX3C81Q",
+        "B07NVT6LCN",
+        "B0FM8JRSZ1",
+        "B08K8Q12R1"
+      ]
+    }
+  ]
 }
