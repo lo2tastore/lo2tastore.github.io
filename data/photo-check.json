@@ -2183,5 +2183,12 @@
   "note": "photo shows a model in a plain black heavyweight cotton t-shirt on white; matches the black heavyweight tee title",
   "titleChecked": "2026-12-31",
   "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 31 Dec 2026"
+ },
+ "B0CYY17FH2": {
+  "checked": "2027-01-01",
+  "verdict": "ok",
+  "note": "photo shows a beige quilted hooded jacket with fur lining worn by a model on white; matches the beige padded jacket title",
+  "titleChecked": "2027-01-01",
+  "titleSource": "task agent, eyeball check of the _AC_UL1500_ image 1 Jan 2027"
  }
 }

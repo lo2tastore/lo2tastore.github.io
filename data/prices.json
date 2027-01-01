@@ -2153,5 +2153,10 @@
   "amount": 360.0,
   "currency": "EGP",
   "readAt": "2026-12-31 21:04"
+ },
+ "B0CYY17FH2": {
+  "amount": 800.0,
+  "currency": "EGP",
+  "readAt": "2027-01-01 03:13"
  }
 }

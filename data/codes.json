@@ -1,7 +1,7 @@
 {
  "note": "Short product codes for Lo2ta Store. A code is assigned once and never reused or moved to another product. map: ASIN -> code. next: the next number to hand out. retired: codes whose product is not on the site right now (out of stock, below the rating floor, no buy box). They are kept out of map so nobody hands them out, and the number is never reused: when the product returns its own code returns with it.",
  "updated": "2026-12-31",
- "next": 499,
+ "next": 500,
  "map": {
   "B0C48DH2DJ": 1,
   "B0CYNBTSWS": 2,
@@ -280,7 +280,8 @@
   "f33": 215,
   "B0GPRDXJ89": 496,
   "B0GF36J866": 497,
-  "B0GYJR36JT": 498
+  "B0GYJR36JT": 498,
+  "B0CYY17FH2": 499
  },
  "retired": {
   "B0FH1YSFC8": 7,
