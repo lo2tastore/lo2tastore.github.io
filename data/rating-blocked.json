@@ -1,5 +1,5 @@
 {
- "read_at": "2027-01-01",
+ "read_at": "2027-01-02",
  "rating_floor": 3.5,
  "social_reviews_floor": 5,
  "rows": {
@@ -12,6 +12,11 @@
    "rating": 2.7,
    "reviews": 13,
    "reason": "rating 2.7 is below the 3.5 publishing floor"
+  },
+  "B0FH1YSFC8": {
+   "rating": 3,
+   "reviews": 1,
+   "reason": "rating 3 is below the 3.5 publishing floor"
   },
   "B0HNH7T7NX": {
    "rating": 2.8,
@@ -48,6 +53,11 @@
    "reviews": 52,
    "reason": "rating 3.4 is below the 3.5 publishing floor"
   },
+  "B0F2RZMJXH": {
+   "rating": 1,
+   "reviews": 1,
+   "reason": "rating 1 is below the 3.5 publishing floor"
+  },
   "B0FHM18FCL": {
    "rating": 3.3,
    "reviews": 7,
@@ -68,6 +78,11 @@
    "reviews": 22,
    "reason": "rating 3.2 is below the 3.5 publishing floor"
   },
+  "B096L7YWTS": {
+   "rating": 3,
+   "reviews": 1,
+   "reason": "rating 3 is below the 3.5 publishing floor"
+  },
   "B0BCKYXHJY": {
    "rating": 2.5,
    "reviews": 51,
@@ -82,6 +97,16 @@
    "rating": 2.7,
    "reviews": 18,
    "reason": "rating 2.7 is below the 3.5 publishing floor"
+  },
+  "B0GZQ3BJW5": {
+   "rating": 1,
+   "reviews": 1,
+   "reason": "rating 1 is below the 3.5 publishing floor"
+  },
+  "B09QZTSCBR": {
+   "rating": 3,
+   "reviews": 1,
+   "reason": "rating 3 is below the 3.5 publishing floor"
   },
   "B0F5P42RD1": {
    "rating": 2,
@@ -103,10 +128,20 @@
    "reviews": 2,
    "reason": "rating 2.6 is below the 3.5 publishing floor"
   },
+  "B0FK7ZGYSK": {
+   "rating": 3,
+   "reviews": 1,
+   "reason": "rating 3 is below the 3.5 publishing floor"
+  },
   "B0FVG6FRYL": {
    "rating": 2.2,
    "reviews": 4,
    "reason": "rating 2.2 is below the 3.5 publishing floor"
+  },
+  "B0GRZNFG5M": {
+   "rating": 3,
+   "reviews": 2,
+   "reason": "rating 3 is below the 3.5 publishing floor"
   },
   "B0F1DNLRMS": {
    "rating": 3.1,
@@ -158,6 +193,11 @@
    "reviews": 9,
    "reason": "rating 3.2 is below the 3.5 publishing floor"
   },
+  "B0BNBY1QXF": {
+   "rating": 3,
+   "reviews": 1,
+   "reason": "rating 3 is below the 3.5 publishing floor"
+  },
   "B0G6NVNYP6": {
    "rating": 3.4,
    "reviews": 66,
@@ -207,6 +247,11 @@
    "rating": 3.2,
    "reviews": 45,
    "reason": "rating 3.2 is below the 3.5 publishing floor"
+  },
+  "B0HKTDQY6C": {
+   "rating": 2,
+   "reviews": 1,
+   "reason": "rating 2 is below the 3.5 publishing floor"
   }
  }
 }

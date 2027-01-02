@@ -2254,5 +2254,103 @@
   "note": "photo shows a short off-white blazer worn open on a model against white; matches the title",
   "titleChecked": "2027-01-01",
   "titleSource": "task agent, eyeball check of the product image 1 Jan 2027"
+ },
+ "B0GMR3XMGX": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.8 من 6. الصورة أصل 1920×2560. مفيش مقاس في العنوان: عنوان البائع بيقول XS وProduct information مش بيقول مقاس، والصورة مش بتأكد — فالعنوان من غير مقاس. الليستنج بيقول Square Collar وProduct information بتقول V-Neck، والصورة بتوري حمالات — فالعنوان مبيقولش رقبة.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0GY1F236R": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.7 من 17. مقاس واحد من Product information. الصورة 943×1500 من _AC_UL1500_ (النسخة الأصلية أصغر). اللون مش في العنوان: عنوان البائع بيقول Violet وProduct information بتقول Purple والصورة بترجّح أبيض بنقشة — فسيبته برّه.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0FQ3ZNPBD": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.6 من 6. الصورة أصل 1365×2048. اللون بيج من الصورة وعنوان البائع. المقاس مش في العنوان: XL موجود في عنوان البائع بس ومش في Product information.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0F9WMSKVY": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.5 من 9. الصورة أصل 1500×1500. اللون فوشيا من الصورة (عنوان البائع Fuchsia وProduct information بتقول Red — الصورة هي الحجة). المقاس XXL مش متأكد منه فمش في العنوان.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0GMJFVMC3": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.4 من 12. الصورة أصل 1706×2560. أسود من الصورة وProduct information. المقاس XXL من عنوان البائع بس فمش في العنوان.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0DFYMRN6L": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.4 من 6. الصورة 952×1500 من _AC_UL1500_. أسود من الصورة. المقاس XXL من عنوان البائع بس فمش في العنوان.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0FT3CP9TG": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.2 من 10. الصورة أصل 1920×2560. المقاس S مؤكد من الـvariant selector على الصفحة (Size: S Color: Indigo) — ده Product information مش عنوان البائع.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0FV7CYVSS": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.2 من 26. الصورة أصل 1000×1500. أسود من الصورة وProduct information. المقاس M/L من عنوان البائع بس؛ في سطر على الصفحة بيقول Color: BLUE وده مش مطابق للصورة ولا لـProduct information، فاتأكدت من الصورة.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0FGFB5N91": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.1 من 6. الصورة أصل 1920×2560. كحلي من الصورة وProduct information (Navy Printed). المقاس مش في العنوان: عنوان البائع بيقول L وفي سطر على الصفحة XXL — تناقض، فمفيش مقاس.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0GMRRDND5": {
+  "checked": "2027-01-02",
+  "note": "التقييم 4.0 من 6. الصورة أصل 1920×2560. وردي من الصورة. المقاس M من عنوان البائع بس فمش في العنوان.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0G34VBLRZ": {
+  "checked": "2027-01-02",
+  "note": "التقييم 3.9 من 33. الصورة أصل 832×1248. أسود من الصورة. الليستنج بيقول sleeveless مش حمالات — والصورة بتوري فستان بلا أكمام، فالعنوان بيقول بلا أكمام. مفيش مقاس.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0DWLSQ4KZ": {
+  "checked": "2027-01-02",
+  "note": "التقييم 3.9 من 16. الصورة 1149×1500 من _AC_UL1500_. أزرق فاتح من الصورة وProduct information (Light Blue) — مش بيبي بلو. المقاس 2XL من عنوان البائع بس فمش في العنوان.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0GPL2RZ55": {
+  "checked": "2027-01-02",
+  "note": "التقييم 3.6 من 14. الصورة أصل 832×1248. بيج من الصورة. مفيش مقاس.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
+ },
+ "B0FR3GC911": {
+  "checked": "2027-01-02",
+  "note": "التقييم 3.6 من 15. الصورة 1194×1500 من _AC_UL1500_. أبيض من الصورة وProduct information (wht). عنوان الليستنج فيه «Code 223» بتاع حد تاني — مش مكتوب في اسمنا ولا في العنوان العربي. المقاس L من عنوان البائع بس فمش في العنوان.",
+  "titleChecked": "2027-01-02",
+  "titleSource": "read from the amazon.eg listing Product information and the photo, 2 Jan 2027",
+  "verdict": "ok"
  }
 }
