@@ -2450,13 +2450,3 @@ body.inner .navbar{background:#0c1218;border-bottom-color:rgba(233,197,106,.18)}
 /* A founder product whose listing is not usable yet: the page and the code stay, the buy
    button becomes «قريبًا» until production confirms the ASIN. */
 .soon{display:inline-block;padding:9px 16px;border-radius:10px;border:1px solid rgba(240,180,41,.45);color:#F0B429;font-weight:700;font-size:13px}
-
-/* Owner request, 2 Jan 2027: most visitors arrive on a phone, where the code badge sat under
-   the title and below the fold. On a narrow screen the badge moves above the photo - the code
-   and the domain are the first thing the eye lands on - and the copy inside the box is hidden so
-   the page never shows the same code twice. */
-.pcode-top{display:none}
-@media (max-width:1000px){
-  .pcode-top{display:inline-flex;grid-column:1/-1;margin:0 0 10px}
-  .pdp .box > .pcode{display:none}
-}
