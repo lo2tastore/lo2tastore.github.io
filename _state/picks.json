@@ -6,14 +6,14 @@
       "title": "الأفضل قيمة مقابل السعر",
       "line": "قطع من ماركات معروفة بأساسيات بتتلبس وتتعاشر كتير. قارن السعر على أمازون قبل ما تشتري.",
       "asins": [
+        "B0GMR3XMGX",
         "B0D2DTR7WK",
         "B0DCW4Y99V",
         "B0GMR3J9JH",
         "B0C48DH2DJ",
-        "B0BL6HJVV9",
-        "B0DPX3C81Q",
-        "B0FL7ZXCNK",
-        "B0CD9SX8F2"
+        "B0F8P1Z7FC",
+        "B09MV1FL9C",
+        "B0H2HQFHV6"
       ]
     },
     {
@@ -22,13 +22,13 @@
       "line": "قطع معمولة للاستخدام المتكرر كل يوم، مش للمناسبات.",
       "asins": [
         "B0B4P87PR5",
+        "B0FX1HVTKK",
         "B0BH1B4KTV",
+        "B0FQ3ZNPBD",
         "B012AIU89C",
         "B0B8TMPJS2",
         "B0GPRDXJ89",
-        "B0G5LJPXQL",
-        "B0BVRTLG9J",
-        "B0BH19FNMZ"
+        "B0G5LJPXQL"
       ]
     },
     {
@@ -36,14 +36,14 @@
       "title": "خيار اقتصادي بشروط واضحة",
       "line": "اختيارات بسيطة، والشروط واضحة قبل الشراء: المقاس والخامة والتوفر على صفحة أمازون.",
       "asins": [
+        "B07WSCSMR1",
         "B07C3VTMHF",
         "B0G5R8382B",
         "B0BJTLZWKH",
         "B0CR8PD6H7",
         "B0B27PVJFY",
         "B077SMDM9S",
-        "B08C2DZ4FR",
-        "B08ND2N34F"
+        "B08C2DZ4FR"
       ]
     }
   ],
@@ -52,9 +52,12 @@
       "slug": "row-women",
       "title": "مختارات من النساء",
       "asins": [
+        "B0GMJFVMC3",
+        "B0CD9SX8F2",
         "B073W882M9",
         "B0FY4B83WX",
         "B0HC87D9P3",
+        "B0DFYMRN6L",
         "B0C1WCQQ9B",
         "B0GD6DLNZ1",
         "B0CYNBTSWS",
@@ -63,10 +66,7 @@
         "B0B8J17NSX",
         "B0HN567TY3",
         "B0HCP787DD",
-        "B0BVRTPQRN",
-        "B0FHHSN3J7",
-        "B0B9XS12WH",
-        "B0D3YRSZTP"
+        "B0BVRTPQRN"
       ]
     },
     {
@@ -78,16 +78,16 @@
         "B0BD5H5CJK",
         "B0GYJK476J",
         "B0GYJR36JT",
+        "B0BL6HJVV9",
+        "B0DPX3C81Q",
+        "B0FL7ZXCNK",
         "B0FVS247GT",
         "B09ZKX7WG3",
         "B09814D8HB",
         "B0FQJF895T",
         "B0HM9FXFJ3",
         "B01N32WEAC",
-        "B0C4Y5X9QB",
-        "B08K8Q12R1",
-        "B0GX2NTLV5",
-        "B00284AG78"
+        "B0C4Y5X9QB"
       ]
     }
   ]
